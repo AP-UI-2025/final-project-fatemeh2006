@@ -1,8 +1,5 @@
 package Model.Plant.WarriorPlant;
 
-import Model.Plant.Ball;
-import Model.Plant.OffensePower;
-
 public class PeaShooter extends WarriorPlant{
 
 

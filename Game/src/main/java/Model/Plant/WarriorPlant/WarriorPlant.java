@@ -1,7 +1,5 @@
 package Model.Plant.WarriorPlant;
 
-import Model.Plant.Ball;
-import Model.Plant.OffensePower;
 import Model.Plant.Plant;
 
 abstract public class WarriorPlant extends Plant {

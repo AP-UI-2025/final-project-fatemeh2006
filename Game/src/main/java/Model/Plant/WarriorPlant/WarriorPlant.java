@@ -1,15 +1,17 @@
 package Model.Plant.WarriorPlant;
 
 import Model.Plant.Ball;
+import Model.Plant.OffensePower;
 import Model.Plant.Plant;
 
 abstract public class WarriorPlant extends Plant {
 
-    private int offensePower;
-    private int offenseSpeed;
+    private OffensePower offensePower;
+    private OffenseSpeed offenseSpeed;
     private Ball ballType;
+    private boolean day;
 
-    public WarriorPlant(String plantName, int sunCost,int offensePower,int offenseSpeed,Ball ballType) {
+    public WarriorPlant(String plantName, int sunCost,OffensePower offensePower,OffenseSpeed offenseSpeed,Ball ballType) {
 
         super(plantName, sunCost);
         this.ballType=ballType;
@@ -17,19 +19,19 @@ abstract public class WarriorPlant extends Plant {
         this.offenseSpeed=offenseSpeed;
     }
 
-    public int getOffensePower() {
+    public OffensePower getOffensePower() {
         return offensePower;
     }
 
-    public void setOffensePower(int offensePower) {
+    public void setOffensePower(OffensePower offensePower) {
         this.offensePower = offensePower;
     }
 
-    public int getOffenseSpeed() {
+    public OffenseSpeed getOffenseSpeed() {
         return offenseSpeed;
     }
 
-    public void setOffenseSpeed(int offenseSpeed) {
+    public void setOffenseSpeed(OffenseSpeed offenseSpeed) {
         this.offenseSpeed = offenseSpeed;
     }
 
@@ -39,5 +41,13 @@ abstract public class WarriorPlant extends Plant {
 
     public void setBallType(Ball ballType) {
         this.ballType = ballType;
+    }
+
+    public boolean isDay() {
+        return day;
+    }
+
+    public void setDay(boolean day) {
+        this.day = day;
     }
 }

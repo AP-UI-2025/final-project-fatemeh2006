@@ -1,6 +1,6 @@
 package Model.Plant;
 
-public class Plant {
+abstract public class Plant {
 
     private String plantName;
     private int sunCost;

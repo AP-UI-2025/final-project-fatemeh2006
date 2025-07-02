@@ -17,8 +17,27 @@ abstract public class WarriorPlant extends Plant {
         this.offenseSpeed=offenseSpeed;
     }
 
+    public int getOffensePower() {
+        return offensePower;
+    }
 
+    public void setOffensePower(int offensePower) {
+        this.offensePower = offensePower;
+    }
 
+    public int getOffenseSpeed() {
+        return offenseSpeed;
+    }
 
+    public void setOffenseSpeed(int offenseSpeed) {
+        this.offenseSpeed = offenseSpeed;
+    }
 
+    public Ball getBallType() {
+        return ballType;
+    }
+
+    public void setBallType(Ball ballType) {
+        this.ballType = ballType;
+    }
 }

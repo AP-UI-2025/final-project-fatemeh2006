@@ -1,5 +1,5 @@
 package Model.Plant.WarriorPlant;
 
 public enum OffensePower {
-    MID;
+    HIGH,MID;
 }

@@ -1,5 +1,5 @@
 package Model.Plant.WarriorPlant;
 
 public enum Ball {
-    NORMAL,SNOWY,FOGY
+    NORMAL,SNOWY,FOGY,doubleNORMAL
 }

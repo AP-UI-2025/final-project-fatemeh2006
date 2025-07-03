@@ -4,17 +4,17 @@ import Model.Zombie.Zombie;
 import Model.Zombie.ZombieHealth;
 import Model.Zombie.ZombieSpeed;
 
-public class SpecialZombie extends Zombie {
+abstract public class SpecialZombie extends Zombie {
 
     private String specialPower;
     private String resistance;
     private ZombieSpeed zombieSpeed;
 
-    public SpecialZombie(ZombieHealth zombieHealth, ZombieSpeed zombieSpeed, int powerToDestroyPlant, String specialPower, String resistance, ZombieSpeed zombieSpeed1) {
+    public SpecialZombie(ZombieHealth zombieHealth, ZombieSpeed zombieSpeed, int powerToDestroyPlant, String specialPower, String resistance) {
         super(zombieHealth, zombieSpeed, powerToDestroyPlant);
         this.specialPower = specialPower;
         this.resistance = resistance;
-        this.zombieSpeed = zombieSpeed1;
+        this.zombieSpeed = zombieSpeed;
     }
 
     public String getSpecialPower() {

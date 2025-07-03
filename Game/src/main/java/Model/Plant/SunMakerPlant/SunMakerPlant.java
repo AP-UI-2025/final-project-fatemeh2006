@@ -2,7 +2,7 @@ package Model.Plant.SunMakerPlant;
 
 import Model.Plant.Plant;
 
-public class SunMakerPlant extends Plant {
+abstract public class SunMakerPlant extends Plant {
 
      private ProductionSpeed productionSpeed;
      private int productionRateInEveryCycle;

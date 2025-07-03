@@ -2,13 +2,13 @@ package Controller;
 
 public class PlayerController {
 
-    private PlayerController instance;
+    private static PlayerController instance;
 
     private PlayerController(){
 
     }
 
-    public PlayerController getInstance(){
+    public static PlayerController getInstance(){
         if(instance==null)
             instance=new PlayerController();
         return instance;

@@ -4,6 +4,7 @@ abstract public class Plant {
 
     private String plantName;
     private int sunCost;
+    private boolean day;
 
     public Plant(String plantName, int sunCost) {
         this.plantName = plantName;
@@ -24,5 +25,13 @@ abstract public class Plant {
 
     public void setSunCost(int sunCost) {
         this.sunCost = sunCost;
+    }
+
+    public boolean isDay() {
+        return day;
+    }
+
+    public void setDay(boolean day) {
+        this.day = day;
     }
 }

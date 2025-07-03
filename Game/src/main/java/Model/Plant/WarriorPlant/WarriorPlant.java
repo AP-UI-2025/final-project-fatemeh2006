@@ -7,7 +7,7 @@ abstract public class WarriorPlant extends Plant {
     private OffensePower offensePower;
     private OffenseSpeed offenseSpeed;
     private Ball ballType;
-    private boolean day;
+
 
     public WarriorPlant(String plantName, int sunCost,OffensePower offensePower,OffenseSpeed offenseSpeed,Ball ballType) {
 
@@ -41,11 +41,4 @@ abstract public class WarriorPlant extends Plant {
         this.ballType = ballType;
     }
 
-    public boolean isDay() {
-        return day;
-    }
-
-    public void setDay(boolean day) {
-        this.day = day;
-    }
 }

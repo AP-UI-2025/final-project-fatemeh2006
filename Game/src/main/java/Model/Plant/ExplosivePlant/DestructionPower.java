@@ -1,5 +1,5 @@
 package Model.Plant.ExplosivePlant;
 
 public enum DestructionPower {
-    veryHIGH;
+    veryHIGH,LOW;
 }

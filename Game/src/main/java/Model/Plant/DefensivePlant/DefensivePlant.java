@@ -2,20 +2,20 @@ package Model.Plant.DefensivePlant;
 
 import Model.Plant.Plant;
 
-public class DefensivePlant extends Plant {
+abstract public class DefensivePlant extends Plant {
 
-    private int healthAmount;
+    private HealthAmount healthAmount;
 
-    public DefensivePlant(String plantName, int sunCost, int healthAmount) {
+    public DefensivePlant(String plantName, int sunCost, HealthAmount healthAmount) {
         super(plantName, sunCost);
         this.healthAmount = healthAmount;
     }
 
-    public int getHealthAmount() {
+    public HealthAmount getHealthAmount() {
         return healthAmount;
     }
 
-    public void setHealthAmount(int healthAmount) {
+    public void setHealthAmount(HealthAmount healthAmount) {
         this.healthAmount = healthAmount;
     }
 }

@@ -2,7 +2,7 @@ package Model.Plant.ExplosivePlant;
 
 import Model.Plant.Plant;
 
-public class ExplosivePlant extends Plant {
+abstract public class ExplosivePlant extends Plant {
 
     private DestructionPower destructionPower;
     private int destructionLimit;

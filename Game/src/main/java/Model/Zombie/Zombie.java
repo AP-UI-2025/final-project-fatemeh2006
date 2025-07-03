@@ -2,21 +2,22 @@ package Model.Zombie;
 
 abstract public class Zombie {
 
-    private int zombieHealth;
+    private ZombieHealth zombieHealth;
     private ZombieSpeed zombieSpeed;
     private int powerToDestroyPlant;
+    private boolean isDay;
 
-    public Zombie(int zombieHealth, ZombieSpeed zombieSpeed, int powerToDestroyPlant) {
+    public Zombie(ZombieHealth zombieHealth, ZombieSpeed zombieSpeed, int powerToDestroyPlant) {
         this.zombieHealth = zombieHealth;
         this.zombieSpeed = zombieSpeed;
         this.powerToDestroyPlant = powerToDestroyPlant;
     }
 
-    public int getZombieHealth() {
+    public ZombieHealth getZombieHealth() {
         return zombieHealth;
     }
 
-    public void setZombieHealth(int zombieHealth) {
+    public void setZombieHealth(ZombieHealth zombieHealth) {
         this.zombieHealth = zombieHealth;
     }
 
@@ -34,5 +35,13 @@ abstract public class Zombie {
 
     public void setPowerToDestroyPlant(int powerToDestroyPlant) {
         this.powerToDestroyPlant = powerToDestroyPlant;
+    }
+
+    public boolean isDay() {
+        return isDay;
+    }
+
+    public void setDay(boolean day) {
+        isDay = day;
     }
 }

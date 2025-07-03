@@ -1,11 +1,12 @@
 package Model.Zombie.ResistiveZombie;
 
 import Model.Zombie.Zombie;
+import Model.Zombie.ZombieHealth;
 import Model.Zombie.ZombieSpeed;
 
 public class ResistiveZombie extends Zombie {
 
-    public ResistiveZombie(int zombieHealth, ZombieSpeed zombieSpeed, int powerToDestroyPlant) {
+    public ResistiveZombie(ZombieHealth zombieHealth, ZombieSpeed zombieSpeed, int powerToDestroyPlant) {
         super(zombieHealth, zombieSpeed, powerToDestroyPlant);
     }
 }

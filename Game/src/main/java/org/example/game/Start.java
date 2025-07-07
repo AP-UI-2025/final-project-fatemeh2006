@@ -2,6 +2,7 @@ package org.example.game;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -13,15 +14,26 @@ public class Start implements Initializable {
 
     @FXML
     private ImageView backGround;
+    @FXML
+    private Button loginButton;
+    @FXML
+    private Button signupButton;
 
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
     Image backGroundImage=new Image(Paths.get("src/main/resources/Images/Untitled.png").toAbsolutePath().toString());
         backGround.setImage(backGroundImage);
         backGround.setPreserveRatio(true);
 
-        System.out.println("hello");
+        loginButton.setOnMouseClicked(mouseEvent -> {
+
+        });
+
+        signupButton.setOnMouseClicked(mouseEvent -> {
+
+        });
 
     }
 }

@@ -71,4 +71,42 @@ public class SQL {
         }
     }
 
+    public int countPlayers() throws SQLException {
+
+        String sqlCom="SELECT COUNT(*) AS total FROM players";
+        Statement s= null;
+        ResultSet resultSet=null;
+        try {
+            s = conncetion.prepareStatement(sqlCom);
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            resultSet=s.executeQuery(sqlCom);
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        if(resultSet.next()){
+            int count=resultSet.getInt("total");
+
+            try {
+                conncetion.close();
+            } catch (SQLException e) {
+                System.out.println(e.getMessage());
+            }
+
+            return count;
+        }
+
+        try {
+            conncetion.close();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+        return 0;
+    }
+
 }

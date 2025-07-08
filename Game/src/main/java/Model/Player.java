@@ -59,4 +59,14 @@ public class Player {
     public void setLevel(int level) {
         this.level = level;
     }
+
+    public String availablePlantsToString(){
+        StringBuilder result= new StringBuilder();
+
+        for (int i = 0; i < availablePlants.size(); i++) {
+            result.append(i + 1).append("_").append(availablePlants.get(i)).append("\n");
+        }
+
+        return result.toString();
+    }
 }

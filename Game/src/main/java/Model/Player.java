@@ -3,13 +3,13 @@ package Model;
 import Model.Plant.Plant;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
+import SQL.SQL;
 
 import java.util.ArrayList;
 
 public class Player {
 
-    private static int playerCount=0;
-    private int uniqueCode;
+    private final int uniqueCode;
     private String username;
     private String password;
     private ArrayList<Plant> availablePlants=new ArrayList<>();
@@ -19,7 +19,7 @@ public class Player {
     private int score;
 
     public Player( String username, String password) {
-        this.uniqueCode = ++playerCount;
+        this.uniqueCode = SQL.getInstance().countPlayers()+1;
         this.username = username;
         this.password = password;
         this.level =0;

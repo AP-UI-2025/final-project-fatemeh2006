@@ -71,7 +71,7 @@ public class SQL {
         }
     }
 
-    public int countPlayers() throws SQLException {
+    public int countPlayers()  {
 
         String sqlCom="SELECT COUNT(*) AS total FROM players";
         Statement s= null;
@@ -88,21 +88,13 @@ public class SQL {
         }
 
 
-        if(resultSet.next()){
-            int count=resultSet.getInt("total");
-
-            try {
-                conncetion.close();
-            } catch (SQLException e) {
-                System.out.println(e.getMessage());
-            }
-
-            return count;
-        }
-
         try {
-            conncetion.close();
-        } catch (SQLException e) {
+            if(resultSet.next()){
+                int count=resultSet.getInt("total");
+                return count;
+            }
+        }
+        catch (SQLException e) {
             System.out.println(e.getMessage());
         }
 

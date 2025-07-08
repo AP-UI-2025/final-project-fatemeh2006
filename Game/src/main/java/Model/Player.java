@@ -14,6 +14,9 @@ public class Player {
     private String password;
     private ArrayList<Plant> availablePlants=new ArrayList<>();
     private int level;
+    private int wonLevels;
+    private int lostLevels;
+    private int score;
 
     public Player( String username, String password) {
         this.uniqueCode = ++playerCount;
@@ -22,6 +25,9 @@ public class Player {
         this.level =0;
         availablePlants.add(new Sunflower());
         availablePlants.add(new PeaShooter());
+        this.wonLevels=0;
+        this.lostLevels=0;
+        this.score=0;
     }
 
     public int getUniqueCode() {
@@ -64,9 +70,33 @@ public class Player {
         StringBuilder result= new StringBuilder();
 
         for (int i = 0; i < availablePlants.size(); i++) {
-            result.append(i + 1).append("_").append(availablePlants.get(i)).append("\n");
+            result.append(i + 1).append("_").append(availablePlants.get(i).getPlantName()).append("\n");
         }
 
         return result.toString();
+    }
+
+    public int getWonLevels() {
+        return wonLevels;
+    }
+
+    public void setWonLevels(int wonLevels) {
+        this.wonLevels = wonLevels;
+    }
+
+    public int getLostLevels() {
+        return lostLevels;
+    }
+
+    public void setLostLevels(int lostLevels) {
+        this.lostLevels = lostLevels;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
     }
 }

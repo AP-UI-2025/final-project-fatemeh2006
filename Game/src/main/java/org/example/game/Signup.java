@@ -1,9 +1,11 @@
 package org.example.game;
 
 import Controller.PlayerController;
+import SQL.SQL;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 
@@ -21,12 +23,17 @@ public class Signup implements Initializable {
     @FXML
     private TextField username;
 
+    @FXML
+    private Label situationLabel;
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
         submitButton.setOnMouseClicked(mouseEvent -> {
 
           PlayerController.getInstance().signup(username.getText(),password.getText());
+          situationLabel.setText("It is done :)");
+
           //تغییر صفحه
 
         });

@@ -1,5 +1,9 @@
 package Controller;
 
+import Model.Plant.SunMakerPlant.Day.Sunflower;
+import Model.Plant.WarriorPlant.Day.PeaShooter;
+import Model.Player;
+
 public class PlayerController {
 
     private static PlayerController instance;
@@ -15,7 +19,9 @@ public class PlayerController {
 
     }
 
-    public void register(){
+    public void signup(String username,String password){
+
+        Player newPlayer=new Player(username, password);
 
     }
 

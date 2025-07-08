@@ -1,6 +1,8 @@
 package Model;
 
 import Model.Plant.Plant;
+import Model.Plant.SunMakerPlant.Day.Sunflower;
+import Model.Plant.WarriorPlant.Day.PeaShooter;
 
 import java.util.ArrayList;
 
@@ -13,11 +15,13 @@ public class Player {
     private ArrayList<Plant> availablePlants=new ArrayList<>();
     private int level;
 
-    public Player(int uniqueCode, String username, String password) {
+    public Player( String username, String password) {
         this.uniqueCode = ++playerCount;
         this.username = username;
         this.password = password;
         this.level =0;
+        availablePlants.add(new Sunflower());
+        availablePlants.add(new PeaShooter());
     }
 
     public int getUniqueCode() {

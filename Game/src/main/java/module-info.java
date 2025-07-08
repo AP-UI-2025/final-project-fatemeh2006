@@ -5,4 +5,6 @@ module org.example.game {
 
     opens org.example.game to javafx.fxml;
     exports org.example.game;
+    exports org.example.game.Beginning;
+    opens org.example.game.Beginning to javafx.fxml;
 }

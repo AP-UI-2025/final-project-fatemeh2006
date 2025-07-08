@@ -8,13 +8,26 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class HelloApplication extends Application {
+
+    private static Scene mainScene;
+    private static Stage mainStage;
+
+    public static Stage getMainStage() {
+        return mainStage;
+    }
+
+    public static Scene getMainScene() {
+        return mainScene;
+    }
+
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(Start.class.getResource("Start.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 885, 680);
-        stage.setTitle("Hello!");
-        stage.setScene(scene);
-        stage.show();
+        Scene mainScene = new Scene(fxmlLoader.load(), 885, 680);
+        mainStage=new Stage();
+        mainStage.setTitle("Hello!");
+        mainStage.setScene(mainScene);
+        mainStage.show();
     }
 
     public static void main(String[] args) {

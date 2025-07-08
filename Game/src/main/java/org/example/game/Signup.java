@@ -32,14 +32,8 @@ public class Signup implements Initializable {
 
         submitButton.setOnMouseClicked(mouseEvent -> {
 
-            try {
-                System.out.println(SQL.getInstance().countPlayers());
-            } catch (SQLException e) {
-                System.out.println(e.getMessage());
-            }
-
-            //PlayerController.getInstance().signup(username.getText(),password.getText());
-          //situationLabel.setText("It is done :)");
+            PlayerController.getInstance().signup(username.getText(),password.getText());
+            situationLabel.setText("It is done :)");
 
           //تغییر صفحه
 

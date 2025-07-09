@@ -33,6 +33,18 @@ public class Start implements Initializable {
 
         loginButton.setOnMouseClicked(mouseEvent -> {
 
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(Login.class.getResource("Login.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+            Scene loginScene=new Scene(root,885, 680);
+            HelloApplication.getMainStage().setScene(loginScene);
+
         });
 
         signupButton.setOnMouseClicked(mouseEvent -> {

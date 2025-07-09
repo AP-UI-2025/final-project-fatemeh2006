@@ -71,7 +71,7 @@ public class SQL {
         return 0;
     }
 
-    public void addPlayer(Player player){
+    public String addPlayer(Player player){
 
         String sqlCom=String.format("INSERT INTO players (ID, username, password, level, availablePlants, wonLevels, lostLevels, score) VALUES (%s, '%s', '%s', %s, '%s', %s, %s, %s)",player.getUniqueCode(),player.getUsername(),player.getPassword(),player.getLevel(),player.availablePlantsToString(),player.getWonLevels(),player.getLostLevels(),player.getScore());
         Statement s= null;
@@ -84,12 +84,15 @@ public class SQL {
             s.execute(sqlCom);
         } catch (SQLException e) {
             System.out.println(e.getMessage());
+            return "This username is already taken";
         }
         try {
             conncetion.close();
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
+
+        return "It is done successfully!";
     }
 
 }

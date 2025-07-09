@@ -1,6 +1,7 @@
 package org.example.game;
 
 import Controller.PlayerController;
+import Model.Player;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -11,6 +12,8 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class Login implements Initializable {
+
+    public static Player player;
 
     @FXML
     private TextField password;
@@ -24,13 +27,15 @@ public class Login implements Initializable {
     @FXML
     private Label situationLabel;
 
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
         submitButton.setOnMouseClicked(mouseEvent -> {
 
-            if(password.equals(PlayerController.getInstance().login(username.getText()))){
+            if(password.getText().equals(PlayerController.getInstance().login(username.getText()))){
                 situationLabel.setText("you can login :)");
+                player=new Player(username.getText(),password.getText());
             }
 
             else{

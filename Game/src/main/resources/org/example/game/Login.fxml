@@ -17,9 +17,9 @@
             <Image url="@../../../Images/pvz2-ea-hero-pvz2-xl.jpg.adapt.crop16x9.1023w.jpg" />
          </image>
       </ImageView>
-      <VBox alignment="TOP_CENTER" layoutX="352.0" layoutY="142.0" prefHeight="397.0" prefWidth="214.0" spacing="30.0">
+      <VBox alignment="TOP_CENTER" layoutX="308.0" layoutY="140.0" prefHeight="400.0" prefWidth="300.0" spacing="30.0">
          <children>
-            <Label fx:id="situationLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="28.0" prefWidth="222.0" text="Label">
+            <Label fx:id="situationLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="28.0" prefWidth="222.0">
                <font>
                   <Font name="Ink Free" size="14.0" />
                </font>

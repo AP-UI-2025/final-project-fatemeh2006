@@ -32,8 +32,8 @@ public class Signup implements Initializable {
 
         submitButton.setOnMouseClicked(mouseEvent -> {
 
-            PlayerController.getInstance().signup(username.getText(),password.getText());
-            situationLabel.setText("It is done :)");
+            String result=PlayerController.getInstance().signup(username.getText(),password.getText());
+            situationLabel.setText(result);
 
           //تغییر صفحه
 

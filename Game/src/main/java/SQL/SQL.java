@@ -12,7 +12,6 @@ public class SQL {
     String URL="jdbc:mysql://localhost/game";
     String username="root";
     String password="";
-    Connection conncetion = null;
 
     private SQL()  {
 
@@ -23,13 +22,7 @@ public class SQL {
         catch (ClassNotFoundException e) {
             System.out.println(e.getMessage());
         }
-        try
-        {
-            conncetion=DriverManager.getConnection(URL,username,password);
-        }
-        catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
+
 
     }
 
@@ -43,11 +36,21 @@ public class SQL {
 
     public int countPlayers()  {
 
+        Connection connection = null;
+
+        try
+        {
+            connection=DriverManager.getConnection(URL,username,password);
+        }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
         String sqlCom="SELECT COUNT(*) AS total FROM players";
         Statement s= null;
         ResultSet resultSet=null;
         try {
-            s = conncetion.prepareStatement(sqlCom);
+            s = connection.prepareStatement(sqlCom);
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
@@ -61,10 +64,23 @@ public class SQL {
         try {
             if(resultSet.next()){
                 int count=resultSet.getInt("total");
+
+                try {
+                    connection.close();
+                } catch (SQLException e) {
+                    System.out.println(e.getMessage());
+                }
+
                 return count;
             }
         }
         catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            connection.close();
+        } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
 
@@ -73,10 +89,22 @@ public class SQL {
 
     public String addPlayer(Player player){
 
+
+        Connection connection = null;
+
+        try
+        {
+            connection=DriverManager.getConnection(URL,username,password);
+        }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+
         String sqlCom=String.format("INSERT INTO players (ID, username, password, level, availablePlants, wonLevels, lostLevels, score) VALUES (%s, '%s', '%s', %s, '%s', %s, %s, %s)",player.getUniqueCode(),player.getUsername(),player.getPassword(),player.getLevel(),player.availablePlantsToString(),player.getWonLevels(),player.getLostLevels(),player.getScore());
         Statement s= null;
         try {
-            s = conncetion.prepareStatement(sqlCom);
+            s = connection.prepareStatement(sqlCom);
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
@@ -87,7 +115,7 @@ public class SQL {
             return "This username is already taken";
         }
         try {
-            conncetion.close();
+            connection.close();
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }

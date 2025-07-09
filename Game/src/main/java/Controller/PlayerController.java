@@ -20,11 +20,12 @@ public class PlayerController {
 
     }
 
-    public void signup(String username,String password){
+    public String signup(String username,String password){
 
         Player newPlayer=new Player(username, password);
-        SQL.getInstance().addPlayer(newPlayer);
-        System.out.println("");
+
+       return SQL.getInstance().addPlayer(newPlayer);
+
 
     }
 

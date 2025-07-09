@@ -4,6 +4,7 @@ import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Player;
 import SQL.SQL;
+import org.example.game.Login;
 
 public class PlayerController {
 
@@ -37,5 +38,9 @@ public class PlayerController {
 
     public void showScoreTable(){
 
+    }
+
+    public void logout(){
+        Login.player=null;
     }
 }

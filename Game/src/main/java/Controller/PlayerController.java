@@ -23,13 +23,15 @@ public class PlayerController {
     public String signup(String username,String password){
 
         Player newPlayer=new Player(username, password);
-
        return SQL.getInstance().addPlayer(newPlayer);
 
 
     }
 
-    public void login(){
+    public String login(String username){
+
+        String password=SQL.getInstance().login(username);
+        return password;
 
     }
 

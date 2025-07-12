@@ -1,8 +1,6 @@
 package SQL;
 
-import Controller.PlayerController;
 import Model.Player;
-
 import java.sql.*;
 
 public class SQL {

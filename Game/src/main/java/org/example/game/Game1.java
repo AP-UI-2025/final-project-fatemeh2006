@@ -56,7 +56,6 @@ public class Game1 implements Initializable {
                     throw new RuntimeException(e);
                 }
                 Platform.runLater(() -> {
-
                     sunScoreLabel.setText(String.valueOf(sunScoreCount));
                 });
             }
@@ -71,10 +70,8 @@ public class Game1 implements Initializable {
 
         sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {
             if(sunScoreCount>=50){
-
             isSun=true;
             isPeashooter=false;
-
             sunScoreCount-=50;
             }
         });

@@ -57,7 +57,7 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
          </rowConstraints>
       </GridPane>
-      <ImageView fx:id="firstSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="225.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
-      <ImageView fx:id="secondSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="550.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="firstSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="198.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="secondSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="436.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
    </children>
 </AnchorPane>

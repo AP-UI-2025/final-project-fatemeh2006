@@ -2,10 +2,8 @@ package Controller;
 
 import Model.Sun.Sun;
 import javafx.animation.Animation;
-import javafx.animation.Transition;
 import javafx.animation.TranslateTransition;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 import org.example.game.Game1;
 

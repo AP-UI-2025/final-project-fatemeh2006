@@ -1,12 +1,15 @@
 package org.example.game;
 
+import Controller.SunController;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
@@ -18,10 +21,17 @@ import java.util.ResourceBundle;
 public class Game1 implements Initializable {
 
     @FXML
+    private ImageView firstSunImageView;
+
+    @FXML
     private GridPane gridPane;
+
 
     @FXML
     private ImageView peashooterCardImageView;
+
+    @FXML
+    private ImageView secondSunImageView;
 
     @FXML
     private Label sunScoreLabel;
@@ -32,18 +42,50 @@ public class Game1 implements Initializable {
     private boolean isSun;
     private boolean isPeashooter;
 
+    public static int sunScoreCount=0;
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
+        new Thread(()->{
+            while (true){
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+                Platform.runLater(() -> {
+
+                    sunScoreLabel.setText(String.valueOf(sunScoreCount));
+                });
+            }
+
+        }).start();
+
+        SunController sunController=new SunController(firstSunImageView);
+        sunController.start();
+
+        SunController sunController1=new SunController(secondSunImageView);
+        sunController1.start();
+
         sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=50){
+
             isSun=true;
             isPeashooter=false;
+
+            sunScoreCount-=50;
+            }
         });
 
         peashooterCardImageView.setOnMouseClicked(mouseEvent -> {
-            isPeashooter=true;
-            isSun=false;
+            if(sunScoreCount>=100){
+                isPeashooter=true;
+                isSun=false;
+                sunScoreCount-=100;
+            }
+
         });
 
         for (int col = 0; col < 9; col++) {

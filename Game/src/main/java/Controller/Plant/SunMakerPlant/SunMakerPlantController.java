@@ -1,5 +1,8 @@
 package Controller.Plant.SunMakerPlant;
 
+import Model.Plant.SunMakerPlant.Day.Sunflower;
+import Model.Plant.SunMakerPlant.ProductionSpeed;
+import Model.Plant.SunMakerPlant.SunMakerPlant;
 import Model.Sun.Sun;
 import javafx.application.Platform;
 import javafx.scene.image.Image;
@@ -31,7 +34,9 @@ public class SunMakerPlantController{
                 while(true){
 
                     try {
-                        Thread.sleep(10000);
+                        if((new Sunflower()).getProductionSpeed().equals(ProductionSpeed.MID)){
+                           Thread.sleep(10000);
+                        }
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);
                     }

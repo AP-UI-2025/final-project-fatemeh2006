@@ -42,8 +42,8 @@ public class SunMakerPlantController{
                             ImageView sunImageView = new ImageView(sunImage);
                             sunImageView.setVisible(true);
                             pane.getChildren().add(sunImageView);
-                            sunImageView.setX(sunflowerImageView.getLayoutX()-30);
-                            sunImageView.setY(sunflowerImageView.getLayoutY()-30);
+                            sunImageView.setX(sunflowerImageView.localToScene(0,0).getX()+30);
+                            sunImageView.setY(sunflowerImageView.localToScene(0,0).getY());
                             sunImageView.setFitWidth(78);
                             sunImageView.setFitHeight(79);
                             sunImageView.setPreserveRatio(true);

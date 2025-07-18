@@ -109,7 +109,7 @@ public class Game1 implements Initializable {
                             isSun = false;
                         }
 
-                        SunMakerPlantController.getInstance().produceSun(imgView,cell);
+                        SunMakerPlantController.getInstance().produceSun(imgView,mainPane);
 
 
                     }

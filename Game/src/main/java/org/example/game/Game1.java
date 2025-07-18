@@ -1,8 +1,10 @@
 package org.example.game;
 
+import Controller.Plant.SunMakerPlant.SunMakerPlantController;
 import Controller.SunController;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
+import Model.Sun.Sun;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -35,6 +37,8 @@ public class Game1 implements Initializable {
 
     @FXML
     private Label sunScoreLabel;
+    @FXML
+    private AnchorPane mainPane;
 
     @FXML
     private ImageView sunflowerCardImageView;
@@ -42,7 +46,7 @@ public class Game1 implements Initializable {
     private boolean isSun;
     private boolean isPeashooter;
 
-    public static int sunScoreCount=0;
+    public static int sunScoreCount=50;
 
 
     @Override
@@ -104,6 +108,10 @@ public class Game1 implements Initializable {
                             cell.getChildren().add(imgView);
                             isSun = false;
                         }
+
+                        SunMakerPlantController.getInstance().produceSun(imgView,cell);
+
+
                     }
                     if(isPeashooter){
                         PeaShooter peaShooter=new PeaShooter();

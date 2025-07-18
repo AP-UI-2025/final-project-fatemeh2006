@@ -5,6 +5,7 @@ import javafx.application.Platform;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import org.example.game.Game1;
 
 import java.nio.file.Paths;
 
@@ -39,12 +40,19 @@ public class SunMakerPlantController{
                         try {
                             Image sunImage = new Image(Paths.get(new Sun().getImagePath()).toUri().toString());
                             ImageView sunImageView = new ImageView(sunImage);
+                            sunImageView.setVisible(true);
                             pane.getChildren().add(sunImageView);
                             sunImageView.setX(sunflowerImageView.getLayoutX()-30);
                             sunImageView.setY(sunflowerImageView.getLayoutY()-30);
                             sunImageView.setFitWidth(78);
                             sunImageView.setFitHeight(79);
                             sunImageView.setPreserveRatio(true);
+
+                            sunImageView.setOnMouseClicked(mouseEvent -> {
+                                sunImageView.setVisible(false);
+                                Game1.sunScoreCount+=25;
+                            });
+
                         } catch (Exception e) {
                             e.printStackTrace();
                         }

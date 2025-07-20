@@ -2,6 +2,7 @@ package org.example.game;
 
 import Controller.Plant.SunMakerPlant.SunMakerPlantController;
 import Controller.SunController;
+import Controller.Zombie.ZombieController;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Sun.Sun;
@@ -73,40 +74,9 @@ public class Game1 implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-            ArrayList<Zombie> allZombie = new ArrayList<>();
-        new Thread(() -> {
-            for (int i = 0; i < 10; i++) {
-                try {
-                    Thread.sleep(10000);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                Zombie newZombie = new Zombie();
-                allZombie.add(newZombie);
-                int finalI = i;
-                Platform.runLater(() -> {
-                    if ((finalI % 5) == 1)
-                        first.getChildren().add(newZombie.getWalkingImageView());
-                    if ((finalI % 5) == 2)
-                        second.getChildren().add(newZombie.getWalkingImageView());
-                    if (finalI % 5 == 3)
-                        third.getChildren().add(newZombie.getWalkingImageView());
-                    if (finalI % 5 == 4)
-                        forth.getChildren().add(newZombie.getWalkingImageView());
-                    if (finalI % 5 == 0)
-                        fifth.getChildren().add(newZombie.getWalkingImageView());
 
-                    TranslateTransition transition=new TranslateTransition();
-                    transition.setDuration(Duration.millis(70000));
-                    transition.setNode(newZombie.getWalkingImageView());
-
-                    transition.setByX(-600);
-
-                    transition.play();
-                });
-            }
-        }).start();
-
+        ZombieController zombieController=new ZombieController(first,second,third,forth,fifth);
+        zombieController.start();
 
 
         new Thread(()->{
@@ -186,24 +156,5 @@ public class Game1 implements Initializable {
             }
         }
 
-        Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(5),actionEvent -> {
-            for (int i = 0; i < 5; i++) {
-               Zombie newZombie = new Zombie();
-                allZombie.add(newZombie);
-                int finalI = i;
-                    if ((finalI % 5) == 1)
-                        first.getChildren().add(newZombie.getWalkingImageView());
-                    if ((finalI % 5) == 2)
-                        second.getChildren().add(newZombie.getWalkingImageView());
-                    if (finalI % 5 == 3)
-                        third.getChildren().add(newZombie.getWalkingImageView());
-                    if (finalI % 5 == 4)
-                        forth.getChildren().add(newZombie.getWalkingImageView());
-                    if (finalI % 5 == 0)
-                        fifth.getChildren().add(newZombie.getWalkingImageView());
-            }
-        }));
-        suddenTimeline.setCycleCount(1);
-        //suddenTimeline.play();
     }
 }

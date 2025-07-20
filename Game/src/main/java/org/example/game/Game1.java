@@ -68,22 +68,32 @@ public class Game1 implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        ArrayList<Zombie> allZombie=new ArrayList<>();
-        for (int i = 0; i < 5; i++) {
-            Zombie newZombie=new Zombie();
-            allZombie.add(newZombie);
-            if((i%5)==1)
-              first.getChildren().add(newZombie.getWalkingImageView());
-            if((i%5)==2)
-                second.getChildren().add(newZombie.getWalkingImageView());
-            if(i%5==3)
-                third.getChildren().add(newZombie.getWalkingImageView());
-            if(i%5==4)
-                forth.getChildren().add(newZombie.getWalkingImageView());
-            if(i%5==0)
-                fifth.getChildren().add(newZombie.getWalkingImageView());
-
-        }
+        new Thread(() -> {
+            ArrayList<Zombie> allZombie = new ArrayList<>();
+            for (int i = 0; i < 5; i++) {
+                try {
+                    Thread.sleep(5000); // عملیات خواب در پس‌زمینه
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                Zombie newZombie = new Zombie();
+                allZombie.add(newZombie);
+                // بروزرسانی UI در ترد جاواFX
+                int finalI = i;
+                Platform.runLater(() -> {
+                    if ((finalI % 5) == 1)
+                        first.getChildren().add(newZombie.getWalkingImageView());
+                    if ((finalI % 5) == 2)
+                        second.getChildren().add(newZombie.getWalkingImageView());
+                    if (finalI % 5 == 3)
+                        third.getChildren().add(newZombie.getWalkingImageView());
+                    if (finalI % 5 == 4)
+                        forth.getChildren().add(newZombie.getWalkingImageView());
+                    if (finalI % 5 == 0)
+                        fifth.getChildren().add(newZombie.getWalkingImageView());
+                });
+            }
+        }).start();
 
 
 

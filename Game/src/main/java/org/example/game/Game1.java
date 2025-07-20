@@ -7,6 +7,8 @@ import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Sun.Sun;
 import Model.Zombie.SimpleZombie.Zombie;
 import javafx.animation.AnimationTimer;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -14,6 +16,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.util.Duration;
 
 import java.net.URL;
 import java.nio.file.Paths;
@@ -93,7 +96,7 @@ public class Game1 implements Initializable {
                         fifth.getChildren().add(newZombie.getWalkingImageView());
                 });
             }
-        }).start();
+        });
 
 
 
@@ -173,5 +176,25 @@ public class Game1 implements Initializable {
 
             }
         }
+
+        Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(5),actionEvent -> {
+            for (int i = 0; i < 5; i++) {
+                Zombie newZombie = new Zombie();
+                // بروزرسانی UI در ترد جاواFX
+                int finalI = i;
+                    if ((finalI % 5) == 1)
+                        first.getChildren().add(newZombie.getWalkingImageView());
+                    if ((finalI % 5) == 2)
+                        second.getChildren().add(newZombie.getWalkingImageView());
+                    if (finalI % 5 == 3)
+                        third.getChildren().add(newZombie.getWalkingImageView());
+                    if (finalI % 5 == 4)
+                        forth.getChildren().add(newZombie.getWalkingImageView());
+                    if (finalI % 5 == 0)
+                        fifth.getChildren().add(newZombie.getWalkingImageView());
+            }
+        }));
+        suddenTimeline.setCycleCount(1);
+        suddenTimeline.play();
     }
 }

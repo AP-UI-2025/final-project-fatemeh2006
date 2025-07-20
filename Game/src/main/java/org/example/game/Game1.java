@@ -5,6 +5,7 @@ import Controller.SunController;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Sun.Sun;
+import Model.Zombie.ResistiveZombie.ConeheadZombie;
 import Model.Zombie.SimpleZombie.Zombie;
 import javafx.animation.AnimationTimer;
 import javafx.animation.KeyFrame;
@@ -71,17 +72,16 @@ public class Game1 implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        new Thread(() -> {
             ArrayList<Zombie> allZombie = new ArrayList<>();
+        new Thread(() -> {
             for (int i = 0; i < 5; i++) {
                 try {
-                    Thread.sleep(5000); // عملیات خواب در پس‌زمینه
+                    Thread.sleep(5000);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
                 Zombie newZombie = new Zombie();
                 allZombie.add(newZombie);
-                // بروزرسانی UI در ترد جاواFX
                 int finalI = i;
                 Platform.runLater(() -> {
                     if ((finalI % 5) == 1)
@@ -96,7 +96,7 @@ public class Game1 implements Initializable {
                         fifth.getChildren().add(newZombie.getWalkingImageView());
                 });
             }
-        });
+        }).start();
 
 
 
@@ -179,8 +179,8 @@ public class Game1 implements Initializable {
 
         Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(5),actionEvent -> {
             for (int i = 0; i < 5; i++) {
-                Zombie newZombie = new Zombie();
-                // بروزرسانی UI در ترد جاواFX
+               Zombie newZombie = new Zombie();
+                allZombie.add(newZombie);
                 int finalI = i;
                     if ((finalI % 5) == 1)
                         first.getChildren().add(newZombie.getWalkingImageView());

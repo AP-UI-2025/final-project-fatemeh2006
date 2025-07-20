@@ -11,7 +11,7 @@ public class ConeheadZombie extends ResistiveZombie{
 
     private String gifPath;
     private Image walkingImage;
-    private ImageView walkingImageView;
+    private ImageView walkingImageView=new ImageView();
 
     public ConeheadZombie() {
         super(ZombieHealth.MID,ZombieSpeed.LOW,20);

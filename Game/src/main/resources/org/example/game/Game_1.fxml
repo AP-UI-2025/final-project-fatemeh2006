@@ -59,10 +59,10 @@
       </GridPane>
       <ImageView fx:id="firstSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="198.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true" />
       <ImageView fx:id="secondSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="436.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
-      <Pane fx:id="first" layoutX="692.0" layoutY="69.0" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="second" layoutX="700.0" layoutY="149.0" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="third" layoutX="706.0" layoutY="232.0" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="forth" layoutX="706.0" layoutY="312.0" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="fifth" layoutX="706.0" layoutY="392.0" prefHeight="80.0" prefWidth="80.0" />
+      <Pane fx:id="first" layoutX="754.0" layoutY="76.0" prefHeight="80.0" prefWidth="80.0" />
+      <Pane fx:id="second" layoutX="760.0" layoutY="152.0" prefHeight="80.0" prefWidth="80.0" />
+      <Pane fx:id="third" layoutX="760.0" layoutY="232.0" prefHeight="80.0" prefWidth="80.0" />
+      <Pane fx:id="forth" layoutX="760.0" layoutY="312.0" prefHeight="80.0" prefWidth="80.0" />
+      <Pane fx:id="fifth" layoutX="760.0" layoutY="392.0" prefHeight="80.0" prefWidth="80.0" />
    </children>
 </AnchorPane>

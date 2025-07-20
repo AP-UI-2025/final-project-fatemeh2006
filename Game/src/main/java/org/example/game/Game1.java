@@ -10,6 +10,7 @@ import Model.Zombie.SimpleZombie.Zombie;
 import javafx.animation.AnimationTimer;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -74,9 +75,9 @@ public class Game1 implements Initializable {
 
             ArrayList<Zombie> allZombie = new ArrayList<>();
         new Thread(() -> {
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < 10; i++) {
                 try {
-                    Thread.sleep(5000);
+                    Thread.sleep(10000);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
@@ -94,6 +95,14 @@ public class Game1 implements Initializable {
                         forth.getChildren().add(newZombie.getWalkingImageView());
                     if (finalI % 5 == 0)
                         fifth.getChildren().add(newZombie.getWalkingImageView());
+
+                    TranslateTransition transition=new TranslateTransition();
+                    transition.setDuration(Duration.millis(70000));
+                    transition.setNode(newZombie.getWalkingImageView());
+
+                    transition.setByX(-600);
+
+                    transition.play();
                 });
             }
         }).start();
@@ -195,6 +204,6 @@ public class Game1 implements Initializable {
             }
         }));
         suddenTimeline.setCycleCount(1);
-        suddenTimeline.play();
+        //suddenTimeline.play();
     }
 }

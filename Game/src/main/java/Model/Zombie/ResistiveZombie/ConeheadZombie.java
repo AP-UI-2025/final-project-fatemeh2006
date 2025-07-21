@@ -16,7 +16,7 @@ public class ConeheadZombie extends ResistiveZombie{
     public ConeheadZombie() {
         super(ZombieHealth.MID,ZombieSpeed.LOW,20);
         super.setDay(true);
-        gifPath= Paths.get("src/main/resources/Images/InShot_20250720_124049837.gif").toAbsolutePath().toString();
+        gifPath= Paths.get("src/main/resources/Images/ConeheadZombie.gif").toAbsolutePath().toString();
         walkingImage=new Image(gifPath);
         walkingImageView.setImage(walkingImage);
     }

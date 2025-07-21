@@ -19,8 +19,8 @@ public class ConeheadZombie extends ResistiveZombie{
         gifPath= Paths.get("src/main/resources/Images/ConeheadZombie.gif").toAbsolutePath().toString();
         walkingImage=new Image(gifPath);
         walkingImageView.setImage(walkingImage);
-        walkingImageView.setFitHeight(80);
-        walkingImageView.setFitWidth(80);
+        walkingImageView.setFitHeight(70);
+        walkingImageView.setFitWidth(70);
         walkingImageView.setPreserveRatio(true);
     }
 

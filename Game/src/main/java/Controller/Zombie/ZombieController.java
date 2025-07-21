@@ -2,6 +2,7 @@ package Controller.Zombie;
 
 import Model.Zombie.SimpleZombie.Zombie;
 import javafx.animation.KeyFrame;
+import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
@@ -59,30 +60,39 @@ public class ZombieController extends Thread{
                 transition.play();
             }
 
+            PauseTransition pause=new PauseTransition(Duration.seconds(20));
 
-            for (int i = 0; i < 5; i++) {
-                Zombie newZombie = new Zombie();
-                allZombie.add(newZombie);
-                int finalI = i;
-                if ((finalI % 5) == 1)
-                    first.getChildren().add(newZombie.getWalkingImageView());
-                if ((finalI % 5) == 2)
-                    second.getChildren().add(newZombie.getWalkingImageView());
-                if (finalI % 5 == 3)
-                    third.getChildren().add(newZombie.getWalkingImageView());
-                if (finalI % 5 == 4)
-                    forth.getChildren().add(newZombie.getWalkingImageView());
-                if (finalI % 5 == 0)
-                    fifth.getChildren().add(newZombie.getWalkingImageView());
+            pause.play();
 
-                TranslateTransition transition=new TranslateTransition();
-                transition.setDuration(Duration.millis(70000));
-                transition.setNode(newZombie.getWalkingImageView());
+            pause.setOnFinished(event->{
 
-                transition.setByX(-800);
+                for (int i = 0; i < 5; i++) {
+                    Zombie newZombie = new Zombie();
+                    allZombie.add(newZombie);
+                    int finalI = i;
+                    if ((finalI % 5) == 1)
+                        first.getChildren().add(newZombie.getWalkingImageView());
+                    if ((finalI % 5) == 2)
+                        second.getChildren().add(newZombie.getWalkingImageView());
+                    if (finalI % 5 == 3)
+                        third.getChildren().add(newZombie.getWalkingImageView());
+                    if (finalI % 5 == 4)
+                        forth.getChildren().add(newZombie.getWalkingImageView());
+                    if (finalI % 5 == 0)
+                        fifth.getChildren().add(newZombie.getWalkingImageView());
 
-                transition.play();
-            }
+                    TranslateTransition transition=new TranslateTransition();
+                    transition.setDuration(Duration.millis(70000));
+                    transition.setNode(newZombie.getWalkingImageView());
+
+                    transition.setByX(-800);
+
+                    transition.play();
+                }
+
+            });
+
+
 
         }));
         suddenTimeline.setCycleCount(2);

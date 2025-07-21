@@ -100,7 +100,6 @@ public class Game1 implements Initializable {
             if(sunScoreCount>=50){
             isSun=true;
             isPeashooter=false;
-            sunScoreCount-=50;
             }
         });
 
@@ -108,13 +107,12 @@ public class Game1 implements Initializable {
             if(sunScoreCount>=100){
                 isPeashooter=true;
                 isSun=false;
-                sunScoreCount-=100;
             }
 
         });
 
 
-        ArrayList<StackPane> panes=new ArrayList<>();
+        ArrayList<Pane> panes=new ArrayList<>();
 
         for (int col = 0; col < 9; col++) {
             for (int row = 0; row < 5; row++) {
@@ -124,75 +122,84 @@ public class Game1 implements Initializable {
                 cell.setPrefWidth(73);
                 cell.setPrefHeight(81);
                 gridPane.add(cell, col, row);
-
                 panes.add(cell);
 
-                cell.setOnMouseClicked(mouseEvent -> {
-                    System.out.println("Issun: "+isSun);
-                    System.out.println("Pea: "+isPeashooter);
-                    if(isSun){
-                        Sunflower sunflower=new Sunflower();
-                        Image sunflowerImg = new Image(sunflower.getGifPath());
-                        ImageView sunflowerImgView = new ImageView(sunflowerImg);
-                        sunflowerImgView.setFitWidth(70);
-                        sunflowerImgView.setFitHeight(80);
-                            cell.getChildren().add(sunflowerImgView);
-                            isSun = false;
-
-
-                        SunMakerPlantController.getInstance().produceSun(sunflowerImgView,mainPane);
-
-
-                    }
-                    if(isPeashooter){
-                        PeaShooter peaShooter=new PeaShooter();
-                        Image peashooterImg = new Image(peaShooter.getGifPath());
-                        ImageView peashooterImgView = new ImageView(peashooterImg);
-                        peashooterImgView.setFitWidth(70);
-                        peashooterImgView.setFitHeight(80);
-                            cell.getChildren().add(peashooterImgView);
-                            isPeashooter = false;
-
-                    }
-                });
+//                System.out.println("Issun: "+isSun);
+//                System.out.println("Pea: "+isPeashooter);
+//                cell.setOnMouseClicked(mouseEvent -> {
+//                    System.out.println("Issun: "+isSun);
+//                    System.out.println("Pea: "+isPeashooter);
+//                    if(isSun){
+//                        Sunflower sunflower=new Sunflower();
+//                        Image sunflowerImg = new Image(sunflower.getGifPath());
+//                        ImageView sunflowerImgView = new ImageView(sunflowerImg);
+//                        sunflowerImgView.setFitWidth(70);
+//                        sunflowerImgView.setFitHeight(80);
+//                        sunflowerImgView.setMouseTransparent(false);
+//                            cell.getChildren().add(sunflowerImgView);
+//                            isSun = false;
+//                        sunScoreCount-=50;
+//
+//
+//                        SunMakerPlantController.getInstance().produceSun(sunflowerImgView,mainPane);
+//
+//
+//                    }
+//                    if(isPeashooter){
+//                        PeaShooter peaShooter=new PeaShooter();
+//                        Image peashooterImg = new Image(peaShooter.getGifPath());
+//                        ImageView peashooterImgView = new ImageView(peashooterImg);
+//                        peashooterImgView.setFitWidth(70);
+//                        peashooterImgView.setFitHeight(80);
+//                        peashooterImgView.setMouseTransparent(false);
+//                            cell.getChildren().add(peashooterImgView);
+//                            isPeashooter = false;
+//                        sunScoreCount-=100;
+//
+//                    }
+//                });
 
             }
         }
+
+
 
         for (int i = 0; i < 9; i++) {
 
 
             int finalI = i;
             panes.get(i).setOnMouseClicked(mouseEvent -> {
-                if(isSun){
-                    Sunflower sunflower=new Sunflower();
+                if (isSun) {
+                    Sunflower sunflower = new Sunflower();
                     Image sunflowerImg = new Image(sunflower.getGifPath());
                     ImageView sunflowerImgView = new ImageView(sunflowerImg);
                     sunflowerImgView.setFitWidth(70);
                     sunflowerImgView.setFitHeight(80);
                     panes.get(finalI).getChildren().add(sunflowerImgView);
                     isSun = false;
+                    sunScoreCount-=50;
 
 
-                    SunMakerPlantController.getInstance().produceSun(sunflowerImgView,mainPane);
+                    SunMakerPlantController.getInstance().produceSun(sunflowerImgView, mainPane);
 
 
                 }
-                if(isPeashooter){
-                    PeaShooter peaShooter=new PeaShooter();
+                if (isPeashooter) {
+                    PeaShooter peaShooter = new PeaShooter();
                     Image peashooterImg = new Image(peaShooter.getGifPath());
                     ImageView peashooterImgView = new ImageView(peashooterImg);
                     peashooterImgView.setFitWidth(70);
                     peashooterImgView.setFitHeight(80);
                     panes.get(finalI).getChildren().add(peashooterImgView);
                     isPeashooter = false;
+                    sunScoreCount-=100;
 
                 }
             });
-
         }
+    }
 
-            }
+
 
     }
 

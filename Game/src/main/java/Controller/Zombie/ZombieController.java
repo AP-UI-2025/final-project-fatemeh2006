@@ -54,6 +54,7 @@ public class ZombieController extends Thread{
                 transition.setByX(-800);
 
                 transition.play();
+
             }
 
             for (int i = 2; i < 5; i++) {
@@ -103,6 +104,7 @@ public class ZombieController extends Thread{
                     transition.setByX(-800);
 
                     transition.play();
+
                 }
 
             });

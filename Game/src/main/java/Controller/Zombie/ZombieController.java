@@ -37,7 +37,7 @@ public class ZombieController extends Thread{
     @Override
     public void run(){
 
-        Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(10), actionEvent -> {
+        Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(300), actionEvent -> {
             for (int i = 0; i < 2; i++) {
                 WalkingZombie newWalkingZombie = new WalkingZombie();
 
@@ -124,41 +124,45 @@ public class ZombieController extends Thread{
 
             int finalI = i;
             Platform.runLater(() -> {
+
+                TranslateTransition transition=new TranslateTransition();
+                transition.setDuration(Duration.millis(70000));
+                transition.setByX(-800);
+
                 if ((finalI % 5) == 1)
                 {
                     first.getChildren().add(newWalkingZombie.getWalkingImageView());
                     allZombies.add(newWalkingZombie);
+                    transition.setNode(newWalkingZombie.getWalkingImageView());
                 }
                 if ((finalI % 5) == 2)
                 {
                     second.getChildren().add(newWalkingZombie.getWalkingImageView());
                     allZombies.add(newWalkingZombie);
+                    transition.setNode(newWalkingZombie.getWalkingImageView());
                 }
                 if (finalI % 5 == 3)
                 {
                     third.getChildren().add(newConeheadZombie.getWalkingImageView());
                     allZombies.add(newConeheadZombie);
+                    transition.setNode(newConeheadZombie.getWalkingImageView());
                 }
                 if (finalI % 5 == 4)
                 {
                     forth.getChildren().add(newWalkingZombie.getWalkingImageView());
                     allZombies.add(newWalkingZombie);
+                    transition.setNode(newWalkingZombie.getWalkingImageView());
                 }
                 if (finalI % 5 == 0)
                 {
                     fifth.getChildren().add(newConeheadZombie.getWalkingImageView());
                     allZombies.add(newConeheadZombie);
+                    transition.setNode(newConeheadZombie.getWalkingImageView());
                 }
-
-                TranslateTransition transition=new TranslateTransition();
-                transition.setDuration(Duration.millis(70000));
-                transition.setNode(newWalkingZombie.getWalkingImageView());
-
-                transition.setByX(-800);
 
                 transition.play();
 
-                    progressBar.setProgress(progressBar.getProgress() + 1.0/ 30);
+                progressBar.setProgress(progressBar.getProgress() + 1.0/ 30);
             });
         }
 

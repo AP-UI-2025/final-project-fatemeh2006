@@ -5,30 +5,17 @@ import Controller.SunController;
 import Controller.Zombie.ZombieController;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
-import Model.Sun.Sun;
-import Model.Zombie.ResistiveZombie.ConeheadZombie;
-import Model.Zombie.SimpleZombie.Zombie;
-import javafx.animation.AnimationTimer;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.util.Duration;
 
 import java.net.URL;
-import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.ResourceBundle;
-import java.util.function.Predicate;
 
 public class Game1 implements Initializable {
 

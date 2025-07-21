@@ -7,12 +7,12 @@ import javafx.scene.image.ImageView;
 
 import java.nio.file.Paths;
 
-public class Zombie extends SimpleZombie{
+public class WalkingZombie extends SimpleZombie{
 
     private String gifPath;
     private Image walkingImage;
     private ImageView walkingImageView=new ImageView();
-    public Zombie() {
+    public WalkingZombie() {
         super(ZombieHealth.LOW, ZombieSpeed.LOW, 10);
         super.setDay(true);
         gifPath= Paths.get("src/main/resources/Images/animation.gif").toAbsolutePath().toString();

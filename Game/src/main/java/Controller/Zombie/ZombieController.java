@@ -37,7 +37,7 @@ public class ZombieController extends Thread{
     @Override
     public void run(){
 
-        Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(300), actionEvent -> {
+        Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(10), actionEvent -> {
             for (int i = 0; i < 2; i++) {
                 WalkingZombie newWalkingZombie = new WalkingZombie();
 
@@ -120,19 +120,35 @@ public class ZombieController extends Thread{
                 e.printStackTrace();
             }
             WalkingZombie newWalkingZombie = new WalkingZombie();
-            allZombies.add(newWalkingZombie);
+            ConeheadZombie newConeheadZombie=new ConeheadZombie();
+
             int finalI = i;
             Platform.runLater(() -> {
                 if ((finalI % 5) == 1)
+                {
                     first.getChildren().add(newWalkingZombie.getWalkingImageView());
+                    allZombies.add(newWalkingZombie);
+                }
                 if ((finalI % 5) == 2)
+                {
                     second.getChildren().add(newWalkingZombie.getWalkingImageView());
+                    allZombies.add(newWalkingZombie);
+                }
                 if (finalI % 5 == 3)
-                    third.getChildren().add(newWalkingZombie.getWalkingImageView());
+                {
+                    third.getChildren().add(newConeheadZombie.getWalkingImageView());
+                    allZombies.add(newConeheadZombie);
+                }
                 if (finalI % 5 == 4)
+                {
                     forth.getChildren().add(newWalkingZombie.getWalkingImageView());
+                    allZombies.add(newWalkingZombie);
+                }
                 if (finalI % 5 == 0)
-                    fifth.getChildren().add(newWalkingZombie.getWalkingImageView());
+                {
+                    fifth.getChildren().add(newConeheadZombie.getWalkingImageView());
+                    allZombies.add(newConeheadZombie);
+                }
 
                 TranslateTransition transition=new TranslateTransition();
                 transition.setDuration(Duration.millis(70000));

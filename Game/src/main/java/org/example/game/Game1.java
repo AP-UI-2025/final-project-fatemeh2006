@@ -196,7 +196,9 @@ public class Game1 implements Initializable {
                     isPeashooter = false;
                     sunScoreCount-=100;
 
-
+                    Rectangle rectangle=new Rectangle(peashooterImgView.localToScene(0,0).getX(),peashooterImgView.localToScene(0,0).getY(),first.localToScene(0,0).getX(),first.localToScene(0,0).getY());
+                    rectangle.setFill(Color.WHITE);
+                    mainPane.getChildren().add(rectangle);
 
                 }
             });

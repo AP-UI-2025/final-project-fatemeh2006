@@ -200,7 +200,7 @@ public class Game1 implements Initializable {
                    // rectangle.setFill(Color.WHITE);
                    // mainPane.getChildren().add(rectangle);
 
-                    plantArea plantArea =new plantArea(rectangle);
+                    plantArea plantArea =new plantArea(rectangle,peashooterCardImageView);
                     plantArea.start();
 
 

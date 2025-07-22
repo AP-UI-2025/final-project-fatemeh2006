@@ -4,15 +4,18 @@ import Controller.Zombie.ZombieController;
 import Model.Zombie.ResistiveZombie.ConeheadZombie;
 import Model.Zombie.SimpleZombie.WalkingZombie;
 import Model.Zombie.Zombie;
+import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 
 import java.util.ArrayList;
 
 public class plantArea extends Thread {
     private Rectangle targetArea;
+    private ImageView peaShooterImageView;
 
-    public plantArea(Rectangle rectangle){
+    public plantArea(Rectangle rectangle,ImageView peaShooterImageView){
         this.targetArea=rectangle;
+        this.peaShooterImageView=peaShooterImageView;
     }
 
     @Override
@@ -30,13 +33,15 @@ public class plantArea extends Thread {
             for (WalkingZombie walkingZombie: allWalking){
                 if(targetArea.intersects(walkingZombie.getWalkingImageView().localToScene(walkingZombie.getWalkingImageView().getBoundsInLocal())))
                 {
-                    System.out.println("hello"+walkingZombie.getGifPath());
+                    PeaMove peaMove=new PeaMove(walkingZombie.getWalkingImageView(),peaShooterImageView);
+                    peaMove.start();
                 }
             }
             for (ConeheadZombie coneheadZombie: allConeHead){
                 if(targetArea.intersects(coneheadZombie.getWalkingImageView().localToScene(coneheadZombie.getWalkingImageView().getBoundsInLocal())))
                 {
-                    System.out.println("hello"+coneheadZombie.getGifPath());
+                    PeaMove peaMove=new PeaMove(coneheadZombie.getWalkingImageView(),peaShooterImageView);
+                    peaMove.start();
                 }
             }
 

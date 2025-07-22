@@ -1,5 +1,8 @@
 package Model.Zombie;
 
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
 abstract public class Zombie {
 
     private ZombieHealth zombieHealth;

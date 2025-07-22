@@ -1,5 +1,6 @@
 package org.example.game;
 
+import Controller.Plant.SunMakerPlant.PeaMove;
 import Controller.Plant.SunMakerPlant.SunMakerPlantController;
 import Controller.SunController;
 import Controller.Zombie.ZombieController;
@@ -197,8 +198,13 @@ public class Game1 implements Initializable {
                     sunScoreCount-=100;
 
                     Rectangle rectangle=new Rectangle(peashooterImgView.localToScene(0,0).getX(),peashooterImgView.localToScene(0,0).getY(),first.localToScene(0,0).getX(),first.localToScene(0,0).getY());
-                    rectangle.setFill(Color.WHITE);
-                    mainPane.getChildren().add(rectangle);
+                   // rectangle.setFill(Color.WHITE);
+                   // mainPane.getChildren().add(rectangle);
+
+                    PeaMove peaMove=new PeaMove(rectangle);
+                    peaMove.start();
+
+
 
                 }
             });

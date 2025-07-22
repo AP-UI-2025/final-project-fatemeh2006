@@ -21,6 +21,7 @@ public class WalkingZombie extends SimpleZombie{
         walkingImageView.setFitHeight(100);
         walkingImageView.setFitWidth(100);
         walkingImageView.setPreserveRatio(true);
+        walkingImageView.setMouseTransparent(false);
     }
 
     public String getGifPath() {

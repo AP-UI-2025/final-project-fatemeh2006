@@ -22,6 +22,7 @@ public class ConeheadZombie extends ResistiveZombie{
         walkingImageView.setFitHeight(60);
         walkingImageView.setFitWidth(60);
         walkingImageView.setPreserveRatio(true);
+        walkingImageView.setMouseTransparent(false);
     }
 
     public String getGifPath() {

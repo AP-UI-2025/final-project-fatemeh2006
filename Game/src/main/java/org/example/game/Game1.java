@@ -13,6 +13,8 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -121,8 +123,8 @@ public class Game1 implements Initializable {
                 StackPane cell = new StackPane();
                 cell.setPrefWidth(73);
                 cell.setPrefHeight(81);
-                gridPane.add(cell, col, row);
                 panes.add(cell);
+                gridPane.add(cell, col, row);
 
 //                System.out.println("Issun: "+isSun);
 //                System.out.println("Pea: "+isPeashooter);
@@ -164,7 +166,7 @@ public class Game1 implements Initializable {
 
 
 
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i < 45; i++) {
 
 
             int finalI = i;
@@ -193,6 +195,8 @@ public class Game1 implements Initializable {
                     panes.get(finalI).getChildren().add(peashooterImgView);
                     isPeashooter = false;
                     sunScoreCount-=100;
+
+
 
                 }
             });

@@ -6,13 +6,12 @@ import Model.Zombie.SimpleZombie.WalkingZombie;
 import Model.Zombie.Zombie;
 import javafx.scene.shape.Rectangle;
 
-import javax.swing.*;
 import java.util.ArrayList;
 
-public class PeaMove extends Thread {
+public class plantArea extends Thread {
     private Rectangle targetArea;
 
-    public PeaMove(Rectangle rectangle){
+    public plantArea(Rectangle rectangle){
         this.targetArea=rectangle;
     }
 

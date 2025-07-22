@@ -1,6 +1,6 @@
 package org.example.game;
 
-import Controller.Plant.SunMakerPlant.PeaMove;
+import Controller.Plant.SunMakerPlant.plantArea;
 import Controller.Plant.SunMakerPlant.SunMakerPlantController;
 import Controller.SunController;
 import Controller.Zombie.ZombieController;
@@ -14,7 +14,6 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
@@ -201,8 +200,8 @@ public class Game1 implements Initializable {
                    // rectangle.setFill(Color.WHITE);
                    // mainPane.getChildren().add(rectangle);
 
-                    PeaMove peaMove=new PeaMove(rectangle);
-                    peaMove.start();
+                    plantArea plantArea =new plantArea(rectangle);
+                    plantArea.start();
 
 
 

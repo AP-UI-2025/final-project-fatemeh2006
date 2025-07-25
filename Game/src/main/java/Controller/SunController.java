@@ -11,11 +11,11 @@ import org.example.game.Game1;
 
 public class SunController extends Thread{
 
-    private ImageView sunImageView;
-    private Sun sun;
-    private TranslateTransition transition;
-    private double x;
-    private double y;
+    private final ImageView sunImageView;
+    private final Sun sun;
+    private final TranslateTransition transition;
+    private final double x;
+    private final double y;
 
     public SunController(ImageView sunImageView){
         this.sunImageView=sunImageView;

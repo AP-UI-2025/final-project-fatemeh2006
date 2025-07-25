@@ -7,13 +7,13 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 
 
-public class plantArea extends Thread {
+public class PlantArea extends Thread {
     private final Rectangle targetArea;
     private final Pane mainPane;
     private final Plant plant;
 
 
-    public plantArea(Rectangle rectangle, Plant plant, Pane mainPane){
+    public PlantArea(Rectangle rectangle, Plant plant, Pane mainPane){
         this.targetArea=rectangle;
         this.plant = plant;
         this.mainPane=mainPane;

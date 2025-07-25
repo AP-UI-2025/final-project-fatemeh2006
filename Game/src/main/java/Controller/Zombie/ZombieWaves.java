@@ -1,6 +1,6 @@
 package Controller.Zombie;
 
-import Model.Plant.Plant;
+
 import Model.Zombie.ResistiveZombie.ConeheadZombie;
 import Model.Zombie.SimpleZombie.WalkingZombie;
 import Model.Zombie.Zombie;

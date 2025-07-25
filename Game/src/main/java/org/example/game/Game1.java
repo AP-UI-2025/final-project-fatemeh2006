@@ -1,7 +1,7 @@
 package org.example.game;
 
 import Controller.Plant.PlantController;
-import Controller.Plant.plantArea;
+import Controller.Plant.PlantArea;
 import Controller.SunController;
 import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
@@ -134,7 +134,7 @@ public class Game1 implements Initializable {
                     sunScoreCount-=100;
 
                     Rectangle rectangle=new Rectangle(peaShooter.getPlantImageView().localToScene(0,0).getX(),peaShooter.getPlantImageView().localToScene(0,0).getY(),first.localToScene(0,0).getX(),first.localToScene(0,0).getY());
-                    plantArea plantArea =new plantArea(rectangle,peaShooter,panes.get(finalI));
+                    PlantArea plantArea =new PlantArea(rectangle,peaShooter,panes.get(finalI));
                     plantArea.start();
 
                 }

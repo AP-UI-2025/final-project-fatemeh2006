@@ -1,5 +1,6 @@
 package Model.Zombie;
 
+import javafx.animation.TranslateTransition;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -12,12 +13,21 @@ abstract public class Zombie {
     private String gifPath;
     private Image walkingImage;
     private ImageView walkingImageView;
+    private TranslateTransition zombieTransition;
 
     public Zombie(ZombieHealth zombieHealth, ZombieSpeed zombieSpeed, int powerToDestroyPlant) {
         this.zombieHealth = zombieHealth;
         this.zombieSpeed = zombieSpeed;
         this.powerToDestroyPlant = powerToDestroyPlant;
         this.walkingImageView=new ImageView();
+    }
+
+    public TranslateTransition getZombieTransition() {
+        return zombieTransition;
+    }
+
+    public void setZombieTransition(TranslateTransition zombieTransition) {
+        this.zombieTransition = zombieTransition;
     }
 
     public String getGifPath() {

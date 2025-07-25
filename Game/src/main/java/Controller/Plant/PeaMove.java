@@ -16,10 +16,12 @@ import javafx.util.Duration;
 public class PeaMove extends Thread {
     private final ImageView peaShooter;
     private final Zombie zombie;
+    private final Pane mainPane;
 
-    public PeaMove(Zombie zombie,ImageView peaShooter) {
+    public PeaMove(Zombie zombie,ImageView peaShooter,Pane mainPane) {
         this.peaShooter=peaShooter;
         this.zombie=zombie;
+        this.mainPane=mainPane;
     }
 
     @Override
@@ -28,7 +30,7 @@ public class PeaMove extends Thread {
         Pea.setFill(Color.LAWNGREEN);
         Pea.setRadius(10);
 
-        Pane mainPane = (Pane) peaShooter.getParent();
+        //Pane mainPane = (Pane) peaShooter.getParent();
 
         Platform.runLater(() -> {
             mainPane.getChildren().add(Pea);

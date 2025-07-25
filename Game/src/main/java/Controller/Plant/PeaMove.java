@@ -3,7 +3,6 @@ package Controller.Plant;
 import Controller.Zombie.ZombieController;
 import Model.Zombie.Zombie;
 import javafx.animation.Animation;
-import javafx.animation.PauseTransition;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.scene.image.ImageView;
@@ -30,8 +29,6 @@ public class PeaMove extends Thread {
         Pea.setFill(Color.LAWNGREEN);
         Pea.setRadius(10);
 
-        //Pane mainPane = (Pane) peaShooter.getParent();
-
         Platform.runLater(() -> {
             mainPane.getChildren().add(Pea);
             TranslateTransition transition = new TranslateTransition();
@@ -41,8 +38,6 @@ public class PeaMove extends Thread {
             transition.setFromY(peaShooter.getLayoutY() - 18);
             transition.setFromX(peaShooter.getLayoutX() +5);
             transition.play();
-
-
 
             Thread threadUpper = new Thread(() -> {
                 while (!Thread.currentThread().isInterrupted()) {

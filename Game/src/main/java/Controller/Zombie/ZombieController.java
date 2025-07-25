@@ -2,6 +2,7 @@ package Controller.Zombie;
 
 import Model.Zombie.Zombie;
 import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
@@ -32,6 +33,49 @@ public class ZombieController {
             zombie.getZombieTransition().play();
 
         });
+    }
+
+    public void eatOtherPlants(ImageView plantImageView,Pane mainPane){
+        new Thread(()->{
+
+
+            while (true) {
+
+                for (Zombie zombie: ZombieWaves.allZombies) {
+                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plantImageView.localToScene(0, 0).getX());
+                    double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plantImageView.localToScene(0, 0).getY());
+                    if ((int) deltaX < 25 && (int) deltaY<10 ) {
+
+                        Platform.runLater(() -> {
+                            zombie.getZombieTransition().stop();
+                            zombie.getZombieImageView().setImage(zombie.getEatingImage());
+
+                            PauseTransition pause=new PauseTransition(Duration.seconds(zombie.getPowerToDestroyPlant()));
+                            pause.play();
+
+                            pause.setOnFinished(actionEvent -> {
+                                mainPane.getChildren().remove(plantImageView);
+                                zombie.getZombieImageView().setImage(zombie.getWalkingImage());
+                                zombie.getZombieTransition().play();
+
+                            });
+                        });
+
+                    }
+                }
+
+
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    // این خط مهم است، می‌گوییم ترد توسط interrupt متوقف شده است
+                    Thread.currentThread().interrupt(); // مجدداً علامت‌گذاری می‌کنیم
+                    break; // حلقه را ترک می‌کنیم
+                }
+            }
+
+        }).start();
+
     }
 
 }

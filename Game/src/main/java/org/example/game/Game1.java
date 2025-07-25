@@ -174,15 +174,12 @@ public class Game1 implements Initializable {
             panes.get(i).setOnMouseClicked(mouseEvent -> {
                 if (isSun) {
                     Sunflower sunflower = new Sunflower();
-
-                    panes.get(finalI).getChildren().add(sunflowerImgView);
+                    panes.get(finalI).getChildren().add(sunflower.getPlantImageView());
                     isSun = false;
                     sunScoreCount-=50;
 
-
-                    SunMakerPlantController.getInstance().produceSun(sunflowerImgView, mainPane);
-                    ZombieController.getInstance().eatOtherPlants(sunflowerImgView,panes.get(finalI));
-
+                    SunMakerPlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane);
+                    ZombieController.getInstance().eatOtherPlants(sunflower.getPlantImageView(),panes.get(finalI));
 
                 }
                 if (isPeashooter) {
@@ -191,13 +188,9 @@ public class Game1 implements Initializable {
                     isPeashooter = false;
                     sunScoreCount-=100;
 
-
                     Rectangle rectangle=new Rectangle(peaShooter.getPlantImageView().localToScene(0,0).getX(),peaShooter.getPlantImageView().localToScene(0,0).getY(),first.localToScene(0,0).getX(),first.localToScene(0,0).getY());
                     plantArea plantArea =new plantArea(rectangle,peaShooter.getPlantImageView(),panes.get(finalI));
                     plantArea.start();
-
-
-
 
                 }
             });

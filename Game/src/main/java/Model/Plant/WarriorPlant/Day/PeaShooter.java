@@ -5,8 +5,6 @@ import Model.Plant.WarriorPlant.OffensePower;
 import Model.Plant.WarriorPlant.OffenseSpeed;
 import Model.Plant.WarriorPlant.WarriorPlant;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-
 import java.nio.file.Paths;
 
 public class PeaShooter extends WarriorPlant {

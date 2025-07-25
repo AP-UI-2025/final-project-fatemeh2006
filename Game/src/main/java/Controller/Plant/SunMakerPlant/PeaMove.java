@@ -1,6 +1,7 @@
 package Controller.Plant.SunMakerPlant;
 
-
+import Controller.Zombie.ZombieController;
+import Model.Zombie.SimpleZombie.WalkingZombie;
 import javafx.animation.Animation;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
@@ -9,6 +10,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.util.Duration;
+import org.example.game.Game1;
 
 
 public class PeaMove extends Thread {
@@ -17,10 +19,11 @@ public class PeaMove extends Thread {
     private ImageView peaShooter;
     private ImageView zombie;
 
-    public PeaMove(ImageView zombie,ImageView peaShooter) {
+    public PeaMove(ImageView zombie,ImageView peaShooter,Pane mainPane) {
 
         this.peaShooter=peaShooter;
         this.zombie=zombie;
+
 
     }
 

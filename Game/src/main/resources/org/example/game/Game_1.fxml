@@ -61,11 +61,11 @@
       </GridPane>
       <ImageView fx:id="firstSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="198.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true" />
       <ImageView fx:id="secondSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="297.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
-      <Pane fx:id="first" layoutX="754.0" layoutY="76.0" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="second" layoutX="760.0" layoutY="152.0" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="third" layoutX="760.0" layoutY="232.0" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="forth" layoutX="760.0" layoutY="312.0" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="fifth" layoutX="760.0" layoutY="392.0" prefHeight="80.0" prefWidth="80.0" />
+      <Pane fx:id="first" layoutX="754.0" layoutY="76.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
+      <Pane fx:id="second" layoutX="760.0" layoutY="152.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
+      <Pane fx:id="third" layoutX="760.0" layoutY="232.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
+      <Pane fx:id="forth" layoutX="760.0" layoutY="312.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
+      <Pane fx:id="fifth" layoutX="760.0" layoutY="392.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
       <ProgressBar fx:id="progressBar" layoutX="502.0" layoutY="477.0" nodeOrientation="RIGHT_TO_LEFT" prefWidth="200.0" progress="0.0" style="-fx-background-color: green;">
          <opaqueInsets>
             <Insets />

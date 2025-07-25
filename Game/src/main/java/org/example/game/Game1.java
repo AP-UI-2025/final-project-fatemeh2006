@@ -1,5 +1,6 @@
 package org.example.game;
 
+import Controller.Plant.SunMakerPlant.PeaMove;
 import Controller.Plant.SunMakerPlant.plantArea;
 import Controller.Plant.SunMakerPlant.SunMakerPlantController;
 import Controller.SunController;
@@ -200,8 +201,9 @@ public class Game1 implements Initializable {
                    // rectangle.setFill(Color.WHITE);
                    // mainPane.getChildren().add(rectangle);
 
-                    plantArea plantArea =new plantArea(rectangle,peashooterCardImageView);
+                    plantArea plantArea =new plantArea(rectangle,peashooterImgView,mainPane);
                     plantArea.start();
+
 
 
 

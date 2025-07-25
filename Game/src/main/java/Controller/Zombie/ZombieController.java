@@ -13,10 +13,12 @@ import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 public class ZombieController extends Thread{
 
-    public static ArrayList<Zombie> allZombies = new ArrayList<>();
+    public static Set<Zombie> allZombies = new HashSet<>();
     private final Pane first;
     private final Pane second;
     private final Pane third;

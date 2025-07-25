@@ -25,23 +25,23 @@ public class PeaMove extends Thread {
 
     @Override
     public void run() {
-        Circle Pea = new Circle();
-        Pea.setFill(Color.LAWNGREEN);
-        Pea.setRadius(10);
+        Circle pea = new Circle();
+        pea.setFill(Color.LAWNGREEN);
+        pea.setRadius(10);
 
         Platform.runLater(() -> {
-            mainPane.getChildren().add(Pea);
+            mainPane.getChildren().add(pea);
             TranslateTransition transition = new TranslateTransition();
             transition.setCycleCount(Animation.INDEFINITE);
             transition.setDuration(Duration.millis(1500));
-            transition.setNode(Pea);
+            transition.setNode(pea);
             transition.setFromY(peaShooter.getLayoutY() - 18);
             transition.setFromX(peaShooter.getLayoutX() +5);
             transition.play();
 
             Thread threadUpper = new Thread(() -> {
                 while (!Thread.currentThread().isInterrupted()) {
-                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - Pea.localToScene(0, 0).getX());
+                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - pea.localToScene(0, 0).getX());
 
                     Platform.runLater(() -> {
                         transition.stop();
@@ -50,7 +50,7 @@ public class PeaMove extends Thread {
                     });
 
                     if ((int) deltaX < 25) {
-                        Pea.setVisible(false);
+                        pea.setVisible(false);
                         transition.stop();
 
                         ZombieController.getInstance().eatPlant(zombie,mainPane,peaShooter);
@@ -80,8 +80,9 @@ public class PeaMove extends Thread {
                 if (threadUpper != null && threadUpper.isAlive()) {
                     threadUpper.interrupt();
 
+
+                    pea.setVisible(false);
                     transition.stop();
-                    Pea.setVisible(false);
 
                     mainPane.getChildren().remove(zombie.getZombieImageView());
                     zombie.getZombieImageView().setVisible(false);

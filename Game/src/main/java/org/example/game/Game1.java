@@ -174,10 +174,7 @@ public class Game1 implements Initializable {
             panes.get(i).setOnMouseClicked(mouseEvent -> {
                 if (isSun) {
                     Sunflower sunflower = new Sunflower();
-                    Image sunflowerImg = new Image(sunflower.getGifPath());
-                    ImageView sunflowerImgView = new ImageView(sunflowerImg);
-                    sunflowerImgView.setFitWidth(70);
-                    sunflowerImgView.setFitHeight(80);
+
                     panes.get(finalI).getChildren().add(sunflowerImgView);
                     isSun = false;
                     sunScoreCount-=50;
@@ -190,16 +187,13 @@ public class Game1 implements Initializable {
                 }
                 if (isPeashooter) {
                     PeaShooter peaShooter = new PeaShooter();
-                    Image peashooterImg = new Image(peaShooter.getGifPath());
-                    ImageView peashooterImgView = new ImageView(peashooterImg);
-                    peashooterImgView.setFitWidth(70);
-                    peashooterImgView.setFitHeight(80);
-                    panes.get(finalI).getChildren().add(peashooterImgView);
+                    panes.get(finalI).getChildren().add(peaShooter.getPlantImageView());
                     isPeashooter = false;
                     sunScoreCount-=100;
 
-                    Rectangle rectangle=new Rectangle(peashooterImgView.localToScene(0,0).getX(),peashooterImgView.localToScene(0,0).getY(),first.localToScene(0,0).getX(),first.localToScene(0,0).getY());
-                    plantArea plantArea =new plantArea(rectangle,peashooterImgView,panes.get(finalI));
+
+                    Rectangle rectangle=new Rectangle(peaShooter.getPlantImageView().localToScene(0,0).getX(),peaShooter.getPlantImageView().localToScene(0,0).getY(),first.localToScene(0,0).getX(),first.localToScene(0,0).getY());
+                    plantArea plantArea =new plantArea(rectangle,peaShooter.getPlantImageView(),panes.get(finalI));
                     plantArea.start();
 
 

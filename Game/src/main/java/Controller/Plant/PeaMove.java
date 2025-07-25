@@ -70,7 +70,8 @@ public class PeaMove extends Thread {
 
             new Thread(() -> {
                 try {
-                    Thread.sleep(4950);
+                    Thread.sleep(1650L *(zombie.getZombieHealth().getPeaCount()));
+                    //کاملا بر اساس سلامتی هر زامبی تنظیم میشود!
                 } catch (InterruptedException e) {
 
                 }
@@ -78,7 +79,6 @@ public class PeaMove extends Thread {
                     threadUpper.interrupt();
 
                     transition.stop();
-                    mainPane.getChildren().remove(Pea);
                     Pea.setVisible(false);
 
                     mainPane.getChildren().remove(zombie.getWalkingImageView());

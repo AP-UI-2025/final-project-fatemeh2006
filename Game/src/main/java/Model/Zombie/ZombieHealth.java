@@ -1,7 +1,7 @@
 package Model.Zombie;
 
 public enum ZombieHealth {
-    HIGH(14),MID(10),LOW(7);
+    HIGH(20),MID(14),LOW(8);
     private final int peaCount;
 
      ZombieHealth(int peaCount){

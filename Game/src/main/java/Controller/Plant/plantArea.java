@@ -1,4 +1,4 @@
-package Controller.Plant.SunMakerPlant;
+package Controller.Plant;
 
 import Controller.Zombie.ZombieController;
 import Model.Zombie.ResistiveZombie.ConeheadZombie;

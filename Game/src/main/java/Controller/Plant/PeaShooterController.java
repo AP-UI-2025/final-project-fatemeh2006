@@ -1,4 +1,4 @@
-package Controller.Plant.SunMakerPlant;
+package Controller.Plant;
 
 public class PeaShooterController {
     private static PeaShooterController instance;

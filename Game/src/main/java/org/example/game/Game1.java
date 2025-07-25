@@ -1,8 +1,7 @@
 package org.example.game;
 
-import Controller.Plant.SunMakerPlant.PeaMove;
-import Controller.Plant.SunMakerPlant.plantArea;
-import Controller.Plant.SunMakerPlant.SunMakerPlantController;
+import Controller.Plant.plantArea;
+import Controller.Plant.SunMakerPlantController;
 import Controller.SunController;
 import Controller.Zombie.ZombieController;
 import Model.Plant.SunMakerPlant.Day.Sunflower;

@@ -1,4 +1,4 @@
-package Controller.Plant.SunMakerPlant;
+package Controller.Plant;
 
 
 import javafx.animation.Animation;
@@ -44,8 +44,9 @@ public class PeaMove extends Thread {
             transition.play();
 
 
-            new Thread(() -> {
-                while (true) {
+
+            Thread threadUpper = new Thread(() -> {
+                while (!Thread.currentThread().isInterrupted()) {
                     double deltaX = Math.abs(zombie.localToScene(0, 0).getX() - Pea.localToScene(0, 0).getX());
 
                     Platform.runLater(() -> {
@@ -54,19 +55,36 @@ public class PeaMove extends Thread {
                         transition.play();
                     });
 
-                    if((int)deltaX<25) {
+                    if ((int) deltaX < 25) {
                         Pea.setVisible(false);
                         transition.stop();
                         break;
                     }
 
-
                     try {
                         Thread.sleep(1650);
                     } catch (InterruptedException e) {
-                        throw new RuntimeException(e);
+                        // این خط مهم است، می‌گوییم ترد توسط interrupt متوقف شده است
+                        Thread.currentThread().interrupt(); // مجدداً علامت‌گذاری می‌کنیم
+                        break; // حلقه را ترک می‌کنیم
                     }
+                }
+            });
+            threadUpper.start();
 
+
+            new Thread(() -> {
+                try {
+                    Thread.sleep(4950);
+                } catch (InterruptedException e) {
+
+                }
+                if (threadUpper != null && threadUpper.isAlive()) {
+                    threadUpper.interrupt();
+                    transition.stop();
+                    Pea.setVisible(false);
+                    newPane.getChildren().remove(zombie);
+                    zombie.setVisible(false);
 
                 }
             }).start();

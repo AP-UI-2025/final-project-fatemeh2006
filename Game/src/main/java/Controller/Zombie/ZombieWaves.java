@@ -1,5 +1,6 @@
 package Controller.Zombie;
 
+import Model.Plant.Plant;
 import Model.Zombie.ResistiveZombie.ConeheadZombie;
 import Model.Zombie.SimpleZombie.WalkingZombie;
 import Model.Zombie.Zombie;
@@ -36,6 +37,9 @@ public class ZombieWaves extends Thread{
 
     @Override
     public void run(){
+
+        progressBar.setStyle("-fx-accent: #7CFC00;");
+        progressBar.setProgress(0);
 
         Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(300), actionEvent -> {
             for (int i = 0; i < 2; i++) {

@@ -3,6 +3,8 @@ package Controller;
 import Model.Sun.Sun;
 import javafx.animation.Animation;
 import javafx.animation.TranslateTransition;
+import javafx.application.Platform;
+import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.util.Duration;
 import org.example.game.Game1;
@@ -56,6 +58,22 @@ public class SunController extends Thread{
             Game1.sunScoreCount+=25;
         });
 
+        }
+
+        public static void increaseSunScore(Label sunScoreLabel){
+            new Thread(()->{
+                while (true){
+                    try {
+                        Thread.sleep(100);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                    Platform.runLater(() -> {
+                        sunScoreLabel.setText(String.valueOf(Game1.sunScoreCount));
+                    });
+                }
+
+            }).start();
         }
     }
 

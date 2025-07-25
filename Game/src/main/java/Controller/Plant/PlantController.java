@@ -11,22 +11,21 @@ import org.example.game.Game1;
 
 import java.nio.file.Paths;
 
-public class SunMakerPlantController{
-    private static SunMakerPlantController instance;
+public class PlantController {
+    private static PlantController instance;
 
-    private SunMakerPlantController(){
+    private PlantController(){
 
     }
 
-    public static SunMakerPlantController getInstance(){
+    public static PlantController getInstance(){
         if(instance==null){
-            instance=new SunMakerPlantController();
+            instance=new PlantController();
         }
         return instance;
     }
 
     public void produceSun(ImageView sunflowerImageView, Pane pane){
-
 
             new Thread(() ->{
 
@@ -66,6 +65,4 @@ public class SunMakerPlantController{
             }).start();
 
         }
-
-
 }

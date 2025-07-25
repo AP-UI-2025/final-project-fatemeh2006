@@ -1,5 +1,6 @@
 package Controller.Zombie;
 
+import Model.Plant.Plant;
 import Model.Zombie.Zombie;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
@@ -35,15 +36,15 @@ public class ZombieController {
         });
     }
 
-    public void eatOtherPlants(ImageView plantImageView,Pane mainPane){
+    public void eatOtherPlants(Plant plant, Pane mainPane){
         new Thread(()->{
 
 
             while (true) {
 
                 for (Zombie zombie: ZombieWaves.allZombies) {
-                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plantImageView.localToScene(0, 0).getX());
-                    double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plantImageView.localToScene(0, 0).getY());
+                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
+                    double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plant.getPlantImageView().localToScene(0, 0).getY());
                     if ((int) deltaX < 55 && (int) deltaY<10 ) {
 
                         Platform.runLater(() -> {
@@ -54,7 +55,7 @@ public class ZombieController {
                             pause.play();
 
                             pause.setOnFinished(actionEvent -> {
-                                mainPane.getChildren().remove(plantImageView);
+                                mainPane.getChildren().remove(plant.getPlantImageView());
                                 zombie.getZombieImageView().setImage(zombie.getWalkingImage());
                                 zombie.getZombieTransition().play();
 
@@ -76,6 +77,14 @@ public class ZombieController {
 
         }).start();
 
+    }
+
+    public void killZombie(Pane mainPane,Zombie zombie,Plant peaShooter){
+        mainPane.getChildren().remove(zombie.getZombieImageView());
+        zombie.getZombieImageView().setVisible(false);
+        zombie.getZombieTransition().stop();
+        peaShooter.setIsAttacking(null);
+        ZombieWaves.allZombies.remove(zombie);
     }
 
 }

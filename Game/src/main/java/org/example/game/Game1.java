@@ -1,18 +1,16 @@
 package org.example.game;
 
+import Controller.Plant.PlantController;
 import Controller.Plant.plantArea;
-import Controller.Plant.SunMakerPlantController;
 import Controller.SunController;
 import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
-import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
@@ -72,32 +70,16 @@ public class Game1 implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        progressBar.setStyle("-fx-accent: #7CFC00;");
-        progressBar.setProgress(0);
-
         ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
         zombieWaves.start();
 
+        SunController.increaseSunScore(sunScoreLabel);
 
-        new Thread(()->{
-            while (true){
-                try {
-                    Thread.sleep(100);
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-                Platform.runLater(() -> {
-                    sunScoreLabel.setText(String.valueOf(sunScoreCount));
-                });
-            }
-
-        }).start();
-
-        SunController sunController=new SunController(firstSunImageView);
-        sunController.start();
-
-        SunController sunController1=new SunController(secondSunImageView);
+        SunController sunController1=new SunController(firstSunImageView);
         sunController1.start();
+
+        SunController sunController2=new SunController(secondSunImageView);
+        sunController2.start();
 
         sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {
             if(sunScoreCount>=50){
@@ -120,47 +102,11 @@ public class Game1 implements Initializable {
         for (int col = 0; col < 9; col++) {
             for (int row = 0; row < 5; row++) {
 
-
                 StackPane cell = new StackPane();
                 cell.setPrefWidth(73);
                 cell.setPrefHeight(81);
                 panes.add(cell);
                 gridPane.add(cell, col, row);
-
-//                System.out.println("Issun: "+isSun);
-//                System.out.println("Pea: "+isPeashooter);
-//                cell.setOnMouseClicked(mouseEvent -> {
-//                    System.out.println("Issun: "+isSun);
-//                    System.out.println("Pea: "+isPeashooter);
-//                    if(isSun){
-//                        Sunflower sunflower=new Sunflower();
-//                        Image sunflowerImg = new Image(sunflower.getGifPath());
-//                        ImageView sunflowerImgView = new ImageView(sunflowerImg);
-//                        sunflowerImgView.setFitWidth(70);
-//                        sunflowerImgView.setFitHeight(80);
-//                        sunflowerImgView.setMouseTransparent(false);
-//                            cell.getChildren().add(sunflowerImgView);
-//                            isSun = false;
-//                        sunScoreCount-=50;
-//
-//
-//                        SunMakerPlantController.getInstance().produceSun(sunflowerImgView,mainPane);
-//
-//
-//                    }
-//                    if(isPeashooter){
-//                        PeaShooter peaShooter=new PeaShooter();
-//                        Image peashooterImg = new Image(peaShooter.getGifPath());
-//                        ImageView peashooterImgView = new ImageView(peashooterImg);
-//                        peashooterImgView.setFitWidth(70);
-//                        peashooterImgView.setFitHeight(80);
-//                        peashooterImgView.setMouseTransparent(false);
-//                            cell.getChildren().add(peashooterImgView);
-//                            isPeashooter = false;
-//                        sunScoreCount-=100;
-//
-//                    }
-//                });
 
             }
         }
@@ -168,7 +114,6 @@ public class Game1 implements Initializable {
 
 
         for (int i = 0; i < 45; i++) {
-
 
             int finalI = i;
             panes.get(i).setOnMouseClicked(mouseEvent -> {
@@ -178,8 +123,8 @@ public class Game1 implements Initializable {
                     isSun = false;
                     sunScoreCount-=50;
 
-                    SunMakerPlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane);
-                    ZombieController.getInstance().eatOtherPlants(sunflower.getPlantImageView(),panes.get(finalI));
+                    PlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane);
+                    ZombieController.getInstance().eatOtherPlants(sunflower,panes.get(finalI));
 
                 }
                 if (isPeashooter) {
@@ -189,7 +134,7 @@ public class Game1 implements Initializable {
                     sunScoreCount-=100;
 
                     Rectangle rectangle=new Rectangle(peaShooter.getPlantImageView().localToScene(0,0).getX(),peaShooter.getPlantImageView().localToScene(0,0).getY(),first.localToScene(0,0).getX(),first.localToScene(0,0).getY());
-                    plantArea plantArea =new plantArea(rectangle,peaShooter.getPlantImageView(),panes.get(finalI));
+                    plantArea plantArea =new plantArea(rectangle,peaShooter,panes.get(finalI));
                     plantArea.start();
 
                 }

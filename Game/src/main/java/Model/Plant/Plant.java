@@ -1,8 +1,12 @@
 package Model.Plant;
 
+import Model.Zombie.Zombie;
 import javafx.animation.TranslateTransition;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
+import java.util.HashSet;
+import java.util.Set;
 
 abstract public class Plant {
 
@@ -12,11 +16,20 @@ abstract public class Plant {
     private String plantGifPath;
     private Image plantImage;
     private ImageView plantImageView;
+    private Zombie isAttacking=null;
 
     public Plant(String plantName, int sunCost) {
         this.plantName = plantName;
         this.sunCost = sunCost;
         this.plantImageView=new ImageView();
+    }
+
+    public Zombie getIsAttacking() {
+        return isAttacking;
+    }
+
+    public void setIsAttacking(Zombie isAttacking) {
+        this.isAttacking = isAttacking;
     }
 
     public String getPlantGifPath() {

@@ -1,20 +1,21 @@
 package Controller.Plant;
 
 import Controller.Zombie.ZombieWaves;
+import Model.Plant.Plant;
 import Model.Zombie.Zombie;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 
 
 public class plantArea extends Thread {
     private final Rectangle targetArea;
-    private final ImageView peaShooterImageView;
     private final Pane mainPane;
+    private final Plant plant;
 
-    public plantArea(Rectangle rectangle,ImageView peaShooterImageView,Pane mainPane){
+
+    public plantArea(Rectangle rectangle, Plant plant, Pane mainPane){
         this.targetArea=rectangle;
-        this.peaShooterImageView=peaShooterImageView;
+        this.plant = plant;
         this.mainPane=mainPane;
     }
 
@@ -23,16 +24,16 @@ public class plantArea extends Thread {
 
         while (true){
 
-            Zombie deletedZombie=null;
+
             for (Zombie zombie: ZombieWaves.allZombies){
-                if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal())))
+                if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal())) && plant.getIsAttacking()==null)
                 {
-                    PeaMove peaMove=new PeaMove(zombie,peaShooterImageView,mainPane);
+                    plant.setIsAttacking(zombie);
+                    PeaMove peaMove=new PeaMove(zombie, plant,mainPane);
                     peaMove.start();
-                    deletedZombie=zombie;
                 }
             }
-            ZombieWaves.allZombies.remove(deletedZombie);
+
 
             try {
                 Thread.sleep(5000);

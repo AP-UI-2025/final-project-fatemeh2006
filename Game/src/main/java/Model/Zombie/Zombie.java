@@ -11,12 +11,13 @@ abstract public class Zombie {
     private boolean isDay;
     private String gifPath;
     private Image walkingImage;
-    private ImageView walkingImageView=new ImageView();
+    private ImageView walkingImageView;
 
     public Zombie(ZombieHealth zombieHealth, ZombieSpeed zombieSpeed, int powerToDestroyPlant) {
         this.zombieHealth = zombieHealth;
         this.zombieSpeed = zombieSpeed;
         this.powerToDestroyPlant = powerToDestroyPlant;
+        this.walkingImageView=new ImageView();
     }
 
     public String getGifPath() {

@@ -11,10 +11,8 @@ import javafx.scene.shape.Rectangle;
 import java.util.ArrayList;
 
 public class plantArea extends Thread {
-    private Rectangle targetArea;
-    private ImageView peaShooterImageView;
-    public static ArrayList<WalkingZombie> allWalking=new ArrayList<>();
-    public static ArrayList<ConeheadZombie> allConeHead=new ArrayList<>();
+    private final Rectangle targetArea;
+    private final ImageView peaShooterImageView;
 
     public plantArea(Rectangle rectangle,ImageView peaShooterImageView){
         this.targetArea=rectangle;
@@ -25,36 +23,17 @@ public class plantArea extends Thread {
     public void run(){
 
         while (true){
+
+            Zombie deletedZombie=null;
             for (Zombie zombie:ZombieController.allZombies){
-                if(zombie instanceof WalkingZombie && !allWalking.contains((WalkingZombie) zombie))
-                    allWalking.add((WalkingZombie) zombie);
-                if(zombie instanceof ConeheadZombie && !allConeHead.contains((ConeheadZombie) zombie))
-                    allConeHead.add((ConeheadZombie) zombie);
-            }
-
-            WalkingZombie deletedWalkingZombie=null;
-            for (WalkingZombie walkingZombie: allWalking){
-                if(targetArea.intersects(walkingZombie.getWalkingImageView().localToScene(walkingZombie.getWalkingImageView().getBoundsInLocal())))
+                if(targetArea.intersects(zombie.getWalkingImageView().localToScene(zombie.getWalkingImageView().getBoundsInLocal())))
                 {
-                    PeaMove peaMove=new PeaMove(walkingZombie,peaShooterImageView);
+                    PeaMove peaMove=new PeaMove(zombie,peaShooterImageView);
                     peaMove.start();
-                    deletedWalkingZombie=walkingZombie;
-                    ZombieController.allZombies.remove(walkingZombie);
+                    deletedZombie=zombie;
                 }
             }
-            allWalking.remove(deletedWalkingZombie);
-
-            ConeheadZombie deletedConeheadZombie=null;
-            for (ConeheadZombie coneheadZombie: allConeHead){
-                if(targetArea.intersects(coneheadZombie.getWalkingImageView().localToScene(coneheadZombie.getWalkingImageView().getBoundsInLocal())))
-                {
-                    PeaMove peaMove=new PeaMove(coneheadZombie,peaShooterImageView);
-                    peaMove.start();
-                    deletedConeheadZombie=coneheadZombie;
-                    ZombieController.allZombies.remove(coneheadZombie);
-                }
-            }
-            allConeHead.remove(deletedConeheadZombie);
+            ZombieController.allZombies.remove(deletedZombie);
 
             try {
                 Thread.sleep(5000);

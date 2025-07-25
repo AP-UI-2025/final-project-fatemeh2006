@@ -3,7 +3,6 @@ package Model.Zombie.ResistiveZombie;
 import Model.Zombie.ZombieHealth;
 import Model.Zombie.ZombieSpeed;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 
 import java.nio.file.Paths;
 

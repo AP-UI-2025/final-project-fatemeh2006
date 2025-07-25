@@ -11,13 +11,12 @@ import javafx.application.Platform;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
-
 import java.util.HashSet;
 import java.util.Set;
 
 public class ZombieController extends Thread{
 
-    public static Set<Zombie> allZombies = new HashSet<>();
+    public  static Set<Zombie> allZombies = new HashSet<>();
     private final Pane first;
     private final Pane second;
     private final Pane third;
@@ -170,9 +169,6 @@ public class ZombieController extends Thread{
             });
         }
 
-
-
     }
-
 
 }

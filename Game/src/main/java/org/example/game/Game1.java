@@ -3,6 +3,7 @@ package org.example.game;
 import Controller.Plant.plantArea;
 import Controller.Plant.SunMakerPlantController;
 import Controller.SunController;
+import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
@@ -183,6 +184,7 @@ public class Game1 implements Initializable {
 
 
                     SunMakerPlantController.getInstance().produceSun(sunflowerImgView, mainPane);
+                    ZombieController.getInstance().eatOtherPlants(sunflowerImgView,panes.get(finalI));
 
 
                 }

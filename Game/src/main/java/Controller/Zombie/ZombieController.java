@@ -168,7 +168,5 @@ public class ZombieController extends Thread{
                 progressBar.setProgress(progressBar.getProgress() + 1.0/ 30);
             });
         }
-
     }
-
 }

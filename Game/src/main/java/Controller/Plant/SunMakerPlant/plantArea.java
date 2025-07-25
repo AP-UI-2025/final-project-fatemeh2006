@@ -38,7 +38,7 @@ public class plantArea extends Thread {
             for (WalkingZombie walkingZombie: allWalking){
                 if(targetArea.intersects(walkingZombie.getWalkingImageView().localToScene(walkingZombie.getWalkingImageView().getBoundsInLocal())))
                 {
-                    PeaMove peaMove=new PeaMove(walkingZombie.getWalkingImageView(),peaShooterImageView,mainPane);
+                    PeaMove peaMove=new PeaMove(walkingZombie.getWalkingImageView(),peaShooterImageView);
                     peaMove.start();
                     deletedWalkingZombie=walkingZombie;
                     ZombieController.allZombies.remove(walkingZombie);
@@ -50,7 +50,7 @@ public class plantArea extends Thread {
             for (ConeheadZombie coneheadZombie: allConeHead){
                 if(targetArea.intersects(coneheadZombie.getWalkingImageView().localToScene(coneheadZombie.getWalkingImageView().getBoundsInLocal())))
                 {
-                    PeaMove peaMove=new PeaMove(coneheadZombie.getWalkingImageView(),peaShooterImageView,mainPane);
+                    PeaMove peaMove=new PeaMove(coneheadZombie.getWalkingImageView(),peaShooterImageView);
                     peaMove.start();
                     deletedConeheadZombie=coneheadZombie;
                     ZombieController.allZombies.remove(coneheadZombie);

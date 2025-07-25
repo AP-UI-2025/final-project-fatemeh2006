@@ -13,14 +13,12 @@ import java.util.ArrayList;
 public class plantArea extends Thread {
     private Rectangle targetArea;
     private ImageView peaShooterImageView;
-    private Pane mainPane;
     public static ArrayList<WalkingZombie> allWalking=new ArrayList<>();
     public static ArrayList<ConeheadZombie> allConeHead=new ArrayList<>();
 
-    public plantArea(Rectangle rectangle,ImageView peaShooterImageView,Pane mainPane){
+    public plantArea(Rectangle rectangle,ImageView peaShooterImageView){
         this.targetArea=rectangle;
         this.peaShooterImageView=peaShooterImageView;
-        this.mainPane=mainPane;
     }
 
     @Override

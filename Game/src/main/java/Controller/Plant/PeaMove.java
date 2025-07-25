@@ -1,6 +1,5 @@
 package Controller.Plant;
 
-
 import Model.Zombie.Zombie;
 import javafx.animation.Animation;
 import javafx.animation.TranslateTransition;
@@ -13,17 +12,12 @@ import javafx.util.Duration;
 
 
 public class PeaMove extends Thread {
-
-
-    private ImageView peaShooter;
-    private Zombie zombie;
+    private final ImageView peaShooter;
+    private final Zombie zombie;
 
     public PeaMove(Zombie zombie,ImageView peaShooter) {
-
         this.peaShooter=peaShooter;
         this.zombie=zombie;
-
-
     }
 
     @Override
@@ -32,10 +26,10 @@ public class PeaMove extends Thread {
         Pea.setFill(Color.LAWNGREEN);
         Pea.setRadius(10);
 
-        Pane newPane = (Pane) peaShooter.getParent();
+        Pane mainPane = (Pane) peaShooter.getParent();
 
         Platform.runLater(() -> {
-            newPane.getChildren().add(Pea);
+            mainPane.getChildren().add(Pea);
             TranslateTransition transition = new TranslateTransition();
             transition.setCycleCount(Animation.INDEFINITE);
             transition.setDuration(Duration.millis(1500));
@@ -82,9 +76,12 @@ public class PeaMove extends Thread {
                 }
                 if (threadUpper != null && threadUpper.isAlive()) {
                     threadUpper.interrupt();
+
                     transition.stop();
+                    mainPane.getChildren().remove(Pea);
                     Pea.setVisible(false);
-                    newPane.getChildren().remove(zombie.getWalkingImageView());
+
+                    mainPane.getChildren().remove(zombie.getWalkingImageView());
                     zombie.getWalkingImageView().setVisible(false);
                     zombie.getZombieTransition().stop();
 

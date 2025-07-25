@@ -1,14 +1,10 @@
 package Controller.Plant;
 
 import Controller.Zombie.ZombieController;
-import Model.Zombie.ResistiveZombie.ConeheadZombie;
-import Model.Zombie.SimpleZombie.WalkingZombie;
 import Model.Zombie.Zombie;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 
-import java.util.ArrayList;
 
 public class plantArea extends Thread {
     private final Rectangle targetArea;

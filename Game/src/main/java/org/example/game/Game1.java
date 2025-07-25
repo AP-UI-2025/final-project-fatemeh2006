@@ -197,7 +197,7 @@ public class Game1 implements Initializable {
                     sunScoreCount-=100;
 
                     Rectangle rectangle=new Rectangle(peashooterImgView.localToScene(0,0).getX(),peashooterImgView.localToScene(0,0).getY(),first.localToScene(0,0).getX(),first.localToScene(0,0).getY());
-                    plantArea plantArea =new plantArea(rectangle,peashooterImgView,mainPane);
+                    plantArea plantArea =new plantArea(rectangle,peashooterImgView,panes.get(finalI));
                     plantArea.start();
 
 

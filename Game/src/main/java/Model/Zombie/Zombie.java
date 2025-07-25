@@ -9,11 +9,38 @@ abstract public class Zombie {
     private ZombieSpeed zombieSpeed;
     private int powerToDestroyPlant;
     private boolean isDay;
+    private String gifPath;
+    private Image walkingImage;
+    private ImageView walkingImageView=new ImageView();
 
     public Zombie(ZombieHealth zombieHealth, ZombieSpeed zombieSpeed, int powerToDestroyPlant) {
         this.zombieHealth = zombieHealth;
         this.zombieSpeed = zombieSpeed;
         this.powerToDestroyPlant = powerToDestroyPlant;
+    }
+
+    public String getGifPath() {
+        return gifPath;
+    }
+
+    public void setGifPath(String gifPath) {
+        this.gifPath = gifPath;
+    }
+
+    public Image getWalkingImage() {
+        return walkingImage;
+    }
+
+    public void setWalkingImage(Image walkingImage) {
+        this.walkingImage = walkingImage;
+    }
+
+    public ImageView getWalkingImageView() {
+        return walkingImageView;
+    }
+
+    public void setWalkingImageView(ImageView walkingImageView) {
+        this.walkingImageView = walkingImageView;
     }
 
     public ZombieHealth getZombieHealth() {

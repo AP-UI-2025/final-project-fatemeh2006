@@ -9,7 +9,7 @@ import java.nio.file.Paths;
 public class ConeheadZombie extends ResistiveZombie {
 
     public ConeheadZombie() {
-        super(ZombieHealth.MID, ZombieSpeed.LOW, 20);
+        super(ZombieHealth.MID, ZombieSpeed.LOW, 15);
         super.setDay(true);
         super.setWalkingGifPath(Paths.get("src/main/resources/Images/ConeheadZombie.gif").toAbsolutePath().toString());
         super.setEatingGifPath(Paths.get("src/main/resources/Images/zombi_con_cono.gif").toAbsolutePath().toString());

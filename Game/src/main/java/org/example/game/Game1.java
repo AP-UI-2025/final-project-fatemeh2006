@@ -3,7 +3,7 @@ package org.example.game;
 import Controller.Plant.plantArea;
 import Controller.Plant.SunMakerPlantController;
 import Controller.SunController;
-import Controller.Zombie.ZombieController;
+import Controller.Zombie.ZombieWaves;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import javafx.application.Platform;
@@ -74,8 +74,8 @@ public class Game1 implements Initializable {
         progressBar.setStyle("-fx-accent: #7CFC00;");
         progressBar.setProgress(0);
 
-        ZombieController zombieController=new ZombieController(first,second,third,forth,fifth,progressBar);
-        zombieController.start();
+        ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
+        zombieWaves.start();
 
 
         new Thread(()->{

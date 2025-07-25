@@ -2,6 +2,7 @@ package Controller.Plant;
 
 import Model.Zombie.Zombie;
 import javafx.animation.Animation;
+import javafx.animation.PauseTransition;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.scene.image.ImageView;
@@ -56,6 +57,16 @@ public class PeaMove extends Thread {
 
                         zombie.getZombieTransition().stop();
                         zombie.getZombieImageView().setImage(zombie.getEatingImage());
+
+                        PauseTransition pause=new PauseTransition(Duration.seconds(zombie.getPowerToDestroyPlant()));
+                        pause.play();
+
+                        pause.setOnFinished(actionEvent -> {
+                            mainPane.getChildren().remove(peaShooter);
+                            zombie.getZombieImageView().setImage(zombie.getWalkingImage());
+                            zombie.getZombieTransition().play();
+
+                        });
 
                         break;
                     }

@@ -14,7 +14,7 @@ import javafx.util.Duration;
 import java.util.HashSet;
 import java.util.Set;
 
-public class ZombieController extends Thread{
+public class ZombieWaves extends Thread{
 
     public  static Set<Zombie> allZombies = new HashSet<>();
     private final Pane first;
@@ -24,7 +24,7 @@ public class ZombieController extends Thread{
     private final Pane fifth;
     private final ProgressBar progressBar;
 
-    public ZombieController( Pane first,Pane second, Pane third, Pane forth, Pane fifth,ProgressBar progressBar){
+    public ZombieWaves(Pane first, Pane second, Pane third, Pane forth, Pane fifth, ProgressBar progressBar){
         this.first=first;
         this.second=second;
         this.third=third;

@@ -1,6 +1,6 @@
 package Controller.Plant;
 
-import Controller.Zombie.ZombieController;
+import Controller.Zombie.ZombieWaves;
 import Model.Zombie.Zombie;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
@@ -21,7 +21,7 @@ public class plantArea extends Thread {
         while (true){
 
             Zombie deletedZombie=null;
-            for (Zombie zombie:ZombieController.allZombies){
+            for (Zombie zombie: ZombieWaves.allZombies){
                 if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal())))
                 {
                     PeaMove peaMove=new PeaMove(zombie,peaShooterImageView);
@@ -29,7 +29,7 @@ public class plantArea extends Thread {
                     deletedZombie=zombie;
                 }
             }
-            ZombieController.allZombies.remove(deletedZombie);
+            ZombieWaves.allZombies.remove(deletedZombie);
 
             try {
                 Thread.sleep(5000);

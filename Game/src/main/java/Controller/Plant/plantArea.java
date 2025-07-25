@@ -22,7 +22,7 @@ public class plantArea extends Thread {
 
             Zombie deletedZombie=null;
             for (Zombie zombie:ZombieController.allZombies){
-                if(targetArea.intersects(zombie.getWalkingImageView().localToScene(zombie.getWalkingImageView().getBoundsInLocal())))
+                if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal())))
                 {
                     PeaMove peaMove=new PeaMove(zombie,peaShooterImageView);
                     peaMove.start();

@@ -42,7 +42,7 @@ public class PeaMove extends Thread {
 
             Thread threadUpper = new Thread(() -> {
                 while (!Thread.currentThread().isInterrupted()) {
-                    double deltaX = Math.abs(zombie.getWalkingImageView().localToScene(0, 0).getX() - Pea.localToScene(0, 0).getX());
+                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - Pea.localToScene(0, 0).getX());
 
                     Platform.runLater(() -> {
                         transition.stop();
@@ -53,6 +53,10 @@ public class PeaMove extends Thread {
                     if ((int) deltaX < 25) {
                         Pea.setVisible(false);
                         transition.stop();
+
+                        zombie.getZombieTransition().stop();
+                        zombie.getZombieImageView().setImage(zombie.getEatingImage());
+
                         break;
                     }
 
@@ -81,8 +85,8 @@ public class PeaMove extends Thread {
                     transition.stop();
                     Pea.setVisible(false);
 
-                    mainPane.getChildren().remove(zombie.getWalkingImageView());
-                    zombie.getWalkingImageView().setVisible(false);
+                    mainPane.getChildren().remove(zombie.getZombieImageView());
+                    zombie.getZombieImageView().setVisible(false);
                     zombie.getZombieTransition().stop();
 
                 }

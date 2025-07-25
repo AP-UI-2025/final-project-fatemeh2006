@@ -34,7 +34,7 @@ public class SunMakerPlantController{
 
                     try {
                         if((new Sunflower()).getProductionSpeed().equals(ProductionSpeed.MID)){
-                           Thread.sleep(13000);
+                           Thread.sleep(11559);
                         }
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);

@@ -10,16 +10,18 @@ abstract public class Zombie {
     private ZombieSpeed zombieSpeed;
     private int powerToDestroyPlant;
     private boolean isDay;
-    private String gifPath;
+    private String walkingGifPath;
+    private String eatingGifPath;
     private Image walkingImage;
-    private ImageView walkingImageView;
+    private Image eatingImage;
+    private ImageView zombieImageView;
     private TranslateTransition zombieTransition;
 
     public Zombie(ZombieHealth zombieHealth, ZombieSpeed zombieSpeed, int powerToDestroyPlant) {
         this.zombieHealth = zombieHealth;
         this.zombieSpeed = zombieSpeed;
         this.powerToDestroyPlant = powerToDestroyPlant;
-        this.walkingImageView=new ImageView();
+        this.zombieImageView =new ImageView();
     }
 
     public TranslateTransition getZombieTransition() {
@@ -30,12 +32,12 @@ abstract public class Zombie {
         this.zombieTransition = zombieTransition;
     }
 
-    public String getGifPath() {
-        return gifPath;
+    public String getWalkingGifPath() {
+        return walkingGifPath;
     }
 
-    public void setGifPath(String gifPath) {
-        this.gifPath = gifPath;
+    public void setWalkingGifPath(String walkingGifPath) {
+        this.walkingGifPath = walkingGifPath;
     }
 
     public Image getWalkingImage() {
@@ -46,12 +48,12 @@ abstract public class Zombie {
         this.walkingImage = walkingImage;
     }
 
-    public ImageView getWalkingImageView() {
-        return walkingImageView;
+    public ImageView getZombieImageView() {
+        return zombieImageView;
     }
 
-    public void setWalkingImageView(ImageView walkingImageView) {
-        this.walkingImageView = walkingImageView;
+    public void setZombieImageView(ImageView zombieImageView) {
+        this.zombieImageView = zombieImageView;
     }
 
     public ZombieHealth getZombieHealth() {
@@ -84,5 +86,21 @@ abstract public class Zombie {
 
     public void setDay(boolean day) {
         isDay = day;
+    }
+
+    public String getEatingGifPath() {
+        return eatingGifPath;
+    }
+
+    public void setEatingGifPath(String eatingGifPath) {
+        this.eatingGifPath = eatingGifPath;
+    }
+
+    public Image getEatingImage() {
+        return eatingImage;
+    }
+
+    public void setEatingImage(Image eatingImage) {
+        this.eatingImage = eatingImage;
     }
 }

@@ -49,12 +49,12 @@ public class ZombieController extends Thread{
                     fifth.getChildren().add(newWalkingZombie.getWalkingImageView());
 
                 TranslateTransition transition=new TranslateTransition();
+                newWalkingZombie.setZombieTransition(transition);
                 transition.setDuration(Duration.millis(70000));
                 transition.setNode(newWalkingZombie.getWalkingImageView());
-
                 transition.setByX(-800);
-
                 transition.play();
+
 
             }
 
@@ -70,18 +70,15 @@ public class ZombieController extends Thread{
                     forth.getChildren().add(newConeheadZombie.getWalkingImageView());
 
                 TranslateTransition transition=new TranslateTransition();
+                newConeheadZombie.setZombieTransition(transition);
                 transition.setDuration(Duration.millis(70000));
                 transition.setNode(newConeheadZombie.getWalkingImageView());
-
                 transition.setByX(-800);
-
                 transition.play();
             }
 
             PauseTransition pause=new PauseTransition(Duration.seconds(20));
-
             pause.play();
-
             pause.setOnFinished(event->{
 
                 for (int i = 0; i < 5; i++) {
@@ -99,11 +96,10 @@ public class ZombieController extends Thread{
                         fifth.getChildren().add(newWalkingZombie.getWalkingImageView());
 
                     TranslateTransition transition=new TranslateTransition();
+                    newWalkingZombie.setZombieTransition(transition);
                     transition.setDuration(Duration.millis(70000));
                     transition.setNode(newWalkingZombie.getWalkingImageView());
-
                     transition.setByX(-800);
-
                     transition.play();
 
                 }
@@ -137,30 +133,35 @@ public class ZombieController extends Thread{
                     first.getChildren().add(newWalkingZombie.getWalkingImageView());
                     allZombies.add(newWalkingZombie);
                     transition.setNode(newWalkingZombie.getWalkingImageView());
+                    newWalkingZombie.setZombieTransition(transition);
                 }
                 if ((finalI % 5) == 2)
                 {
                     second.getChildren().add(newWalkingZombie.getWalkingImageView());
                     allZombies.add(newWalkingZombie);
                     transition.setNode(newWalkingZombie.getWalkingImageView());
+                    newWalkingZombie.setZombieTransition(transition);
                 }
                 if (finalI % 5 == 3)
                 {
                     third.getChildren().add(newConeheadZombie.getWalkingImageView());
                     allZombies.add(newConeheadZombie);
                     transition.setNode(newConeheadZombie.getWalkingImageView());
+                    newConeheadZombie.setZombieTransition(transition);
                 }
                 if (finalI % 5 == 4)
                 {
                     forth.getChildren().add(newWalkingZombie.getWalkingImageView());
                     allZombies.add(newWalkingZombie);
                     transition.setNode(newWalkingZombie.getWalkingImageView());
+                    newWalkingZombie.setZombieTransition(transition);
                 }
                 if (finalI % 5 == 0)
                 {
                     fifth.getChildren().add(newConeheadZombie.getWalkingImageView());
                     allZombies.add(newConeheadZombie);
                     transition.setNode(newConeheadZombie.getWalkingImageView());
+                    newConeheadZombie.setZombieTransition(transition);
                 }
 
                 transition.play();

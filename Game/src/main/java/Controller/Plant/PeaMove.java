@@ -2,6 +2,7 @@ package Controller.Plant;
 
 import Controller.Zombie.ZombieController;
 import Model.Plant.Plant;
+import Model.Plant.WarriorPlant.WarriorPlant;
 import Model.Zombie.Zombie;
 import javafx.animation.Animation;
 import javafx.animation.TranslateTransition;
@@ -25,23 +26,25 @@ public class PeaMove extends Thread {
 
     @Override
     public void run() {
-        Circle pea = new Circle();
-        pea.setFill(Color.LAWNGREEN);
-        pea.setRadius(10);
+//        Circle pea = new Circle();
+//        pea.setFill(Color.LAWNGREEN);
+//        pea.setRadius(10);
+
+        WarriorPlant warriorPlant=(WarriorPlant) plant;
 
         Platform.runLater(() -> {
-            cell.getChildren().add(pea);
+            cell.getChildren().add(warriorPlant.getBallType().getPea());
             TranslateTransition transition = new TranslateTransition();
             transition.setCycleCount(Animation.INDEFINITE);
             transition.setDuration(Duration.millis(1500));
-            transition.setNode(pea);
+            transition.setNode(warriorPlant.getBallType().getPea());
             transition.setFromY(plant.getPlantImageView().getLayoutY() - 18);
             transition.setFromX(plant.getPlantImageView().getLayoutX() +5);
             transition.play();
 
             Thread threadUpper = new Thread(() -> {
                 while (!Thread.currentThread().isInterrupted()) {
-                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - pea.localToScene(0, 0).getX());
+                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - warriorPlant.getBallType().getPea().localToScene(0, 0).getX());
 
                     Platform.runLater(() -> {
                         transition.stop();
@@ -50,7 +53,7 @@ public class PeaMove extends Thread {
                     });
 
                     if ((int) deltaX < 25) {
-                        pea.setVisible(false);
+                        warriorPlant.getBallType().getPea().setVisible(false);
                         transition.stop();
 
                         ZombieController.getInstance().eatPlant(zombie, cell, plant.getPlantImageView());
@@ -80,7 +83,7 @@ public class PeaMove extends Thread {
                 if (threadUpper != null && threadUpper.isAlive()) {
                     threadUpper.interrupt();
 
-                    pea.setVisible(false);
+                    warriorPlant.getBallType().getPea().setVisible(false);
                     transition.stop();
 
                     ZombieController.getInstance().killZombie(cell,zombie, plant);

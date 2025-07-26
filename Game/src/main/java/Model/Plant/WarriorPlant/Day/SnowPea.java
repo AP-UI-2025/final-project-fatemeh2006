@@ -13,7 +13,7 @@ public class SnowPea extends WarriorPlant {
     public SnowPea() {
         super("Snow pea", 175, OffensePower.MID, OffenseSpeed.LOW, Ball.SNOWY);
         super.setDay(true);
-        super.setPlantGifPath(Paths.get("src/main/resources/Images/PeaShooter_Spit.gif").toAbsolutePath().toString());
+        super.setPlantGifPath(Paths.get("src/main/resources/Images/Plants/SnowPea/SnowPea.gif").toAbsolutePath().toString());
         //آدرس اشتباه است
         super.setPlantImage(new Image(super.getPlantGifPath()));
         super.getPlantImageView().setImage(super.getPlantImage());

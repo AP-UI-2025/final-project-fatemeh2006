@@ -13,7 +13,7 @@ public class Repeater extends WarriorPlant {
     public Repeater() {
         super("Repeater", 200, OffensePower.HIGH, OffenseSpeed.HIGH, Ball.doubleNORMAL);
         super.setDay(true);
-        super.setPlantGifPath(Paths.get("src/main/resources/Images/Transparent_repeater.gif").toAbsolutePath().toString());
+        super.setPlantGifPath(Paths.get("src/main/resources/Images/Plants/Repeater/Repeater.gif").toAbsolutePath().toString());
         super.setPlantImage(new Image(super.getPlantGifPath()));
         super.getPlantImageView().setImage(super.getPlantImage());
         super.getPlantImageView().setFitWidth(70);

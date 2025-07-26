@@ -18,17 +18,18 @@ public class PeaShooter extends WarriorPlant {
     public PeaShooter() {
         super("Peashooter",100, OffensePower.MID, OffenseSpeed.MID, Ball.NORMAL);
         super.setDay(true);
-        super.setPlantGifPath(Paths.get("src/main/resources/Images/Pea.gif").toAbsolutePath().toString());
+        super.setPlantGifPath(Paths.get("src/main/resources/Images/PeaShooter_Spit.gif").toAbsolutePath().toString());
         super.setPlantImage(new Image (super.getPlantGifPath()));
         super.getPlantImageView().setImage(super.getPlantImage());
         super.getPlantImageView().setFitWidth(70);
         super.getPlantImageView().setFitHeight(80);
 
-        attackingGifPath=Paths.get("src/main/resources/Images/PeaShooter_Spit.gif").toAbsolutePath().toString();
+        attackingGifPath=Paths.get("src/main/resources/Images/Pea.gif").toAbsolutePath().toString();
         attackingImage=new Image(attackingGifPath);
         attackingImageView.setImage(attackingImage);
         attackingImageView.setFitWidth(70);
         attackingImageView.setFitHeight(80);
+        attackingImageView.setPreserveRatio(true);
     }
 
     public String getAttackingGifPath() {

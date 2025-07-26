@@ -2,6 +2,7 @@ package Controller.Plant;
 
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.Plant;
+import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Zombie.Zombie;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
@@ -29,7 +30,7 @@ public class PlantArea extends Thread {
                 if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal())) && plant.getIsAttacking()==null)
                 {
                     plant.setIsAttacking(zombie);
-                    PeaMove peaMove=new PeaMove(zombie, plant,mainPane);
+                    PeaMove peaMove=new PeaMove(zombie,(PeaShooter) plant,mainPane);
                     peaMove.start();
                 }
             }

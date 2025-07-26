@@ -2,6 +2,7 @@ package Controller.Plant;
 
 import Controller.Zombie.ZombieController;
 import Model.Plant.Plant;
+import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Zombie.Zombie;
 import javafx.animation.Animation;
 import javafx.animation.TranslateTransition;
@@ -13,11 +14,11 @@ import javafx.util.Duration;
 
 
 public class PeaMove extends Thread {
-    private final Plant peaShooter;
+    private final PeaShooter peaShooter;
     private final Zombie zombie;
     private final Pane mainPane;
 
-    public PeaMove(Zombie zombie,Plant peaShooter,Pane mainPane) {
+    public PeaMove(Zombie zombie,PeaShooter peaShooter,Pane mainPane) {
         this.peaShooter=peaShooter;
         this.zombie=zombie;
         this.mainPane=mainPane;

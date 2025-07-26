@@ -73,12 +73,12 @@ public class Game1 implements Initializable {
         ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
         zombieWaves.start();
 
-        SunController.increaseSunScore(sunScoreLabel);
+        SunController.increaseSunScoreGame1(sunScoreLabel);
 
-        SunController sunController1=new SunController(firstSunImageView);
+        SunController sunController1=new SunController(firstSunImageView,1);
         sunController1.start();
 
-        SunController sunController2=new SunController(secondSunImageView);
+        SunController sunController2=new SunController(secondSunImageView,1);
         sunController2.start();
 
         sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {
@@ -123,7 +123,7 @@ public class Game1 implements Initializable {
                     isSun = false;
                     sunScoreCount-=50;
 
-                    PlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane);
+                    PlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane,1);
                     ZombieController.getInstance().eatOtherPlants(sunflower,panes.get(finalI));
 
                 }

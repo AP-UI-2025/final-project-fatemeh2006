@@ -8,6 +8,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import org.example.game.Game1;
+import org.example.game.Game2;
 
 import java.nio.file.Paths;
 
@@ -25,7 +26,7 @@ public class PlantController {
         return instance;
     }
 
-    public void produceSun(ImageView sunflowerImageView, Pane pane){
+    public void produceSun(ImageView sunflowerImageView, Pane pane,int level){
 
             new Thread(() ->{
 
@@ -53,7 +54,10 @@ public class PlantController {
 
                             sunImageView.setOnMouseClicked(mouseEvent -> {
                                 sunImageView.setVisible(false);
-                                Game1.sunScoreCount+=25;
+                                if(level==1)
+                                    Game1.sunScoreCount+=25;
+                                if(level==2)
+                                    Game2.sunScoreCount+=25;
                             });
 
                         } catch (Exception e) {

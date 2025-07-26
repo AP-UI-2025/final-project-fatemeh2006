@@ -62,7 +62,7 @@
                </rowConstraints>
             </GridPane>
             <ImageView fx:id="firstSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="336.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
-            <ImageView fx:id="secondSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="420.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="secondSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="187.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
             <Pane fx:id="first" layoutX="754.0" layoutY="76.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
             <Pane fx:id="second" layoutX="760.0" layoutY="152.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
             <Pane fx:id="third" layoutX="760.0" layoutY="232.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />

@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.util.Duration;
 import org.example.game.Game1;
+import org.example.game.Game2;
 
 public class SunController extends Thread{
 
@@ -16,8 +17,9 @@ public class SunController extends Thread{
     private final TranslateTransition transition;
     private final double x;
     private final double y;
+    private final int level;
 
-    public SunController(ImageView sunImageView){
+    public SunController(ImageView sunImageView,int level){
         this.sunImageView=sunImageView;
         x=sunImageView.getLayoutX();
         y=sunImageView.getLayoutY();
@@ -27,6 +29,7 @@ public class SunController extends Thread{
         transition.setDuration(Duration.millis(20000));
         transition.setNode(sunImageView);
         transition.setByY(500);
+        this.level=level;
     }
 
     @Override
@@ -55,12 +58,16 @@ public class SunController extends Thread{
             transition.stop();
             transition.setFromX(x);
             transition.setFromY(y);
-            Game1.sunScoreCount+=25;
+
+            if(level==1)
+                Game1.sunScoreCount+=25;
+            if(level==2)
+                Game2.sunScoreCount+=25;
         });
 
         }
 
-        public static void increaseSunScore(Label sunScoreLabel){
+        public static void increaseSunScoreGame1(Label sunScoreLabel){
             new Thread(()->{
                 while (true){
                     try {
@@ -75,5 +82,21 @@ public class SunController extends Thread{
 
             }).start();
         }
+
+    public static void increaseSunScoreGame2(Label sunScoreLabel){
+        new Thread(()->{
+            while (true){
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+                Platform.runLater(() -> {
+                    sunScoreLabel.setText(String.valueOf(Game2.sunScoreCount));
+                });
+            }
+
+        }).start();
+    }
     }
 

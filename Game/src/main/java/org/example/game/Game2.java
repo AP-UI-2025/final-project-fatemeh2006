@@ -1,5 +1,12 @@
 package org.example.game;
 
+import Controller.Plant.PlantArea;
+import Controller.Plant.PlantController;
+import Controller.SunController;
+import Controller.Zombie.ZombieController;
+import Controller.Zombie.ZombieWaves;
+import Model.Plant.SunMakerPlant.Day.Sunflower;
+import Model.Plant.WarriorPlant.Day.PeaShooter;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
@@ -8,8 +15,11 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Game2 implements Initializable {
@@ -59,8 +69,116 @@ public class Game2 implements Initializable {
     @FXML
     private Pane third;
 
+    private boolean isSun;
+    private boolean isPeashooter;
+    private boolean isSnowPea;
+    private boolean isRepeater;
+
+    public static int sunScoreCount=50;
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
+        zombieWaves.start();
+
+        SunController.increaseSunScoreGame2(sunScoreLabel);
+
+        SunController sunController1=new SunController(firstSunImageView,2);
+        sunController1.start();
+
+        SunController sunController2=new SunController(secondSunImageView,2);
+        sunController2.start();
+
+        sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=50){
+                isSun=true;
+                isPeashooter=false;
+                isSnowPea=false;
+                isRepeater=false;
+            }
+        });
+
+        peashooterCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=100){
+                isPeashooter=true;
+                isSun=false;
+                isSnowPea=false;
+                isRepeater=false;
+            }
+
+        });
+
+        snowpeaCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=175){
+                isSnowPea=true;
+                isSun=false;
+                isPeashooter=false;
+                isRepeater=false;
+            }
+        });
+
+        repeaterCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=200){
+                isRepeater=true;
+                isSun=false;
+                isPeashooter=false;
+                isSnowPea=false;
+            }
+        });
+
+        ArrayList<Pane> panes=new ArrayList<>();
+
+        for (int col = 0; col < 9; col++) {
+            for (int row = 0; row < 5; row++) {
+
+                StackPane cell = new StackPane();
+                cell.setPrefWidth(73);
+                cell.setPrefHeight(81);
+                panes.add(cell);
+                gridPane.add(cell, col, row);
+
+            }
+        }
+
+        for (int i = 0; i < 45; i++) {
+
+            int finalI = i;
+            panes.get(i).setOnMouseClicked(mouseEvent -> {
+                if (isSun) {
+                    Sunflower sunflower = new Sunflower();
+                    panes.get(finalI).getChildren().add(sunflower.getPlantImageView());
+                    isSun = false;
+                    sunScoreCount -= 50;
+
+                    PlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane,2);
+                    ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI));
+
+                }
+                if (isPeashooter) {
+                    PeaShooter peaShooter = new PeaShooter();
+                    panes.get(finalI).getChildren().add(peaShooter.getPlantImageView());
+                    isPeashooter = false;
+                    sunScoreCount -= 100;
+
+                    Rectangle rectangle = new Rectangle(peaShooter.getPlantImageView().localToScene(0, 0).getX(), peaShooter.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
+                    PlantArea plantArea = new PlantArea(rectangle, peaShooter, panes.get(finalI));
+                    plantArea.start();
+
+                }
+
+                if(isSnowPea){
+
+                }
+
+                if(isRepeater){
+
+                }
+            });
+        }
+
+
+
 
     }
 }

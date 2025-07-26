@@ -74,7 +74,7 @@
                   <Insets />
                </opaqueInsets>
             </ProgressBar>
-            <Label alignment="CENTER" layoutX="397.0" layoutY="477.0" prefHeight="18.0" prefWidth="94.0" text="Level_1">
+            <Label alignment="CENTER" layoutX="397.0" layoutY="477.0" prefHeight="15.0" prefWidth="94.0" style="-fx-background-color: white;" text="Level_2">
                <font>
                   <Font name="Ink Free" size="14.0" />
                </font>

@@ -39,10 +39,16 @@ public class Game2 implements Initializable {
     private ProgressBar progressBar;
 
     @FXML
+    private ImageView repeaterCardImageView;
+
+    @FXML
     private Pane second;
 
     @FXML
     private ImageView secondSunImageView;
+
+    @FXML
+    private ImageView snowpeaCardImageView;
 
     @FXML
     private Label sunScoreLabel;

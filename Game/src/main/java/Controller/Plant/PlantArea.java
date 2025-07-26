@@ -30,7 +30,7 @@ public class PlantArea extends Thread {
                 if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal())) && plant.getIsAttacking()==null)
                 {
                     plant.setIsAttacking(zombie);
-                    PeaMove peaMove=new PeaMove(zombie,(PeaShooter) plant,mainPane);
+                    PeaMove peaMove=new PeaMove(zombie,plant,mainPane);
                     peaMove.start();
                 }
             }

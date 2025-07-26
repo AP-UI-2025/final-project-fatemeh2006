@@ -7,6 +7,7 @@ import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
+import Model.Plant.WarriorPlant.Day.Repeater;
 import Model.Plant.WarriorPlant.Day.SnowPea;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -175,11 +176,20 @@ public class Game2 implements Initializable {
                     sunScoreCount-=snowPea.getSunCost();
 
                     Rectangle rectangle = new Rectangle(snowPea.getPlantImageView().localToScene(0, 0).getX(), snowPea.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
+                    PlantArea plantArea = new PlantArea(rectangle, snowPea, panes.get(finalI));
+                    plantArea.start();
 
                 }
 
                 if(isRepeater){
+                    Repeater repeater=new Repeater();
+                    panes.get(finalI).getChildren().add(repeater.getPlantImageView());
+                    isRepeater=false;
+                    sunScoreCount-=repeater.getSunCost();
 
+                    Rectangle rectangle = new Rectangle(repeater.getPlantImageView().localToScene(0, 0).getX(), repeater.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
+                    PlantArea plantArea = new PlantArea(rectangle, repeater, panes.get(finalI));
+                    plantArea.start();
                 }
             });
         }

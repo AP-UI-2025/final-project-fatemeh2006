@@ -2,7 +2,6 @@ package Controller.Plant;
 
 import Controller.Zombie.ZombieController;
 import Model.Plant.Plant;
-import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Zombie.Zombie;
 import javafx.animation.Animation;
 import javafx.animation.TranslateTransition;
@@ -14,14 +13,14 @@ import javafx.util.Duration;
 
 
 public class PeaMove extends Thread {
-    private final PeaShooter peaShooter;
+    private final Plant plant;
     private final Zombie zombie;
-    private final Pane mainPane;
+    private final Pane cell;
 
-    public PeaMove(Zombie zombie,PeaShooter peaShooter,Pane mainPane) {
-        this.peaShooter=peaShooter;
+    public PeaMove(Zombie zombie, Plant plant, Pane cell) {
+        this.plant = plant;
         this.zombie=zombie;
-        this.mainPane=mainPane;
+        this.cell = cell;
     }
 
     @Override
@@ -31,13 +30,13 @@ public class PeaMove extends Thread {
         pea.setRadius(10);
 
         Platform.runLater(() -> {
-            mainPane.getChildren().add(pea);
+            cell.getChildren().add(pea);
             TranslateTransition transition = new TranslateTransition();
             transition.setCycleCount(Animation.INDEFINITE);
             transition.setDuration(Duration.millis(1500));
             transition.setNode(pea);
-            transition.setFromY(peaShooter.getPlantImageView().getLayoutY() - 18);
-            transition.setFromX(peaShooter.getPlantImageView().getLayoutX() +5);
+            transition.setFromY(plant.getPlantImageView().getLayoutY() - 18);
+            transition.setFromX(plant.getPlantImageView().getLayoutX() +5);
             transition.play();
 
             Thread threadUpper = new Thread(() -> {
@@ -54,7 +53,7 @@ public class PeaMove extends Thread {
                         pea.setVisible(false);
                         transition.stop();
 
-                        ZombieController.getInstance().eatPlant(zombie,mainPane,peaShooter.getPlantImageView());
+                        ZombieController.getInstance().eatPlant(zombie, cell, plant.getPlantImageView());
 
                         break;
                     }
@@ -84,7 +83,7 @@ public class PeaMove extends Thread {
                     pea.setVisible(false);
                     transition.stop();
 
-                    ZombieController.getInstance().killZombie(mainPane,zombie,peaShooter);
+                    ZombieController.getInstance().killZombie(cell,zombie, plant);
 
                 }
             }).start();

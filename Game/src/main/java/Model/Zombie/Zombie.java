@@ -7,6 +7,7 @@ import javafx.scene.image.ImageView;
 abstract public class Zombie {
 
     private ZombieHealth zombieHealth;
+    private int zombieHealthInteger;
     private ZombieSpeed zombieSpeed;
     private int powerToDestroyPlant;
     private boolean isDay;
@@ -22,6 +23,15 @@ abstract public class Zombie {
         this.zombieSpeed = zombieSpeed;
         this.powerToDestroyPlant = powerToDestroyPlant;
         this.zombieImageView =new ImageView();
+        this.zombieHealthInteger=zombieHealth.getHealth();
+    }
+
+    public int getZombieHealthInteger() {
+        return zombieHealthInteger;
+    }
+
+    public void setZombieHealthInteger(int zombieHealthInteger) {
+        this.zombieHealthInteger = zombieHealthInteger;
     }
 
     public TranslateTransition getZombieTransition() {

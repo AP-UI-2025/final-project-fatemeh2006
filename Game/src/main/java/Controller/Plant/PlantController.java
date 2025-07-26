@@ -1,12 +1,18 @@
 package Controller.Plant;
 
+import Controller.Zombie.ZombieController;
+import Model.Plant.Plant;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.SunMakerPlant.ProductionSpeed;
+import Model.Plant.WarriorPlant.WarriorPlant;
 import Model.Sun.Sun;
+import Model.Zombie.Zombie;
+import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.scene.shape.Circle;
 import org.example.game.Game1;
 import org.example.game.Game2;
 
@@ -68,5 +74,56 @@ public class PlantController {
 
             }).start();
 
+        }
+
+        public void attackZombie(Zombie zombie, Circle pea, TranslateTransition transition, Pane cell, Plant plant,WarriorPlant warriorPlant,boolean[] isStopped){
+            Thread threadUpper = new Thread(() -> {
+
+                while (!Thread.currentThread().isInterrupted()) {
+                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - pea.localToScene(0, 0).getX());
+
+                    Platform.runLater(() -> {
+
+                        zombie.setZombieHealthInteger(zombie.getZombieHealthInteger()-warriorPlant.getOffensePower().getPowerToDecreaseZombieHealth());
+                        if(zombie.getZombieHealthInteger()<=0)
+                        {
+                            pea.setVisible(false);
+                            transition.stop();
+
+                            ZombieController.getInstance().killZombie(cell,zombie, plant);
+
+                            isStopped[0]=true;
+                            return;
+                        }
+
+                        transition.stop();
+                        transition.setByX(deltaX);
+                        transition.play();
+
+
+                    });
+
+                    if(isStopped[0])
+                        break;
+
+                    if ((int) deltaX < 25) {
+                        pea.setVisible(false);
+                        transition.stop();
+
+                        ZombieController.getInstance().eatPlant(zombie, cell, plant.getPlantImageView());
+
+                        break;
+                    }
+
+                    try {
+                        Thread.sleep(warriorPlant.getOffenseSpeed().getMilliDuration()+150);
+                    } catch (InterruptedException e) {
+                        // این خط مهم است، می‌گوییم ترد توسط interrupt متوقف شده است
+                        // Thread.currentThread().interrupt(); // مجدداً علامت‌گذاری می‌کنیم
+                        break; // حلقه را ترک می‌کنیم
+                    }
+                }
+            });
+            threadUpper.start();
         }
 }

@@ -1,14 +1,18 @@
 package Model.Zombie;
 
 public enum ZombieHealth {
-    HIGH(20),MID(14),LOW(8);
-    private final int peaCount;
+    HIGH(39),MID(24),LOW(15);
+    private int health;
 
-     ZombieHealth(int peaCount){
-        this.peaCount=peaCount;
+     ZombieHealth(int health){
+        this.health = health;
     }
 
-    public int getPeaCount() {
-        return peaCount;
+    public int getHealth() {
+        return health;
     }
+
+//    public void setHealth(int health) {
+//        this.health = health;
+//    }
 }

@@ -11,6 +11,8 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Circle;
 import javafx.util.Duration;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 
 public class PeaMove extends Thread {
     private final Plant plant;
@@ -26,7 +28,9 @@ public class PeaMove extends Thread {
     @Override
     public void run() {
 
+        AtomicInteger zombieHealth= new AtomicInteger(zombie.getZombieHealth().getHealth());
 
+        boolean[] isStopped = {false};
 
         WarriorPlant warriorPlant=(WarriorPlant) plant;
 
@@ -45,14 +49,33 @@ public class PeaMove extends Thread {
             transition.play();
 
             Thread threadUpper = new Thread(() -> {
+
                 while (!Thread.currentThread().isInterrupted()) {
                     double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - pea.localToScene(0, 0).getX());
 
                     Platform.runLater(() -> {
+
+                        zombieHealth.addAndGet(-warriorPlant.getOffensePower().getPowerToDecreaseZombieHealth());
+                        if(zombieHealth.get()<=0)
+                        {
+                            pea.setVisible(false);
+                            transition.stop();
+
+                            ZombieController.getInstance().killZombie(cell,zombie, plant);
+
+                            isStopped[0]=true;
+                            return;
+                        }
+
                         transition.stop();
                         transition.setByX(deltaX);
                         transition.play();
+
+
                     });
+
+                    if(isStopped[0])
+                        break;
 
                     if ((int) deltaX < 25) {
                         pea.setVisible(false);
@@ -67,7 +90,7 @@ public class PeaMove extends Thread {
                         Thread.sleep(1650);
                     } catch (InterruptedException e) {
                         // این خط مهم است، می‌گوییم ترد توسط interrupt متوقف شده است
-                        Thread.currentThread().interrupt(); // مجدداً علامت‌گذاری می‌کنیم
+                       // Thread.currentThread().interrupt(); // مجدداً علامت‌گذاری می‌کنیم
                         break; // حلقه را ترک می‌کنیم
                     }
                 }
@@ -75,23 +98,23 @@ public class PeaMove extends Thread {
             threadUpper.start();
 
 
-            new Thread(() -> {
-                try {
-                    Thread.sleep(1650L *(zombie.getZombieHealth().getPeaCount()));
-                    //کاملا بر اساس سلامتی هر زامبی تنظیم میشود!
-                } catch (InterruptedException e) {
-
-                }
-                if (threadUpper != null && threadUpper.isAlive()) {
-                    threadUpper.interrupt();
-
-                    pea.setVisible(false);
-                    transition.stop();
-
-                    ZombieController.getInstance().killZombie(cell,zombie, plant);
-
-                }
-            }).start();
+//            new Thread(() -> {
+//                try {
+//                    Thread.sleep(1650L *(zombie.getZombieHealth().getPeaCount()));
+//                    //کاملا بر اساس سلامتی هر زامبی تنظیم میشود!
+//                } catch (InterruptedException e) {
+//
+//                }
+//                if (threadUpper != null && threadUpper.isAlive()) {
+//                    threadUpper.interrupt();
+//
+//                    pea.setVisible(false);
+//                    transition.stop();
+//
+//                    ZombieController.getInstance().killZombie(cell,zombie, plant);
+//
+//                }
+//            }).start();
 
         });
     }

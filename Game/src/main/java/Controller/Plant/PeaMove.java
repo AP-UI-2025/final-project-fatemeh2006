@@ -42,7 +42,7 @@ public class PeaMove extends Thread {
             cell.getChildren().add(pea);
             TranslateTransition transition = new TranslateTransition();
             transition.setCycleCount(Animation.INDEFINITE);
-            transition.setDuration(Duration.millis(1500));
+            transition.setDuration(Duration.millis(warriorPlant.getOffenseSpeed().getMilliDuration()));
             transition.setNode(pea);
             transition.setFromY(plant.getPlantImageView().getLayoutY() - 22);
             transition.setFromX(plant.getPlantImageView().getLayoutX() +22);
@@ -87,7 +87,7 @@ public class PeaMove extends Thread {
                     }
 
                     try {
-                        Thread.sleep(1650);
+                        Thread.sleep(warriorPlant.getOffenseSpeed().getMilliDuration()+150);
                     } catch (InterruptedException e) {
                         // این خط مهم است، می‌گوییم ترد توسط interrupt متوقف شده است
                        // Thread.currentThread().interrupt(); // مجدداً علامت‌گذاری می‌کنیم

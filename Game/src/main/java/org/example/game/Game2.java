@@ -7,6 +7,7 @@ import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
+import Model.Plant.WarriorPlant.Day.SnowPea;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
@@ -149,7 +150,7 @@ public class Game2 implements Initializable {
                     Sunflower sunflower = new Sunflower();
                     panes.get(finalI).getChildren().add(sunflower.getPlantImageView());
                     isSun = false;
-                    sunScoreCount -= 50;
+                    sunScoreCount -= sunflower.getSunCost();
 
                     PlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane,2);
                     ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI));
@@ -159,7 +160,7 @@ public class Game2 implements Initializable {
                     PeaShooter peaShooter = new PeaShooter();
                     panes.get(finalI).getChildren().add(peaShooter.getPlantImageView());
                     isPeashooter = false;
-                    sunScoreCount -= 100;
+                    sunScoreCount -= peaShooter.getSunCost();
 
                     Rectangle rectangle = new Rectangle(peaShooter.getPlantImageView().localToScene(0, 0).getX(), peaShooter.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
                     PlantArea plantArea = new PlantArea(rectangle, peaShooter, panes.get(finalI));
@@ -168,6 +169,12 @@ public class Game2 implements Initializable {
                 }
 
                 if(isSnowPea){
+                    SnowPea snowPea=new SnowPea();
+                    panes.get(finalI).getChildren().add(snowPea.getPlantImageView());
+                    isSnowPea=false;
+                    sunScoreCount-=snowPea.getSunCost();
+
+                    Rectangle rectangle = new Rectangle(snowPea.getPlantImageView().localToScene(0, 0).getX(), snowPea.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
 
                 }
 

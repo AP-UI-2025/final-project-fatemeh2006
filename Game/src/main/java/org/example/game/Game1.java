@@ -73,7 +73,7 @@ public class Game1 implements Initializable {
         ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
         zombieWaves.start();
 
-        SunController.increaseSunScoreGame1(sunScoreLabel);
+        SunController.increaseSunScore(sunScoreLabel,1);
 
         SunController sunController1=new SunController(firstSunImageView,1);
         sunController1.start();

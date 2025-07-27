@@ -9,6 +9,7 @@ import javafx.scene.image.ImageView;
 import javafx.util.Duration;
 import org.example.game.Game1;
 import org.example.game.Game2;
+import org.example.game.Game3;
 
 public class SunController extends Thread{
 
@@ -67,7 +68,7 @@ public class SunController extends Thread{
 
         }
 
-        public static void increaseSunScoreGame1(Label sunScoreLabel){
+        public static void increaseSunScore(Label sunScoreLabel,int level){
             new Thread(()->{
                 while (true){
                     try {
@@ -76,27 +77,17 @@ public class SunController extends Thread{
                         throw new RuntimeException(e);
                     }
                     Platform.runLater(() -> {
-                        sunScoreLabel.setText(String.valueOf(Game1.sunScoreCount));
+                        if(level==1)
+                            sunScoreLabel.setText(String.valueOf(Game1.sunScoreCount));
+                        if(level==2)
+                            sunScoreLabel.setText(String.valueOf(Game2.sunScoreCount));
+                        if(level==3)
+                            sunScoreLabel.setText(String.valueOf(Game3.sunScoreCount));
                     });
                 }
 
             }).start();
         }
 
-    public static void increaseSunScoreGame2(Label sunScoreLabel){
-        new Thread(()->{
-            while (true){
-                try {
-                    Thread.sleep(100);
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-                Platform.runLater(() -> {
-                    sunScoreLabel.setText(String.valueOf(Game2.sunScoreCount));
-                });
-            }
-
-        }).start();
-    }
     }
 

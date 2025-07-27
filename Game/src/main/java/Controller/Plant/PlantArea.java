@@ -2,7 +2,6 @@ package Controller.Plant;
 
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.Plant;
-import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Zombie.Zombie;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;

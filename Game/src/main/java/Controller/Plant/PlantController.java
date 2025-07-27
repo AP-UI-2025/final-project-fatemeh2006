@@ -80,8 +80,7 @@ public class PlantController {
             Thread threadUpper = new Thread(() -> {
 
                 while (!Thread.currentThread().isInterrupted()) {
-                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - pea.localToScene(0, 0).getX());
-
+                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
                     Platform.runLater(() -> {
 
                         zombie.setZombieHealthInteger(zombie.getZombieHealthInteger()-warriorPlant.getOffensePower().getPowerToDecreaseZombieHealth());
@@ -106,7 +105,7 @@ public class PlantController {
                     if(isStopped[0])
                         break;
 
-                    if ((int) deltaX < 25) {
+                    if ((int) deltaX <25) {
                         pea.setVisible(false);
                         transition.stop();
 

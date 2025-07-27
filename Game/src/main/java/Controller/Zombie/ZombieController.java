@@ -36,7 +36,7 @@ public class ZombieController {
         });
     }
 
-    public void eatOtherPlants(Plant plant, Pane mainPane){
+    public void eatOtherPlants(Plant plant, Pane cell){
         new Thread(()->{
 
 
@@ -45,7 +45,7 @@ public class ZombieController {
                 for (Zombie zombie: ZombieWaves.allZombies) {
                     double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
                     double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plant.getPlantImageView().localToScene(0, 0).getY());
-                    if ((int) deltaX < 55 && (int) deltaY<10 ) {
+                    if ((int) deltaX < 25 && (int) deltaY<25 ) {
 
                         Platform.runLater(() -> {
                             zombie.getZombieTransition().stop();
@@ -55,7 +55,7 @@ public class ZombieController {
                             pause.play();
 
                             pause.setOnFinished(actionEvent -> {
-                                mainPane.getChildren().remove(plant.getPlantImageView());
+                                cell.getChildren().remove(plant.getPlantImageView());
                                 zombie.getZombieImageView().setImage(zombie.getWalkingImage());
                                 zombie.getZombieTransition().play();
 

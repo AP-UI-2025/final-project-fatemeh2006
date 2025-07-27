@@ -3,6 +3,7 @@ package Controller.Plant;
 import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.DefensivePlant.WallNut;
+import Model.Plant.ExplosivePlant.Day.CherryBomb;
 import Model.Plant.Plant;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.SunMakerPlant.ProductionSpeed;
@@ -177,7 +178,26 @@ public class PlantController {
 
         }
 
-        public void explode(){
+        public void explode(Pane mainPane,Plant plant,Zombie zombie){
+            CherryBomb cherryBomb=(CherryBomb) plant;
+            PauseTransition pauseTransition=new PauseTransition(Duration.millis(500));
+            pauseTransition.play();
 
+
+            pauseTransition.setOnFinished(e->{
+            plant.getPlantImageView().setImage(cherryBomb.getBoomImage());
+
+                zombie.getZombieImageView().setImage(zombie.getBoomDingImage());
+                zombie.getZombieTransition().stop();
+
+                PauseTransition newPause=new PauseTransition(Duration.seconds(2));
+                newPause.play();
+                newPause.setOnFinished(actionEvent -> {
+                    mainPane.getChildren().remove(plant.getPlantImageView());
+                    mainPane.getChildren().remove(zombie.getZombieImageView());
+                    zombie.getZombieImageView().setVisible(false);
+                    ZombieWaves.allZombies.remove(zombie);
+                });
+            });
         }
 }

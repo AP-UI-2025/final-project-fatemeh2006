@@ -243,6 +243,18 @@ public class Game3 implements Initializable {
 
                     PlantController.getInstance().blockZombie(wallNut,panes.get(finalI));
                 }
+
+                if(isCherryBomb){
+                    CherryBomb cherryBomb=new CherryBomb();
+                    panes.get(finalI).getChildren().add(cherryBomb.getPlantImageView());
+                    isCherryBomb=false;
+
+                    sunScoreCount-=cherryBomb.getSunCost();
+
+                    Rectangle rectangle = new Rectangle(cherryBomb.getPlantImageView().localToScene(0, 0).getX(), cherryBomb.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
+                    PlantArea plantArea = new PlantArea(rectangle, cherryBomb, panes.get(finalI));
+                    plantArea.start();
+                }
             });
         }
 

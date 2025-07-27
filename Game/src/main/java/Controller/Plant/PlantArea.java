@@ -43,21 +43,7 @@ public class PlantArea extends Thread {
             if(plant instanceof CherryBomb){
                 for (Zombie zombie:ZombieWaves.allZombies){
                     if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal()))){
-                        PauseTransition pauseTransition=new PauseTransition(Duration.seconds(1));
-                        pauseTransition.play();
-                        pauseTransition.setOnFinished(e->{
-                            mainPane.getChildren().remove(plant.getPlantImageView());
-                            zombie.getZombieImageView().setImage(zombie.getBoomDingImage());
-
-                            PauseTransition newPause=new PauseTransition(Duration.seconds(1));
-                            newPause.play();
-                            newPause.setOnFinished(actionEvent -> {
-                                mainPane.getChildren().remove(zombie.getZombieImageView());
-                                zombie.getZombieImageView().setVisible(false);
-                                zombie.getZombieTransition().stop();
-                                ZombieWaves.allZombies.remove(zombie);
-                            });
-                        });
+                       PlantController.getInstance().explode(mainPane,plant,zombie);
                     }
                 }
             }

@@ -2,6 +2,7 @@ package org.example.game;
 
 import Controller.SunController;
 import Controller.Zombie.ZombieWaves;
+import Model.Plant.ExplosivePlant.Day.CherryBomb;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
@@ -89,6 +90,74 @@ public class Game3 implements Initializable {
 
         SunController sunController2=new SunController(secondSunImageView,3);
         sunController2.start();
+
+
+        sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=50){
+                isSun=true;
+                isPeashooter=false;
+                isSnowPea=false;
+                isRepeater=false;
+                isWallNut=false;
+                isCherryBomb=false;
+            }
+        });
+
+        peashooterCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=100){
+                isPeashooter=true;
+                isSun=false;
+                isSnowPea=false;
+                isRepeater=false;
+                isWallNut=false;
+                isCherryBomb=false;
+            }
+
+        });
+
+        snowpeaCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=175){
+                isSnowPea=true;
+                isSun=false;
+                isPeashooter=false;
+                isRepeater=false;
+                isWallNut=false;
+                isCherryBomb=false;
+            }
+        });
+
+        repeaterCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=200){
+                isRepeater=true;
+                isSun=false;
+                isPeashooter=false;
+                isSnowPea=false;
+                isWallNut=false;
+                isCherryBomb=false;
+            }
+        });
+
+        wallNutCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=50){
+                isWallNut=true;
+                isSun=false;
+                isPeashooter=false;
+                isSnowPea=false;
+                isRepeater=false;
+                isCherryBomb=false;
+            }
+        });
+
+        cherryBombCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=150){
+                isCherryBomb=true;
+                isSun=false;
+                isPeashooter=false;
+                isSnowPea=false;
+                isRepeater=false;
+                isWallNut=false;
+            }
+        });
 
     }
 

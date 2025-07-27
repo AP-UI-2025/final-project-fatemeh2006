@@ -240,6 +240,8 @@ public class Game3 implements Initializable {
                     isWallNut=false;
 
                     sunScoreCount-=wallNut.getSunCost();
+
+                    PlantController.getInstance().blockZombie(wallNut,panes.get(finalI));
                 }
             });
         }

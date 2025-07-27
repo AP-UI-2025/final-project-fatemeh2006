@@ -135,61 +135,44 @@ public class PlantController {
 
         public void blockZombie(Plant plant,Pane cell){
 
-            new Thread(()->{
+            new Thread(() -> {
                 while (true) {
-
-                    for (Zombie zombie: ZombieWaves.allZombies) {
+                    for (Zombie zombie : ZombieWaves.allZombies) {
                         double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
                         double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plant.getPlantImageView().localToScene(0, 0).getY());
-                        if ((int) deltaX < 25 && (int) deltaY<50 ) {
+                        if ((int) deltaX < 25 && (int) deltaY < 50) {
 
                             Platform.runLater(() -> {
                                 zombie.getZombieTransition().stop();
                                 zombie.getZombieImageView().setImage(zombie.getEatingImage());
 
-                                WallNut wallNut=(WallNut) plant;
+                                WallNut wallNut = (WallNut) plant;
 
-                                PauseTransition pause1=new PauseTransition(Duration.seconds(zombie.getPowerToDestroyPlant()));
-                                pause1.play();
-
+                                PauseTransition pause1 = new PauseTransition(Duration.seconds(zombie.getPowerToDestroyPlant()));
                                 pause1.setOnFinished(actionEvent -> {
-
                                     wallNut.getPlantImageView().setImage(wallNut.getCracked_1Image());
+
+                                        PauseTransition pause2 = new PauseTransition(Duration.seconds(zombie.getPowerToDestroyPlant()*2));
+
+                                        pause2.setOnFinished(actionEvent2 -> {
+                                            cell.getChildren().remove(plant.getPlantImageView());
+                                            zombie.getZombieImageView().setImage(zombie.getWalkingImage());
+                                            zombie.getZombieTransition().play();
+                                        });
+                                        pause2.play();
                                 });
-
-                                PauseTransition pause2=new PauseTransition(Duration.seconds(zombie.getPowerToDestroyPlant()));
-                                pause2.play();
-
-                                pause2.setOnFinished(actionEvent -> {
-
-                                    wallNut.getPlantImageView().setImage(wallNut.getCracked_2Image());
-                                });
-
-
-                                PauseTransition pause3=new PauseTransition(Duration.seconds(zombie.getPowerToDestroyPlant()));
-                                pause3.play();
-
-
-                                pause3.setOnFinished(actionEvent -> {
-                                    cell.getChildren().remove(plant.getPlantImageView());
-                                    zombie.getZombieImageView().setImage(zombie.getWalkingImage());
-                                    zombie.getZombieTransition().play();
-                                });
+                                pause1.play();
                             });
-
                         }
                     }
-
 
                     try {
                         Thread.sleep(100);
                     } catch (InterruptedException e) {
-                        // این خط مهم است، می‌گوییم ترد توسط interrupt متوقف شده است
-                        Thread.currentThread().interrupt(); // مجدداً علامت‌گذاری می‌کنیم
-                        break; // حلقه را ترک می‌کنیم
+                        //Thread.currentThread().interrupt(); // علامت‌گذاری ترد به عنوان متوقف شده
+                        break; // خروج از حلقه
                     }
                 }
-
             }).start();
 
         }

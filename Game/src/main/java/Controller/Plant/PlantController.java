@@ -176,4 +176,8 @@ public class PlantController {
             }).start();
 
         }
+
+        public void explode(){
+
+        }
 }

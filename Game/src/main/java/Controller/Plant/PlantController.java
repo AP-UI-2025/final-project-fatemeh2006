@@ -15,6 +15,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Circle;
 import org.example.game.Game1;
 import org.example.game.Game2;
+import org.example.game.Game3;
 
 import java.nio.file.Paths;
 
@@ -64,6 +65,8 @@ public class PlantController {
                                     Game1.sunScoreCount+=25;
                                 if(level==2)
                                     Game2.sunScoreCount+=25;
+                                if(level==3)
+                                    Game3.sunScoreCount+=25;
                             });
 
                         } catch (Exception e) {
@@ -124,5 +127,9 @@ public class PlantController {
                 }
             });
             threadUpper.start();
+        }
+
+        public void blockZombie(){
+
         }
 }

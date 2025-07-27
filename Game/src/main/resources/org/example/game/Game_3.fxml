@@ -62,7 +62,7 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
             </GridPane>
-            <ImageView fx:id="firstSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="-1.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="firstSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="-1.0" layoutY="80.0" pickOnBounds="true" preserveRatio="true" />
             <ImageView fx:id="secondSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="187.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
             <Pane fx:id="first" layoutX="760.0" layoutY="43.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
             <Pane fx:id="second" layoutX="760.0" layoutY="129.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />

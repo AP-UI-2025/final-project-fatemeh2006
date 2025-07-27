@@ -1,8 +1,16 @@
 package org.example.game;
 
+import Controller.Plant.PlantArea;
+import Controller.Plant.PlantController;
 import Controller.SunController;
+import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
+import Model.Plant.DefensivePlant.WallNut;
 import Model.Plant.ExplosivePlant.Day.CherryBomb;
+import Model.Plant.SunMakerPlant.Day.Sunflower;
+import Model.Plant.WarriorPlant.Day.PeaShooter;
+import Model.Plant.WarriorPlant.Day.Repeater;
+import Model.Plant.WarriorPlant.Day.SnowPea;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
@@ -11,8 +19,11 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Game3 implements Initializable {
@@ -158,6 +169,80 @@ public class Game3 implements Initializable {
                 isWallNut=false;
             }
         });
+
+        ArrayList<Pane> panes=new ArrayList<>();
+
+        for (int col = 0; col < 9; col++) {
+            for (int row = 0; row < 5; row++) {
+
+                StackPane cell = new StackPane();
+                cell.setPrefWidth(73);
+                cell.setPrefHeight(81);
+                panes.add(cell);
+                gridPane.add(cell, col, row);
+
+            }
+        }
+
+
+        for (int i = 0; i < 45; i++) {
+
+            int finalI = i;
+            panes.get(i).setOnMouseClicked(mouseEvent -> {
+                if (isSun) {
+                    Sunflower sunflower = new Sunflower();
+                    panes.get(finalI).getChildren().add(sunflower.getPlantImageView());
+                    isSun = false;
+                    sunScoreCount -= sunflower.getSunCost();
+
+                    PlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane,3);
+                    ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI));
+
+                }
+                if (isPeashooter) {
+                    PeaShooter peaShooter = new PeaShooter();
+                    panes.get(finalI).getChildren().add(peaShooter.getPlantImageView());
+                    isPeashooter = false;
+                    sunScoreCount -= peaShooter.getSunCost();
+
+                    Rectangle rectangle = new Rectangle(peaShooter.getPlantImageView().localToScene(0, 0).getX(), peaShooter.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
+                    PlantArea plantArea = new PlantArea(rectangle, peaShooter, panes.get(finalI));
+                    plantArea.start();
+
+                }
+
+                if(isSnowPea){
+                    SnowPea snowPea=new SnowPea();
+                    panes.get(finalI).getChildren().add(snowPea.getPlantImageView());
+                    isSnowPea=false;
+                    sunScoreCount-=snowPea.getSunCost();
+
+                    Rectangle rectangle = new Rectangle(snowPea.getPlantImageView().localToScene(0, 0).getX(), snowPea.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
+                    PlantArea plantArea = new PlantArea(rectangle, snowPea, panes.get(finalI));
+                    plantArea.start();
+
+                }
+
+                if(isRepeater){
+                    Repeater repeater=new Repeater();
+                    panes.get(finalI).getChildren().add(repeater.getPlantImageView());
+                    isRepeater=false;
+                    sunScoreCount-=repeater.getSunCost();
+
+                    Rectangle rectangle = new Rectangle(repeater.getPlantImageView().localToScene(0, 0).getX(), repeater.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
+                    PlantArea plantArea = new PlantArea(rectangle, repeater, panes.get(finalI));
+                    plantArea.start();
+                }
+
+                if(isWallNut){
+                    WallNut wallNut=new WallNut();
+                    panes.get(finalI).getChildren().add(wallNut.getPlantImageView());
+                    isWallNut=false;
+
+                    sunScoreCount-=wallNut.getSunCost();
+                }
+            });
+        }
 
     }
 

@@ -45,7 +45,7 @@ public class ZombieController {
                 for (Zombie zombie: ZombieWaves.allZombies) {
                     double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
                     double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plant.getPlantImageView().localToScene(0, 0).getY());
-                    if ((int) deltaX < 25 && (int) deltaY<25 ) {
+                    if ((int) deltaX < 25 && (int) deltaY<50 ) {
 
                         Platform.runLater(() -> {
                             zombie.getZombieTransition().stop();

@@ -9,7 +9,7 @@ import java.nio.file.Paths;
 public class WalkingZombie extends SimpleZombie{
 
     public WalkingZombie() {
-        super(ZombieHealth.LOW, ZombieSpeed.LOW, 10);
+        super(ZombieHealth.LOW, ZombieSpeed.LOW, 15);
         super.setDay(true);
         super.setWalkingGifPath(Paths.get("src/main/resources/Images/Zombies/Zombie/Zombie.gif").toAbsolutePath().toString());
         super.setEatingGifPath(Paths.get("src/main/resources/Images/Zombies/Zombie/ZombieAttack.gif").toAbsolutePath().toString());

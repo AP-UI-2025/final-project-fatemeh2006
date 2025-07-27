@@ -84,6 +84,12 @@ public class Game3 implements Initializable {
 
         SunController.increaseSunScore(sunScoreLabel,3);
 
+        SunController sunController1=new SunController(firstSunImageView,3);
+        sunController1.start();
+
+        SunController sunController2=new SunController(secondSunImageView,3);
+        sunController2.start();
+
     }
 
 

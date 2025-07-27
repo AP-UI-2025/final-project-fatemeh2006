@@ -64,6 +64,8 @@ public class SunController extends Thread{
                 Game1.sunScoreCount+=25;
             if(level==2)
                 Game2.sunScoreCount+=25;
+            if(level==3)
+                Game3.sunScoreCount+=25;
         });
 
         }

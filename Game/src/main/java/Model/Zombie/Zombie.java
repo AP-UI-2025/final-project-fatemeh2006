@@ -4,6 +4,8 @@ import javafx.animation.TranslateTransition;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+import java.nio.file.Paths;
+
 abstract public class Zombie {
 
     private ZombieHealth zombieHealth;
@@ -13,8 +15,10 @@ abstract public class Zombie {
     private boolean isDay;
     private String walkingGifPath;
     private String eatingGifPath;
+    private String boomDingGifPath;
     private Image walkingImage;
     private Image eatingImage;
+    private Image boomDingImage;
     private ImageView zombieImageView;
     private TranslateTransition zombieTransition;
 
@@ -24,6 +28,24 @@ abstract public class Zombie {
         this.powerToDestroyPlant = powerToDestroyPlant;
         this.zombieImageView =new ImageView();
         this.zombieHealthInteger=zombieHealth.getHealth();
+        this.boomDingGifPath= Paths.get("src/main/resources/Images/Zombies/BoomDie.gif").toAbsolutePath().toString();
+        this.boomDingImage=new Image(boomDingGifPath);
+    }
+
+    public String getBoomDingGifPath() {
+        return boomDingGifPath;
+    }
+
+    public void setBoomDingGifPath(String boomDingGifPath) {
+        this.boomDingGifPath = boomDingGifPath;
+    }
+
+    public Image getBoomDingImage() {
+        return boomDingImage;
+    }
+
+    public void setBoomDingImage(Image boomDingImage) {
+        this.boomDingImage = boomDingImage;
     }
 
     public int getZombieHealthInteger() {

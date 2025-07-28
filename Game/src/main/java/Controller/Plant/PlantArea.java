@@ -7,6 +7,7 @@ import Model.Plant.WarriorPlant.WarriorPlant;
 import Model.Zombie.Zombie;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
@@ -38,7 +39,6 @@ public class PlantArea extends Thread {
                         peaMove.start();
                     }
                 }
-                break;
             }
 
             if(plant instanceof CherryBomb){
@@ -47,7 +47,12 @@ public class PlantArea extends Thread {
 
                 for (Zombie zombie:ZombieWaves.allZombies){
                     if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal()))){
-                       PlantController.getInstance().explode(cell,plant,zombie);
+//                        ColorAdjust colorAdjust=new ColorAdjust();
+//                        colorAdjust.setHue(-1);
+//                        colorAdjust.setSaturation(0.5);
+//                        colorAdjust.setBrightness(0);
+//                        zombie.getZombieImageView().setEffect(colorAdjust);
+                      PlantController.getInstance().explode(cell,plant,zombie);
                        isZombieInRegain=true;
                     }
                 }

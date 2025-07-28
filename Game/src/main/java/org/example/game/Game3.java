@@ -263,23 +263,10 @@ public class Game3 implements Initializable {
                             double x = plantX + col * 73;
                             double y = plantY + row * 81;
                             Rectangle range = new Rectangle(x, y, 73, 81);
-                            range.setFill(Color.TRANSPARENT); // رنگ شفاف برای محدوده
-                            range.setStroke(Color.RED); // رنگ خط برای نمایش محدوده
-                            range.setStrokeWidth(2); // ضخامت خط
-
-                            // اضافه کردن محدوده به Pane
-                            //mainPane.getChildren().add(range);
                             PlantArea plantArea = new PlantArea(range, cherryBomb, panes.get(finalI));
                             plantArea.start();
                         }
                     }
-
-
-//                    Rectangle rectangle = new Rectangle(cherryBomb.getPlantImageView().localToScene(0, 0).getX()-73, cherryBomb.getPlantImageView().localToScene(0, 0).getY()+50, cherryBomb.getPlantImageView().localToScene(0, 0).getX()-146, cherryBomb.getPlantImageView().localToScene(0, 0).getY()-100);
-//
-
-                    //rectangle.setFill(Color.WHITE);
-                   // mainPane.getChildren().add(rectangle);
 
                 }
             });

@@ -20,10 +20,13 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
+import java.awt.*;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.ResourceBundle;
 
 public class Game3 implements Initializable {
@@ -86,7 +89,7 @@ public class Game3 implements Initializable {
     private boolean isWallNut;
     private boolean isCherryBomb;
 
-    public static int sunScoreCount=50;
+    public static int sunScoreCount=1000;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -251,9 +254,33 @@ public class Game3 implements Initializable {
 
                     sunScoreCount-=cherryBomb.getSunCost();
 
-                    Rectangle rectangle = new Rectangle(cherryBomb.getPlantImageView().localToScene(0, 0).getX(), cherryBomb.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
-                    PlantArea plantArea = new PlantArea(rectangle, cherryBomb, panes.get(finalI));
-                    plantArea.start();
+
+                    double plantX=cherryBomb.getPlantImageView().localToScene(0, 0).getX();
+                    double plantY=cherryBomb.getPlantImageView().localToScene(0, 0).getY();
+
+                    for (int row = -1; row <= 1; row++) {
+                        for (int col = -1; col <= 1; col++) {
+                            double x = plantX + col * 73;
+                            double y = plantY + row * 81;
+                            Rectangle range = new Rectangle(x, y, 73, 81);
+                            range.setFill(Color.TRANSPARENT); // رنگ شفاف برای محدوده
+                            range.setStroke(Color.RED); // رنگ خط برای نمایش محدوده
+                            range.setStrokeWidth(2); // ضخامت خط
+
+                            // اضافه کردن محدوده به Pane
+                            //mainPane.getChildren().add(range);
+                            PlantArea plantArea = new PlantArea(range, cherryBomb, panes.get(finalI));
+                            plantArea.start();
+                        }
+                    }
+
+
+//                    Rectangle rectangle = new Rectangle(cherryBomb.getPlantImageView().localToScene(0, 0).getX()-73, cherryBomb.getPlantImageView().localToScene(0, 0).getY()+50, cherryBomb.getPlantImageView().localToScene(0, 0).getX()-146, cherryBomb.getPlantImageView().localToScene(0, 0).getY()-100);
+//
+
+                    //rectangle.setFill(Color.WHITE);
+                   // mainPane.getChildren().add(rectangle);
+
                 }
             });
         }

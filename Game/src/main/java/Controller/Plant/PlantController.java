@@ -192,6 +192,7 @@ public class PlantController {
 
                 PauseTransition newPause=new PauseTransition(Duration.seconds(2));
                 newPause.play();
+
                 newPause.setOnFinished(actionEvent -> {
                     mainPane.getChildren().remove(plant.getPlantImageView());
                     mainPane.getChildren().remove(zombie.getZombieImageView());
@@ -200,4 +201,18 @@ public class PlantController {
                 });
             });
         }
+
+        public void disappearPlant(Pane cell,Plant plant){
+            Platform.runLater(()->{
+                PauseTransition pauseTransition=new PauseTransition(Duration.seconds(0.5));
+                pauseTransition.play();
+                pauseTransition.setOnFinished(event->{
+
+                    cell.getChildren().remove(plant.getPlantImageView());
+                });
+
+            });
+        }
+
+
 }

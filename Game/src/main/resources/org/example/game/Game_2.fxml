@@ -98,16 +98,6 @@
                   <Image url="@../../../Images/58814d0d-ba15-4719-9bcb-80ba6bbd0738.jpg" />
                </image>
             </ImageView>
-            <ImageView fx:id="wallNutCardImageView" fitHeight="71.0" fitWidth="55.0" layoutX="277.0" layoutY="5.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../Images/Plants/WallNut/WallNutCard.jpg" />
-               </image>
-            </ImageView>
-            <ImageView fx:id="cherryBombCardImageView" fitHeight="71.0" fitWidth="55.0" layoutX="328.0" layoutY="5.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../Images/Plants/CherryBomb/CherryBomb.jpg" />
-               </image>
-            </ImageView>
          </children>
       </AnchorPane>
    </children>

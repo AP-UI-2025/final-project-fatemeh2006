@@ -6,6 +6,7 @@ import Model.Plant.Plant;
 import Model.Plant.WarriorPlant.WarriorPlant;
 import Model.Zombie.Zombie;
 import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
@@ -13,14 +14,14 @@ import javafx.util.Duration;
 
 public class PlantArea extends Thread {
     private final Rectangle targetArea;
-    private final Pane mainPane;
+    private final Pane cell;
     private final Plant plant;
 
 
-    public PlantArea(Rectangle rectangle, Plant plant, Pane mainPane){
+    public PlantArea(Rectangle rectangle, Plant plant, Pane cell){
         this.targetArea=rectangle;
         this.plant = plant;
-        this.mainPane=mainPane;
+        this.cell = cell;
     }
 
     @Override
@@ -28,24 +29,32 @@ public class PlantArea extends Thread {
 
         while (true){
 
-
             if(plant instanceof WarriorPlant){
                 for (Zombie zombie: ZombieWaves.allZombies){
                     if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal())) && plant.getIsAttacking()==null)
                     {
                         plant.setIsAttacking(zombie);
-                        PeaMove peaMove=new PeaMove(zombie,plant,mainPane);
+                        PeaMove peaMove=new PeaMove(zombie,plant, cell);
                         peaMove.start();
                     }
                 }
+                break;
             }
 
             if(plant instanceof CherryBomb){
+
+                boolean isZombieInRegain=false;
+
                 for (Zombie zombie:ZombieWaves.allZombies){
                     if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal()))){
-                       PlantController.getInstance().explode(mainPane,plant,zombie);
+                       PlantController.getInstance().explode(cell,plant,zombie);
+                       isZombieInRegain=true;
                     }
                 }
+                if(!isZombieInRegain){
+                   PlantController.getInstance().disappearPlant(cell,plant);
+                }
+                break;
             }
 
 

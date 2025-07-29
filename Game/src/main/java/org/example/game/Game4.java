@@ -73,6 +73,15 @@ public class Game4 implements Initializable {
 
     public static int sunScoreCount=50;
 
+    private boolean isSun;
+    private boolean isPeashooter;
+    private boolean isSnowPea;
+    private boolean isRepeater;
+    private boolean isWallNut;
+    private boolean isCherryBomb;
+    private boolean isPuffShr;
+    private boolean isSunShr;
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {

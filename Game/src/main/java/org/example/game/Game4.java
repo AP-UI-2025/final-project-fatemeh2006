@@ -321,6 +321,10 @@ public class Game4 implements Initializable {
                     }
 
                 }
+
+                if(isPuffShr){
+
+                }
             });
         }
 

@@ -21,6 +21,7 @@ import javafx.util.Duration;
 import org.example.game.Game1;
 import org.example.game.Game2;
 import org.example.game.Game3;
+import org.example.game.Game4;
 
 import java.nio.file.Paths;
 
@@ -72,6 +73,8 @@ public class PlantController {
                                     Game2.sunScoreCount+=25;
                                 if(level==3)
                                     Game3.sunScoreCount+=25;
+                                if(level==4)
+                                    Game4.sunScoreCount+=25;
                             });
 
                         } catch (Exception e) {

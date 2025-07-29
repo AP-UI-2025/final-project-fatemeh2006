@@ -2,6 +2,7 @@ package org.example.game;
 
 import Controller.Plant.PlantArea;
 import Controller.Plant.PlantController;
+import Controller.SunController;
 import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.DefensivePlant.WallNut;
@@ -10,6 +11,7 @@ import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Plant.WarriorPlant.Day.Repeater;
 import Model.Plant.WarriorPlant.Day.SnowPea;
+import Model.Plant.WarriorPlant.Night.PuffShroom;
 import Model.Temp.Temp;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -51,6 +53,9 @@ public class Game4 implements Initializable {
     private GridPane gridPane;
 
     @FXML
+    private AnchorPane mainPane;
+
+    @FXML
     private ImageView peashooterCardImageView;
 
     @FXML
@@ -66,7 +71,7 @@ public class Game4 implements Initializable {
     private Pane second;
 
     @FXML
-    private ImageView snowpeaCardImageView;
+    private ImageView snowPeaCardImageView;
 
     @FXML
     private Label sunScoreLabel;
@@ -79,9 +84,6 @@ public class Game4 implements Initializable {
 
     @FXML
     private Pane third;
-
-    @FXML
-    private AnchorPane mainPane;
 
     @FXML
     private ImageView wallNutCardImageView;
@@ -108,7 +110,7 @@ public class Game4 implements Initializable {
         barImageView.setPreserveRatio(true);
         sunflowerCardImageView.setImage(temp.getSunflowerImage());
         peashooterCardImageView.setImage(temp.getPeaShooterImage());
-        snowpeaCardImageView.setImage(temp.getSonwPeaImage());
+        snowPeaCardImageView.setImage(temp.getSonwPeaImage());
         repeaterCardImageView.setImage(temp.getRepeaterImage());
         wallNutCardImageView.setImage(temp.getWallNutImage());
         cherryBombCardImageView.setImage(temp.getCherryBombImage());
@@ -119,6 +121,7 @@ public class Game4 implements Initializable {
         ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
         zombieWaves.start();
 
+        SunController.increaseSunScore(sunScoreLabel,4);
 
         sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {
             if(sunScoreCount>=50){
@@ -147,7 +150,7 @@ public class Game4 implements Initializable {
 
         });
 
-        snowpeaCardImageView.setOnMouseClicked(mouseEvent -> {
+        snowPeaCardImageView.setOnMouseClicked(mouseEvent -> {
             if(sunScoreCount>=175){
                 isSnowPea=true;
                 isSun=false;
@@ -211,7 +214,7 @@ public class Game4 implements Initializable {
         });
 
         sunShroomCardImageView.setOnMouseClicked(mouseEvent -> {
-            if(sunScoreCount>=25){
+            if(sunScoreCount>=15){
                 isSunShr=true;
                 isSun=false;
                 isPeashooter=false;
@@ -250,7 +253,7 @@ public class Game4 implements Initializable {
                     isSun = false;
                     sunScoreCount -= sunflower.getSunCost();
 
-                    PlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane,3);
+                    PlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane,4);
                     ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI));
 
                 }
@@ -323,7 +326,11 @@ public class Game4 implements Initializable {
                 }
 
                 if(isPuffShr){
+                    PuffShroom puffShroom=new PuffShroom();
+                    panes.get(finalI).getChildren().add(puffShroom.getPlantImageView());
+                    isPuffShr=false;
 
+                    sunScoreCount-=puffShroom.getSunCost();
                 }
             });
         }

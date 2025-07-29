@@ -8,6 +8,7 @@ import Controller.Zombie.ZombieWaves;
 import Model.Plant.DefensivePlant.WallNut;
 import Model.Plant.ExplosivePlant.Day.CherryBomb;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
+import Model.Plant.SunMakerPlant.Night.LittleSunShroom;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Plant.WarriorPlant.Day.Repeater;
 import Model.Plant.WarriorPlant.Day.SnowPea;
@@ -335,6 +336,14 @@ public class Game4 implements Initializable {
                     Rectangle rectangle = new Rectangle(puffShroom.getPlantImageView().localToScene(0, 0).getX(), puffShroom.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
                     PlantArea plantArea = new PlantArea(rectangle, puffShroom, panes.get(finalI));
                     plantArea.start();
+                }
+
+                if(isSunShr){
+                    LittleSunShroom littleSunShroom=new LittleSunShroom();
+                    panes.get(finalI).getChildren().add(littleSunShroom.getPlantImageView());
+                    isSunShr=false;
+
+                    sunScoreCount-=littleSunShroom.getSunCost();
                 }
             });
         }

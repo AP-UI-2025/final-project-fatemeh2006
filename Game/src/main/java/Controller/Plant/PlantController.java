@@ -7,6 +7,7 @@ import Model.Plant.ExplosivePlant.Day.CherryBomb;
 import Model.Plant.Plant;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.SunMakerPlant.ProductionSpeed;
+import Model.Plant.SunMakerPlant.SunMakerPlant;
 import Model.Plant.WarriorPlant.WarriorPlant;
 import Model.Sun.Sun;
 import Model.Zombie.Zombie;
@@ -39,7 +40,7 @@ public class PlantController {
         return instance;
     }
 
-    public void produceSun(ImageView sunflowerImageView, Pane pane,int level){
+    public void produceSun(SunMakerPlant sunMakerPlant, Pane pane, int level){
 
             new Thread(() ->{
 
@@ -59,8 +60,8 @@ public class PlantController {
                             ImageView sunImageView = new ImageView(sunImage);
                             sunImageView.setVisible(true);
                             pane.getChildren().add(sunImageView);
-                            sunImageView.setX(sunflowerImageView.localToScene(0,0).getX()+30);
-                            sunImageView.setY(sunflowerImageView.localToScene(0,0).getY());
+                            sunImageView.setX(sunMakerPlant.getPlantImageView().localToScene(0,0).getX()+30);
+                            sunImageView.setY(sunMakerPlant.getPlantImageView().localToScene(0,0).getY());
                             sunImageView.setFitWidth(78);
                             sunImageView.setFitHeight(79);
                             sunImageView.setPreserveRatio(true);

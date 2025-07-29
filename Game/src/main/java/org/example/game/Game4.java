@@ -8,6 +8,7 @@ import Controller.Zombie.ZombieWaves;
 import Model.Plant.DefensivePlant.WallNut;
 import Model.Plant.ExplosivePlant.Day.CherryBomb;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
+import Model.Plant.SunMakerPlant.Night.BigSunShroom;
 import Model.Plant.SunMakerPlant.Night.LittleSunShroom;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Plant.WarriorPlant.Day.Repeater;
@@ -254,7 +255,7 @@ public class Game4 implements Initializable {
                     isSun = false;
                     sunScoreCount -= sunflower.getSunCost();
 
-                    PlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane,4);
+                    PlantController.getInstance().produceSun(sunflower, mainPane,4);
                     ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI));
 
                 }
@@ -340,6 +341,7 @@ public class Game4 implements Initializable {
 
                 if(isSunShr){
                     LittleSunShroom littleSunShroom=new LittleSunShroom();
+                    BigSunShroom bigSunShroom=new BigSunShroom();
                     panes.get(finalI).getChildren().add(littleSunShroom.getPlantImageView());
                     isSunShr=false;
 

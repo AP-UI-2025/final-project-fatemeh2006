@@ -198,7 +198,7 @@ public class Game3 implements Initializable {
                     isSun = false;
                     sunScoreCount -= sunflower.getSunCost();
 
-                    PlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane,3);
+                    PlantController.getInstance().produceSun(sunflower, mainPane,3);
                     ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI));
 
                 }

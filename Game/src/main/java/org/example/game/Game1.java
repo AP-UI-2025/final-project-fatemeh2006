@@ -123,7 +123,7 @@ public class Game1 implements Initializable {
                     isSun = false;
                     sunScoreCount-=50;
 
-                    PlantController.getInstance().produceSun(sunflower.getPlantImageView(), mainPane,1);
+                    PlantController.getInstance().produceSun(sunflower, mainPane,1);
                     ZombieController.getInstance().eatOtherPlants(sunflower,panes.get(finalI));
 
                 }

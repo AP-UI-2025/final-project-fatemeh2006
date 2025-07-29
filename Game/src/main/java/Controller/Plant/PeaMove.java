@@ -38,8 +38,13 @@ public class PeaMove extends Thread {
             transition.setCycleCount(Animation.INDEFINITE);
             transition.setDuration(Duration.millis(warriorPlant.getOffenseSpeed().getMilliDuration()));
             transition.setNode(pea);
-            transition.setFromY(plant.getPlantImageView().getLayoutY() -22);
             transition.setFromX(plant.getPlantImageView().getLayoutX() +28);
+
+            if(plant.isDay())
+                transition.setFromY(plant.getPlantImageView().getLayoutY() -22);
+            else
+                transition.setFromY(plant.getPlantImageView().getLayoutY()+25);
+
             transition.play();
 
             PlantController.getInstance().attackZombie(zombie,pea,transition,cell,plant,warriorPlant,isStopped);

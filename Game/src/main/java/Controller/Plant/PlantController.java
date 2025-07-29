@@ -47,9 +47,7 @@ public class PlantController {
                 while(true){
 
                     try {
-                        if((new Sunflower()).getProductionSpeed().equals(ProductionSpeed.MID)){
-                           Thread.sleep(11559);
-                        }
+                           Thread.sleep(sunMakerPlant.getProductionSpeed().getMilliDuration());
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);
                     }
@@ -62,20 +60,26 @@ public class PlantController {
                             pane.getChildren().add(sunImageView);
                             sunImageView.setX(sunMakerPlant.getPlantImageView().localToScene(0,0).getX()+30);
                             sunImageView.setY(sunMakerPlant.getPlantImageView().localToScene(0,0).getY());
-                            sunImageView.setFitWidth(78);
-                            sunImageView.setFitHeight(79);
+                            sunImageView.setFitWidth(sunMakerPlant.getProductionSpeed().getSunSize());
+                            sunImageView.setFitHeight(sunMakerPlant.getProductionSpeed().getSunSize());
                             sunImageView.setPreserveRatio(true);
 
                             sunImageView.setOnMouseClicked(mouseEvent -> {
                                 sunImageView.setVisible(false);
                                 if(level==1)
-                                    Game1.sunScoreCount+=25;
+                                    Game1.sunScoreCount+=sunMakerPlant.getProductionRateInEveryCycle();
                                 if(level==2)
-                                    Game2.sunScoreCount+=25;
+                                    Game2.sunScoreCount+=sunMakerPlant.getProductionRateInEveryCycle();
                                 if(level==3)
-                                    Game3.sunScoreCount+=25;
+                                    Game3.sunScoreCount+=sunMakerPlant.getProductionRateInEveryCycle();
                                 if(level==4)
-                                    Game4.sunScoreCount+=25;
+                                    Game4.sunScoreCount+=sunMakerPlant.getProductionRateInEveryCycle();
+                                if(level==5){
+
+                                }
+                                if(level==6){
+
+                                }
                             });
 
                         } catch (Exception e) {

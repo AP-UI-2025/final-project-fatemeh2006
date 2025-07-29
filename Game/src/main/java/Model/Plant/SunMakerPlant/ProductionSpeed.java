@@ -1,14 +1,21 @@
 package Model.Plant.SunMakerPlant;
 
 public enum ProductionSpeed {
-    HIGH(7000),MID(11559),LOW(19000);
+    HIGH(7000,78),MID(11559,78),LOW(19000,58);
 
-    private int milliDuration;
-    ProductionSpeed(int milliDuration){
+    private final int milliDuration;
+    private final  int sunSize;
+
+    ProductionSpeed(int milliDuration,int sunSize){
         this.milliDuration=milliDuration;
+        this.sunSize=sunSize;
     }
 
-    public void setMilliDuration(int milliDuration) {
-        this.milliDuration = milliDuration;
+    public int getMilliDuration() {
+        return milliDuration;
+    }
+
+    public int getSunSize(){
+        return sunSize;
     }
 }

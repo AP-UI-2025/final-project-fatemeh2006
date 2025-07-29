@@ -14,7 +14,9 @@ import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Plant.WarriorPlant.Day.Repeater;
 import Model.Plant.WarriorPlant.Day.SnowPea;
 import Model.Plant.WarriorPlant.Night.PuffShroom;
+import Model.Sun.Sun;
 import Model.Temp.Temp;
+import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
@@ -25,6 +27,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -346,6 +349,20 @@ public class Game4 implements Initializable {
                     isSunShr=false;
 
                     sunScoreCount-=littleSunShroom.getSunCost();
+                    ZombieController.getInstance().eatOtherPlants(littleSunShroom, panes.get(finalI));
+                    PlantController.getInstance().produceSun(littleSunShroom,panes.get(finalI),4);
+
+                    PauseTransition pauseTransition=new PauseTransition(Duration.millis(2.5*littleSunShroom.getProductionSpeed().getMilliDuration()));
+                    pauseTransition.setOnFinished(mouseEvent2 ->{
+                        panes.get(finalI).getChildren().remove(littleSunShroom.getPlantImageView());
+                        panes.get(finalI).getChildren().add(bigSunShroom.getPlantImageView());
+
+                        ZombieController.getInstance().eatOtherPlants(bigSunShroom, panes.get(finalI));
+                        PlantController.getInstance().produceSun(bigSunShroom,panes.get(finalI),4);
+                    });
+                    pauseTransition.play();
+
+
                 }
             });
         }

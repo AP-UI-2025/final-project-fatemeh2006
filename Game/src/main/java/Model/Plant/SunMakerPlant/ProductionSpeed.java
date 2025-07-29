@@ -1,7 +1,7 @@
 package Model.Plant.SunMakerPlant;
 
 public enum ProductionSpeed {
-    HIGH(7000,78),MID(11559,78),LOW(19000,58);
+    HIGH(8000,78),MID(12559,78),LOW(19000,58);
 
     private final int milliDuration;
     private final  int sunSize;

@@ -8,17 +8,23 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Game4 implements Initializable {
+
 
     @FXML
     private ImageView backYardImageView;
 
     @FXML
     private ImageView barImageView;
+
+    @FXML
+    private ImageView cherryBombCardImageView;
 
     @FXML
     private Pane fifth;
@@ -33,16 +39,39 @@ public class Game4 implements Initializable {
     private GridPane gridPane;
 
     @FXML
+    private ImageView peaShooterCardImageView;
+
+    @FXML
     private ProgressBar progressBar;
+
+    @FXML
+    private ImageView puffShroomCardImageView;
+
+    @FXML
+    private ImageView repeaterCardImageView;
 
     @FXML
     private Pane second;
 
     @FXML
+    private ImageView snowPeaCardImageView;
+
+    @FXML
     private Label sunScoreLabel;
 
     @FXML
+    private ImageView sunShroomCardImageView;
+
+    @FXML
+    private ImageView sunflowerCardImageView;
+
+    @FXML
     private Pane third;
+
+    @FXML
+    private ImageView wallNutCardImageView;
+
+    public static int sunScoreCount=50;
 
 
     @Override
@@ -53,6 +82,20 @@ public class Game4 implements Initializable {
         backYardImageView.setImage(temp.getNightImage());
         barImageView.setImage(temp.getBarImage());
         barImageView.setPreserveRatio(true);
+
+        ArrayList<Pane> panes=new ArrayList<>();
+
+        for (int col = 0; col < 9; col++) {
+            for (int row = 0; row < 5; row++) {
+
+                StackPane cell = new StackPane();
+                cell.setPrefWidth(73);
+                cell.setPrefHeight(81);
+                panes.add(cell);
+                gridPane.add(cell, col, row);
+
+            }
+        }
 
 
     }

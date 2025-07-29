@@ -89,7 +89,7 @@ public class Game3 implements Initializable {
     private boolean isWallNut;
     private boolean isCherryBomb;
 
-    public static int sunScoreCount=1000;
+    public static int sunScoreCount=50;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {

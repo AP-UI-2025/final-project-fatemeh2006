@@ -82,6 +82,14 @@ public class Game4 implements Initializable {
         backYardImageView.setImage(temp.getNightImage());
         barImageView.setImage(temp.getBarImage());
         barImageView.setPreserveRatio(true);
+        sunflowerCardImageView.setImage(temp.getSunflowerImage());
+        peaShooterCardImageView.setImage(temp.getPeaShooterImage());
+        snowPeaCardImageView.setImage(temp.getSonwPeaImage());
+        repeaterCardImageView.setImage(temp.getRepeaterImage());
+        wallNutCardImageView.setImage(temp.getWallNutImage());
+        cherryBombCardImageView.setImage(temp.getCherryBombImage());
+        puffShroomCardImageView.setImage(temp.getPuffShroomImage());
+        sunShroomCardImageView.setImage(temp.getSunShroomImage());
 
         ArrayList<Pane> panes=new ArrayList<>();
 

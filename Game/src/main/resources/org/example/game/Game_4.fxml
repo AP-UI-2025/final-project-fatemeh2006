@@ -40,7 +40,11 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
          </rowConstraints>
       </GridPane>
-      <ImageView fx:id="barImageView" fitHeight="87.0" fitWidth="526.0" layoutX="5.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="barImageView" fitHeight="87.0" fitWidth="526.0" layoutX="5.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Images/bar.jpg" />
+         </image>
+      </ImageView>
       <Label fx:id="sunScoreLabel" alignment="CENTER" layoutX="5.0" layoutY="62.0" prefHeight="24.0" prefWidth="68.0" style="-fx-background-color: #8B4513;">
          <font>
             <Font name="Ink Free" size="12.0" />
@@ -62,12 +66,12 @@
       <Pane fx:id="forth" layoutX="750.0" layoutY="295.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
       <Pane fx:id="fifth" layoutX="750.0" layoutY="381.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
       <ImageView fx:id="sunflowerCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="78.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
-      <ImageView fx:id="peaShooterCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="130.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
-      <ImageView fx:id="snowPeaCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="176.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
-      <ImageView fx:id="repeaterCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="229.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="peaShooterCardImageView" fitHeight="65.0" fitWidth="54.0" layoutX="124.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="snowPeaCardImageView" fitHeight="65.0" fitWidth="54.0" layoutX="176.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="repeaterCardImageView" fitHeight="65.0" fitWidth="60.0" layoutX="222.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
       <ImageView fx:id="wallNutCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="282.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
-      <ImageView fx:id="cherryBombCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="328.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
-      <ImageView fx:id="puffShroomCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="379.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
-      <ImageView fx:id="sunShroomCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="431.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="cherryBombCardImageView" fitHeight="65.0" fitWidth="54.0" layoutX="328.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="puffShroomCardImageView" fitHeight="65.0" fitWidth="54.0" layoutX="379.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="sunShroomCardImageView" fitHeight="65.0" fitWidth="54.0" layoutX="425.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
    </children>
 </AnchorPane>

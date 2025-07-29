@@ -190,7 +190,7 @@ public class PlantController {
                 zombie.getZombieImageView().setImage(zombie.getBoomDingImage());
                 zombie.getZombieTransition().stop();
 
-                PauseTransition newPause=new PauseTransition(Duration.seconds(2));
+                PauseTransition newPause=new PauseTransition(Duration.seconds(3));
                 newPause.play();
 
                 newPause.setOnFinished(actionEvent -> {

@@ -3,7 +3,6 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
-<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
@@ -12,14 +11,9 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane prefHeight="500.0" prefWidth="850.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.Game4">
+<AnchorPane fx:id="mainPane" prefHeight="500.0" prefWidth="850.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.Game4">
    <children>
-      <ImageView fx:id="backYardImageView" fitHeight="500.0" fitWidth="800.0" pickOnBounds="true">
-         <image>
-            <Image url="@../../../Images/BackYard/night.jpg" />
-         </image>
-      </ImageView>
+      <ImageView fx:id="backYardImageView" fitHeight="500.0" fitWidth="800.0" pickOnBounds="true" />
       <GridPane fx:id="gridPane" layoutX="58.0" layoutY="69.0" prefHeight="405.0" prefWidth="633.0">
          <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -40,11 +34,7 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
          </rowConstraints>
       </GridPane>
-      <ImageView fx:id="barImageView" fitHeight="87.0" fitWidth="526.0" layoutX="5.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../Images/bar.jpg" />
-         </image>
-      </ImageView>
+      <ImageView fx:id="barImageView" fitHeight="87.0" fitWidth="526.0" layoutX="5.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true" />
       <Label fx:id="sunScoreLabel" alignment="CENTER" layoutX="5.0" layoutY="62.0" prefHeight="24.0" prefWidth="68.0" style="-fx-background-color: #8B4513;">
          <font>
             <Font name="Ink Free" size="12.0" />
@@ -66,7 +56,7 @@
       <Pane fx:id="forth" layoutX="750.0" layoutY="295.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
       <Pane fx:id="fifth" layoutX="750.0" layoutY="381.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
       <ImageView fx:id="sunflowerCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="78.0" layoutY="14.0" pickOnBounds="true" />
-      <ImageView fx:id="peaShooterCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="132.0" layoutY="14.0" pickOnBounds="true" />
+      <ImageView fx:id="peashooterCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="132.0" layoutY="14.0" pickOnBounds="true" />
       <ImageView fx:id="snowPeaCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="186.0" layoutY="14.0" pickOnBounds="true" />
       <ImageView fx:id="repeaterCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="240.0" layoutY="14.0" pickOnBounds="true" />
       <ImageView fx:id="wallNutCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="294.0" layoutY="14.0" pickOnBounds="true" />

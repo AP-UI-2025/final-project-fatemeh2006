@@ -13,6 +13,7 @@ import Model.Plant.SunMakerPlant.Night.LittleSunShroom;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Plant.WarriorPlant.Day.Repeater;
 import Model.Plant.WarriorPlant.Day.SnowPea;
+import Model.Plant.WarriorPlant.Night.FumeShroom;
 import Model.Plant.WarriorPlant.Night.PuffShroom;
 import Model.Temp.Temp;
 import javafx.animation.PauseTransition;
@@ -129,6 +130,8 @@ public class Game5 implements Initializable {
         cherryBombCardImageView.setImage(temp.getCherryBombImage());
         puffShroomCardImageView.setImage(temp.getPuffShroomImage());
         sunShroomCardImageView.setImage(temp.getSunShroomImage());
+        fumeShroomCardImageView.setImage(temp.getFumeShroomImage());
+        iceShroomCardImageView.setImage(temp.getIceShroomImage());
 
         ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
         zombieWaves.start();
@@ -417,6 +420,19 @@ public class Game5 implements Initializable {
                     });
                     pauseTransition.play();
 
+
+                }
+
+                if(isFumeShr){
+                    FumeShroom fumeShroom=new FumeShroom();
+                    panes.get(finalI).getChildren().add(fumeShroom.getPlantImageView());
+
+                    isFumeShr=false;
+                    sunScoreCount-=fumeShroom.getSunCost();
+
+                    Rectangle rectangle = new Rectangle(fumeShroom.getPlantImageView().localToScene(0, 0).getX(), fumeShroom.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
+                    PlantArea plantArea = new PlantArea(rectangle, fumeShroom, panes.get(finalI));
+                    plantArea.start();
 
                 }
             });

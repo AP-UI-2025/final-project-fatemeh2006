@@ -19,10 +19,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Circle;
 import javafx.util.Duration;
-import org.example.game.Game1;
-import org.example.game.Game2;
-import org.example.game.Game3;
-import org.example.game.Game4;
+import org.example.game.*;
 
 import java.nio.file.Paths;
 
@@ -75,7 +72,7 @@ public class PlantController {
                                 if(level==4)
                                     Game4.sunScoreCount+=sunMakerPlant.getProductionRateInEveryCycle();
                                 if(level==5){
-
+                                    Game5.sunScoreCount+=sunMakerPlant.getProductionRateInEveryCycle();
                                 }
                                 if(level==6){
 

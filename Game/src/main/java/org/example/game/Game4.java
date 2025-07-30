@@ -349,10 +349,13 @@ public class Game4 implements Initializable {
                     isSunShr=false;
 
                     sunScoreCount-=littleSunShroom.getSunCost();
+
                     ZombieController.getInstance().eatOtherPlants(littleSunShroom, panes.get(finalI));
                     PlantController.getInstance().produceSun(littleSunShroom,panes.get(finalI),4);
 
-                    PauseTransition pauseTransition=new PauseTransition(Duration.millis(2.5*littleSunShroom.getProductionSpeed().getMilliDuration()));
+                    double afterTwoCycles=2.5;
+
+                    PauseTransition pauseTransition=new PauseTransition(Duration.millis(afterTwoCycles*littleSunShroom.getProductionSpeed().getMilliDuration()));
                     pauseTransition.setOnFinished(mouseEvent2 ->{
                         panes.get(finalI).getChildren().remove(littleSunShroom.getPlantImageView());
                         panes.get(finalI).getChildren().add(bigSunShroom.getPlantImageView());

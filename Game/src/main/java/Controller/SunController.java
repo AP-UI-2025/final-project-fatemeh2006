@@ -7,10 +7,7 @@ import javafx.application.Platform;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.util.Duration;
-import org.example.game.Game1;
-import org.example.game.Game2;
-import org.example.game.Game3;
-import org.example.game.Game4;
+import org.example.game.*;
 
 public class SunController extends Thread{
 
@@ -88,6 +85,8 @@ public class SunController extends Thread{
                             sunScoreLabel.setText(String.valueOf(Game3.sunScoreCount));
                         if(level==4)
                             sunScoreLabel.setText(String.valueOf(Game4.sunScoreCount));
+                        if(level==5)
+                            sunScoreLabel.setText(String.valueOf(Game5.sunScoreCount));
                     });
                 }
 

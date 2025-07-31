@@ -7,6 +7,7 @@ import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.DefensivePlant.WallNut;
 import Model.Plant.ExplosivePlant.Day.CherryBomb;
+import Model.Plant.ExplosivePlant.Night.IceShroom;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.SunMakerPlant.Night.BigSunShroom;
 import Model.Plant.SunMakerPlant.Night.LittleSunShroom;
@@ -16,11 +17,13 @@ import Model.Plant.WarriorPlant.Day.SnowPea;
 import Model.Plant.WarriorPlant.Night.FumeShroom;
 import Model.Plant.WarriorPlant.Night.PuffShroom;
 import Model.Temp.Temp;
+import Model.Zombie.Zombie;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
@@ -100,7 +103,7 @@ public class Game5 implements Initializable {
 
 
 
-    public static int sunScoreCount=50;
+    public static int sunScoreCount=500;
 
     private boolean isSun;
     private boolean isPeashooter;
@@ -426,14 +429,24 @@ public class Game5 implements Initializable {
                 if(isFumeShr){
                     FumeShroom fumeShroom=new FumeShroom();
                     panes.get(finalI).getChildren().add(fumeShroom.getPlantImageView());
-
                     isFumeShr=false;
+
                     sunScoreCount-=fumeShroom.getSunCost();
 
                     Rectangle rectangle = new Rectangle(fumeShroom.getPlantImageView().localToScene(0, 0).getX(), fumeShroom.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
                     PlantArea plantArea = new PlantArea(rectangle, fumeShroom, panes.get(finalI));
                     plantArea.start();
 
+                }
+
+                if(isIceShr){
+                    IceShroom iceShroom=new IceShroom();
+                    panes.get(finalI).getChildren().add(iceShroom.getPlantImageView());
+                    isIceShr=false;
+
+                    sunScoreCount-=iceShroom.getSunCost();
+
+                    PlantController.getInstance().freezeZombies(iceShroom,panes.get(finalI));
                 }
             });
         }

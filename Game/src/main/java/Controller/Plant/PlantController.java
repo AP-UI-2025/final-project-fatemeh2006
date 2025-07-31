@@ -14,6 +14,7 @@ import Model.Zombie.Zombie;
 import javafx.animation.PauseTransition;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -217,6 +218,36 @@ public class PlantController {
                 });
 
             });
+        }
+
+        public void freezeZombies(Plant iceShroom,Pane cell){
+
+            ColorAdjust colorAdjust=new ColorAdjust();
+            colorAdjust.setHue(1);
+            colorAdjust.setSaturation(0.5);
+            colorAdjust.setBrightness(-0.3);
+
+            for (Zombie zombie:ZombieWaves.allZombies){
+
+                zombie.getZombieTransition().stop();
+                zombie.getZombieImageView().setEffect(colorAdjust);
+            }
+
+            PauseTransition pauseTransition=new PauseTransition(Duration.seconds(5));
+            pauseTransition.play();
+
+            pauseTransition.setOnFinished(mouseEvent1->{
+
+                for (Zombie zombie:ZombieWaves.allZombies){
+
+                    zombie.getZombieTransition().play();
+                    zombie.getZombieImageView().setEffect(null);
+                }
+
+                cell.getChildren().remove(iceShroom.getPlantImageView());
+
+            });
+
         }
 
 

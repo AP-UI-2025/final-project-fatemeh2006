@@ -5,9 +5,8 @@ import javafx.scene.image.Image;
 import java.nio.file.Paths;
 
 public class Temp {
-    private String dayGifPath;
     private final Image nightImage;
-    private Image dayImage;
+    private final Image dayImage;
     private final Image barImage;
     private final Image sunflowerImage;
     private final Image peaShooterImage;
@@ -23,6 +22,8 @@ public class Temp {
     private final Image scaredyShroomImage;
 
     public Temp() {
+        String dayGifPath=Paths.get("src/main/resources/Images/BackYard/day.jpg").toAbsolutePath().toString();
+        dayImage=new Image(dayGifPath);
         String nightGifPath = Paths.get("src/main/resources/Images/BackYard/night.jpg").toAbsolutePath().toString();
         nightImage=new Image(nightGifPath);
         String barGif=Paths.get("src/main/resources/Images/bar.jpg").toAbsolutePath().toString();

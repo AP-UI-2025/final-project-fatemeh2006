@@ -2,7 +2,7 @@ package Model.Zombie;
 
 public enum ZombieHealth {
     HIGH(39),MID(24),LOW(15);
-    private int health;
+    private final int health;
 
      ZombieHealth(int health){
         this.health = health;
@@ -12,7 +12,4 @@ public enum ZombieHealth {
         return health;
     }
 
-//    public void setHealth(int health) {
-//        this.health = health;
-//    }
 }

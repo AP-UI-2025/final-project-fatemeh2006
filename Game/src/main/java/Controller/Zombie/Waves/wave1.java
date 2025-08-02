@@ -1,6 +1,6 @@
 package Controller.Zombie.Waves;
 
-import Model.Zombie.ResistiveZombie.ConeheadZombie;
+
 import Model.Zombie.SimpleZombie.WalkingZombie;
 import Model.Zombie.Zombie;
 import javafx.animation.KeyFrame;
@@ -11,7 +11,6 @@ import javafx.application.Platform;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -41,8 +40,8 @@ public class wave1 extends Thread{
         progressBar.setStyle("-fx-accent: #7CFC00;");
         progressBar.setProgress(0);
 
-        Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(300), actionEvent -> {
-            for (int i = 0; i < 2; i++) {
+        Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(600), actionEvent -> {
+            for (int i = 0; i < 5; i++) {
                 WalkingZombie newWalkingZombie = new WalkingZombie();
 
                 allZombies.add(newWalkingZombie);
@@ -93,7 +92,7 @@ public class wave1 extends Thread{
 
 
         }));
-        suddenTimeline.setCycleCount(2);
+        suddenTimeline.setCycleCount(1);
         suddenTimeline.play();
 
         for (int i = 0; i < 30; i++) {

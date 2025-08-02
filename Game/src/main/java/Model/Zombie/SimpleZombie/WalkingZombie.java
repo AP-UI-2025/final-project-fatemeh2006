@@ -3,8 +3,8 @@ package Model.Zombie.SimpleZombie;
 import Model.Zombie.ZombieHealth;
 import Model.Zombie.ZombieSpeed;
 import javafx.scene.image.Image;
-
 import java.nio.file.Paths;
+
 
 public class WalkingZombie extends SimpleZombie{
 

@@ -8,6 +8,7 @@ import Controller.Zombie.ZombieController;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Temp.Temp;
+import Model.Zombie.Zombie;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
@@ -67,6 +68,12 @@ public class Game1 implements Initializable {
     @FXML
     private ImageView backYardImageView;
 
+    @FXML
+    private ImageView flagImageView;
+
+    @FXML
+    private Pane lostGame;
+
 
     private boolean isSun;
     private boolean isPeashooter;
@@ -77,12 +84,32 @@ public class Game1 implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
+        new Thread(()->{
+            while (true){
+                for (Zombie zombie:wave1.allZombies){
+                    if(lostGame.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal()))){
+                        System.out.println("END");
+                        for (Zombie zombie1: wave1.allZombies){
+                            zombie1.getZombieTransition().stop();
+                        }
+                    }
+                }
+
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }).start();
+
         Temp temp =new Temp();
 
         backYardImageView.setImage(temp.getDayImage());
         barImageView.setImage(temp.getBarImage());
         sunflowerCardImageView.setImage(temp.getSunflowerImage());
         peashooterCardImageView.setImage(temp.getPeaShooterImage());
+        flagImageView.setImage(temp.getFlag());
 
         wave1 wave=new wave1(first,second,third,forth,fifth,progressBar);
         wave.start();

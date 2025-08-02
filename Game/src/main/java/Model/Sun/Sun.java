@@ -10,7 +10,7 @@ public class Sun {
     private Image sunImage;
 
     public Sun(){
-        imagePath= Paths.get( "src/main/resources/Images/Sun_PvZ2.png").toAbsolutePath().toString();
+        imagePath= Paths.get( "src/main/resources/Images/Sun.gif").toAbsolutePath().toString();
         sunImage=new Image(imagePath);
     }
 

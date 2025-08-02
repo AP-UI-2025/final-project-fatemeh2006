@@ -14,7 +14,11 @@
 
 <AnchorPane fx:id="mainPane" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.Game1">
    <children>
-      <ImageView fx:id="backYardImageView" fitHeight="500.0" fitWidth="800.0" layoutX="238.0" layoutY="158.0" pickOnBounds="true" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" />
+      <ImageView fx:id="backYardImageView" fitHeight="500.0" fitWidth="800.0" layoutX="238.0" layoutY="158.0" pickOnBounds="true" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <image>
+            <Image url="@../../../Images/photo19722860498.jpg" />
+         </image>
+      </ImageView>
       <ImageView fx:id="barImageView" fitHeight="70.0" fitWidth="517.0" layoutX="5.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
       <Label fx:id="sunScoreLabel" alignment="CENTER" layoutX="5.0" layoutY="52.0" prefHeight="20.0" prefWidth="60.0" style="-fx-background-color: #8B4513;">
          <font>
@@ -60,15 +64,7 @@
             <Font name="Ink Free" size="14.0" />
          </font>
       </Label>
-      <ImageView fitHeight="20.0" fitWidth="50.0" layoutX="591.0" layoutY="477.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../Images/zombie-teeth-e1348860668194.jpg" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="20.0" fitWidth="50.0" layoutX="494.0" layoutY="476.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../Images/zombie-teeth-e1348860668194.jpg" />
-         </image>
-      </ImageView>
+      <ImageView fx:id="flagImageView" fitHeight="18.0" fitWidth="45.0" layoutX="510.0" layoutY="476.0" pickOnBounds="true" preserveRatio="true" />
+      <Pane fx:id="lostGame" layoutX="2.0" layoutY="71.0" prefHeight="406.0" prefWidth="54.0" />
    </children>
 </AnchorPane>

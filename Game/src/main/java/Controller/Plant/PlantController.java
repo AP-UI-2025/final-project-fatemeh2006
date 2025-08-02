@@ -9,6 +9,7 @@ import Model.Plant.Plant;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.SunMakerPlant.ProductionSpeed;
 import Model.Plant.SunMakerPlant.SunMakerPlant;
+import Model.Plant.WarriorPlant.Night.ScaredyShroom;
 import Model.Plant.WarriorPlant.WarriorPlant;
 import Model.Sun.Sun;
 import Model.Zombie.Zombie;
@@ -118,9 +119,15 @@ public class PlantController {
                     if(isStopped[0])
                         break;
 
+                    if((int) deltaX <50 && plant instanceof ScaredyShroom){
+                        ScaredyShroom scaredyShroom= (ScaredyShroom) plant;
+                        plant.getPlantImageView().setImage(scaredyShroom.getCryingImage());
+                    }
+
                     if ((int) deltaX <25) {
                         pea.setVisible(false);
                         transition.stop();
+
 
                         ZombieController.getInstance().eatPlant(zombie, cell, plant.getPlantImageView());
 

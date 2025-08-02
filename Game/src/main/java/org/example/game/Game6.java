@@ -17,6 +17,7 @@ import Model.Plant.WarriorPlant.Day.Repeater;
 import Model.Plant.WarriorPlant.Day.SnowPea;
 import Model.Plant.WarriorPlant.Night.FumeShroom;
 import Model.Plant.WarriorPlant.Night.PuffShroom;
+import Model.Plant.WarriorPlant.Night.ScaredyShroom;
 import Model.Temp.Temp;
 import Model.Zombie.Zombie;
 import javafx.animation.PauseTransition;
@@ -523,7 +524,15 @@ public class Game6 implements Initializable {
 
                 }
                 if(isScaredyShr){
+                    ScaredyShroom scaredyShroom=new ScaredyShroom();
+                    panes.get(finalI).getChildren().add(scaredyShroom.getPlantImageView());
+                    isScaredyShr=false;
 
+                    sunScoreCount-=scaredyShroom.getSunCost();
+
+                    Rectangle rectangle = new Rectangle(scaredyShroom.getPlantImageView().localToScene(0, 0).getX(), scaredyShroom.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
+                    PlantArea plantArea = new PlantArea(rectangle, scaredyShroom, panes.get(finalI));
+                    plantArea.start();
                 }
             });
         }

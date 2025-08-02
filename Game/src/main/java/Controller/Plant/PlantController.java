@@ -4,6 +4,7 @@ import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.DefensivePlant.WallNut;
 import Model.Plant.ExplosivePlant.Day.CherryBomb;
+import Model.Plant.ExplosivePlant.Night.DoomShroom;
 import Model.Plant.Plant;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.SunMakerPlant.ProductionSpeed;
@@ -72,12 +73,10 @@ public class PlantController {
                                     Game3.sunScoreCount+=sunMakerPlant.getProductionRateInEveryCycle();
                                 if(level==4)
                                     Game4.sunScoreCount+=sunMakerPlant.getProductionRateInEveryCycle();
-                                if(level==5){
+                                if(level==5)
                                     Game5.sunScoreCount+=sunMakerPlant.getProductionRateInEveryCycle();
-                                }
-                                if(level==6){
-
-                                }
+                                if(level==6)
+                                    Game6.sunScoreCount+=sunMakerPlant.getProductionRateInEveryCycle();
                             });
 
                         } catch (Exception e) {
@@ -185,13 +184,16 @@ public class PlantController {
         }
 
         public void explode(Pane mainPane,Plant plant,Zombie zombie){
+
+        if(plant instanceof CherryBomb){
+
             CherryBomb cherryBomb=(CherryBomb) plant;
             PauseTransition pauseTransition=new PauseTransition(Duration.millis(500));
             pauseTransition.play();
 
 
             pauseTransition.setOnFinished(e->{
-            plant.getPlantImageView().setImage(cherryBomb.getBoomImage());
+                plant.getPlantImageView().setImage(cherryBomb.getBoomImage());
 
                 zombie.getZombieImageView().setImage(zombie.getBoomDingImage());
                 zombie.getZombieTransition().stop();
@@ -206,6 +208,33 @@ public class PlantController {
                     ZombieWaves.allZombies.remove(zombie);
                 });
             });
+
+        }
+
+        else{
+            DoomShroom doomShroom=(DoomShroom) plant;
+            PauseTransition pauseTransition=new PauseTransition(Duration.millis(500));
+            pauseTransition.play();
+
+
+            pauseTransition.setOnFinished(e->{
+                plant.getPlantImageView().setImage(doomShroom.getBoomImage());
+
+                zombie.getZombieImageView().setImage(zombie.getBoomDingImage());
+                zombie.getZombieTransition().stop();
+
+                PauseTransition newPause=new PauseTransition(Duration.seconds(3));
+                newPause.play();
+
+                newPause.setOnFinished(actionEvent -> {
+                    mainPane.getChildren().remove(plant.getPlantImageView());
+                    mainPane.getChildren().remove(zombie.getZombieImageView());
+                    zombie.getZombieImageView().setVisible(false);
+                    ZombieWaves.allZombies.remove(zombie);
+                });
+            });
+        }
+
         }
 
         public void disappearPlant(Pane cell,Plant plant){

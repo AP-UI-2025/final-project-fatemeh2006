@@ -33,129 +33,134 @@ public class wave1 extends Thread{
         this.progressBar=progressBar;
     }
 
-
     @Override
     public void run(){
 
         progressBar.setStyle("-fx-accent: #7CFC00;");
         progressBar.setProgress(0);
 
-        Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(600), actionEvent -> {
-            for (int i = 0; i < 5; i++) {
-                WalkingZombie newWalkingZombie = new WalkingZombie();
 
-                allZombies.add(newWalkingZombie);
-                if ((i % 5) == 1)
-                    first.getChildren().add(newWalkingZombie.getZombieImageView());
-                if (i % 5 == 0)
-                    fifth.getChildren().add(newWalkingZombie.getZombieImageView());
-
-                TranslateTransition transition=new TranslateTransition();
-                newWalkingZombie.setZombieTransition(transition);
-                transition.setDuration(Duration.millis(70000));
-                transition.setNode(newWalkingZombie.getZombieImageView());
-                transition.setByX(-800);
-                transition.play();
-
-
-            }
-
-            PauseTransition pause=new PauseTransition(Duration.seconds(20));
-            pause.play();
-            pause.setOnFinished(event->{
-
+            Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(600), actionEvent -> {
                 for (int i = 0; i < 5; i++) {
                     WalkingZombie newWalkingZombie = new WalkingZombie();
+
                     allZombies.add(newWalkingZombie);
                     if ((i % 5) == 1)
                         first.getChildren().add(newWalkingZombie.getZombieImageView());
-                    if ((i % 5) == 2)
-                        second.getChildren().add(newWalkingZombie.getZombieImageView());
-                    if (i % 5 == 3)
-                        third.getChildren().add(newWalkingZombie.getZombieImageView());
-                    if (i % 5 == 4)
-                        forth.getChildren().add(newWalkingZombie.getZombieImageView());
                     if (i % 5 == 0)
                         fifth.getChildren().add(newWalkingZombie.getZombieImageView());
 
                     TranslateTransition transition=new TranslateTransition();
                     newWalkingZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
+                    transition.setDuration(Duration.millis(70000));
                     transition.setNode(newWalkingZombie.getZombieImageView());
                     transition.setByX(-800);
                     transition.play();
 
+
                 }
 
-            });
+                PauseTransition pause=new PauseTransition(Duration.seconds(20));
+                pause.play();
+                pause.setOnFinished(event->{
+
+                    for (int i = 0; i < 5; i++) {
+                        WalkingZombie newWalkingZombie = new WalkingZombie();
+                        allZombies.add(newWalkingZombie);
+                        if ((i % 5) == 1)
+                            first.getChildren().add(newWalkingZombie.getZombieImageView());
+                        if ((i % 5) == 2)
+                            second.getChildren().add(newWalkingZombie.getZombieImageView());
+                        if (i % 5 == 3)
+                            third.getChildren().add(newWalkingZombie.getZombieImageView());
+                        if (i % 5 == 4)
+                            forth.getChildren().add(newWalkingZombie.getZombieImageView());
+                        if (i % 5 == 0)
+                            fifth.getChildren().add(newWalkingZombie.getZombieImageView());
+
+                        TranslateTransition transition=new TranslateTransition();
+                        newWalkingZombie.setZombieTransition(transition);
+                        transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
+                        transition.setNode(newWalkingZombie.getZombieImageView());
+                        transition.setByX(-800);
+                        transition.play();
+
+                    }
+
+                });
 
 
 
-        }));
-        suddenTimeline.setCycleCount(1);
-        suddenTimeline.play();
+            }));
+            suddenTimeline.setCycleCount(1);
+            suddenTimeline.play();
 
-        for (int i = 0; i < 30; i++) {
-            try {
-                Thread.sleep(20000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
+            for (int i = 0; i < 30; i++) {
+                try {
+                    Thread.sleep(20000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                WalkingZombie newWalkingZombie = new WalkingZombie();
+
+                int finalI = i;
+                Platform.runLater(() -> {
+
+                    TranslateTransition transition=new TranslateTransition();
+                    transition.setByX(-800);
+
+                    if ((finalI % 5) == 1)
+                    {
+                        first.getChildren().add(newWalkingZombie.getZombieImageView());
+                        allZombies.add(newWalkingZombie);
+                        transition.setNode(newWalkingZombie.getZombieImageView());
+                        newWalkingZombie.setZombieTransition(transition);
+                        transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
+                    }
+                    if ((finalI % 5) == 2)
+                    {
+                        second.getChildren().add(newWalkingZombie.getZombieImageView());
+                        allZombies.add(newWalkingZombie);
+                        transition.setNode(newWalkingZombie.getZombieImageView());
+                        newWalkingZombie.setZombieTransition(transition);
+                        transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
+                    }
+                    if (finalI % 5 == 3)
+                    {
+                        third.getChildren().add(newWalkingZombie.getZombieImageView());
+                        allZombies.add(newWalkingZombie);
+                        transition.setNode(newWalkingZombie.getZombieImageView());
+                        newWalkingZombie.setZombieTransition(transition);
+                        transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
+                    }
+                    if (finalI % 5 == 4)
+                    {
+                        forth.getChildren().add(newWalkingZombie.getZombieImageView());
+                        allZombies.add(newWalkingZombie);
+                        transition.setNode(newWalkingZombie.getZombieImageView());
+                        newWalkingZombie.setZombieTransition(transition);
+                        transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
+                    }
+                    if (finalI % 5 == 0)
+                    {
+                        fifth.getChildren().add(newWalkingZombie.getZombieImageView());
+                        allZombies.add(newWalkingZombie);
+                        transition.setNode(newWalkingZombie.getZombieImageView());
+                        newWalkingZombie.setZombieTransition(transition);
+                        transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
+                    }
+
+                    transition.play();
+
+                    progressBar.setProgress(progressBar.getProgress() + 1.0/ 30);
+                });
             }
 
-            WalkingZombie newWalkingZombie = new WalkingZombie();
 
-            int finalI = i;
-            Platform.runLater(() -> {
-
-                TranslateTransition transition=new TranslateTransition();
-                transition.setByX(-800);
-
-                if ((finalI % 5) == 1)
-                {
-                    first.getChildren().add(newWalkingZombie.getZombieImageView());
-                    allZombies.add(newWalkingZombie);
-                    transition.setNode(newWalkingZombie.getZombieImageView());
-                    newWalkingZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
-                }
-                if ((finalI % 5) == 2)
-                {
-                    second.getChildren().add(newWalkingZombie.getZombieImageView());
-                    allZombies.add(newWalkingZombie);
-                    transition.setNode(newWalkingZombie.getZombieImageView());
-                    newWalkingZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
-                }
-                if (finalI % 5 == 3)
-                {
-                    third.getChildren().add(newWalkingZombie.getZombieImageView());
-                    allZombies.add(newWalkingZombie);
-                    transition.setNode(newWalkingZombie.getZombieImageView());
-                    newWalkingZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
-                }
-                if (finalI % 5 == 4)
-                {
-                    forth.getChildren().add(newWalkingZombie.getZombieImageView());
-                    allZombies.add(newWalkingZombie);
-                    transition.setNode(newWalkingZombie.getZombieImageView());
-                    newWalkingZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
-                }
-                if (finalI % 5 == 0)
-                {
-                    fifth.getChildren().add(newWalkingZombie.getZombieImageView());
-                    allZombies.add(newWalkingZombie);
-                    transition.setNode(newWalkingZombie.getZombieImageView());
-                    newWalkingZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
-                }
-
-                transition.play();
-
-                progressBar.setProgress(progressBar.getProgress() + 1.0/ 30);
-            });
         }
+
+
     }
-}
+
 

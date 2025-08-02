@@ -34,7 +34,6 @@ public class SunController extends Thread{
     @Override
     public void run(){
 
-        while(true){
             try {
                 Thread.sleep(20000);
             } catch (InterruptedException e) {
@@ -43,8 +42,6 @@ public class SunController extends Thread{
             sunMovement();
             sunImageView.setVisible(true);
             transition.play();
-
-        }
 
     }
 

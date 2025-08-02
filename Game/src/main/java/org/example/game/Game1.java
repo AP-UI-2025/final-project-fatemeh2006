@@ -9,13 +9,21 @@ import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Temp.Temp;
 import Model.Zombie.Zombie;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
+
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
@@ -84,14 +92,44 @@ public class Game1 implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
+        SunController.increaseSunScore(sunScoreLabel,1);
+
+        SunController sunController1=new SunController(firstSunImageView,1);
+        sunController1.start();
+
+        SunController sunController2=new SunController(secondSunImageView,1);
+        sunController2.start();
+
+        wave1 wave=new wave1(first,second,third,forth,fifth,progressBar);
+        wave.start();
+
         new Thread(()->{
+            boolean end=false;
             while (true){
                 for (Zombie zombie:wave1.allZombies){
                     if(lostGame.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal()))){
-                        System.out.println("END");
+
+                        end=true;
                         for (Zombie zombie1: wave1.allZombies){
                             zombie1.getZombieTransition().stop();
                         }
+
+                        Platform.runLater(()->{
+                            Parent root;
+                            FXMLLoader fxmlLoader=new FXMLLoader(GameOver.class.getResource("GameOver.fxml"));
+
+                            try {
+                                root=fxmlLoader.load();
+                            } catch (IOException e1) {
+                                throw new RuntimeException(e1);
+                            }
+
+                            Scene homeScene=new Scene(root,800, 600);
+                            HelloApplication.getMainStage().setScene(homeScene);
+                        });
+                    }
+                    if(end){
+                        break;
                     }
                 }
 
@@ -111,16 +149,7 @@ public class Game1 implements Initializable {
         peashooterCardImageView.setImage(temp.getPeaShooterImage());
         flagImageView.setImage(temp.getFlag());
 
-        wave1 wave=new wave1(first,second,third,forth,fifth,progressBar);
-        wave.start();
 
-        SunController.increaseSunScore(sunScoreLabel,1);
-
-        SunController sunController1=new SunController(firstSunImageView,1);
-        sunController1.start();
-
-        SunController sunController2=new SunController(secondSunImageView,1);
-        sunController2.start();
 
         sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {
             if(sunScoreCount>=50){

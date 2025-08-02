@@ -8,7 +8,7 @@
 
 <AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.GameOver">
    <children>
-      <ImageView fx:id="gameOverImageView" fitHeight="322.0" fitWidth="598.0" layoutX="300.0" layoutY="19.2" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="102.0" AnchorPane.topAnchor="19.0" />
+      <ImageView fx:id="gameOverImageView" fitHeight="322.0" fitWidth="598.0" layoutX="300.0" layoutY="19.2" pickOnBounds="true" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="102.0" AnchorPane.topAnchor="19.0" />
       <Button fx:id="mainMenuButton" layoutX="374.0" layoutY="386.0" mnemonicParsing="false" text="Main Menu">
          <font>
             <Font name="Ink Free" size="12.0" />

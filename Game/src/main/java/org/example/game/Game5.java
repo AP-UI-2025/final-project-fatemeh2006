@@ -103,7 +103,7 @@ public class Game5 implements Initializable {
 
 
 
-    public static int sunScoreCount=500;
+    public static int sunScoreCount=50;
 
     private boolean isSun;
     private boolean isPeashooter;

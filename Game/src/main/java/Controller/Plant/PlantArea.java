@@ -40,7 +40,7 @@ public class PlantArea extends Thread {
                     if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal())) && plant.getIsAttacking()==null)
                     {
                         plant.setIsAttacking(zombie);
-                        PeaMove peaMove=new PeaMove(zombie,plant, cell);
+                        PeaMove peaMove=new PeaMove(zombie,plant, cell,allZombies);
                         peaMove.start();
                     }
                 }
@@ -57,7 +57,7 @@ public class PlantArea extends Thread {
 //                        colorAdjust.setSaturation(0.5);
 //                        colorAdjust.setBrightness(0);
 //                        zombie.getZombieImageView().setEffect(colorAdjust);
-                      PlantController.getInstance().explode(cell,plant,zombie);
+                      PlantController.getInstance().explode(cell,plant,zombie,allZombies);
                        isZombieInRegain=true;
                     }
                 }

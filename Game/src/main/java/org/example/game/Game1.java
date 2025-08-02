@@ -5,7 +5,6 @@ import Controller.Plant.PlantArea;
 import Controller.SunController;
 import Controller.Zombie.Waves.wave1;
 import Controller.Zombie.ZombieController;
-import Controller.Zombie.ZombieWaves;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Temp.Temp;
@@ -85,8 +84,8 @@ public class Game1 implements Initializable {
         sunflowerCardImageView.setImage(temp.getSunflowerImage());
         peashooterCardImageView.setImage(temp.getPeaShooterImage());
 
-        ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
-        zombieWaves.start();
+        wave1 wave=new wave1(first,second,third,forth,fifth,progressBar);
+        wave.start();
 
         SunController.increaseSunScore(sunScoreLabel,1);
 
@@ -139,7 +138,7 @@ public class Game1 implements Initializable {
                     sunScoreCount-=50;
 
                     PlantController.getInstance().produceSun(sunflower, mainPane,1);
-                    ZombieController.getInstance().eatOtherPlants(sunflower,panes.get(finalI));
+                    ZombieController.getInstance().eatOtherPlants(sunflower,panes.get(finalI),wave1.allZombies);
 
                 }
                 if (isPeashooter) {

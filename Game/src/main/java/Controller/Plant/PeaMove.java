@@ -13,15 +13,19 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Circle;
 import javafx.util.Duration;
 
+import java.util.Set;
+
 public class PeaMove extends Thread {
     private final Plant plant;
     private final Zombie zombie;
     private final Pane cell;
+    private final Set<Zombie> allZombies;
 
-    public PeaMove(Zombie zombie, Plant plant, Pane cell) {
+    public PeaMove(Zombie zombie, Plant plant, Pane cell, Set<Zombie> allZombies) {
         this.plant = plant;
         this.zombie=zombie;
         this.cell = cell;
+        this.allZombies=allZombies;
     }
 
     @Override
@@ -55,7 +59,7 @@ public class PeaMove extends Thread {
 
             transition.play();
 
-            PlantController.getInstance().attackZombie(zombie,pea,transition,cell,plant,warriorPlant,isStopped);
+            PlantController.getInstance().attackZombie(zombie,pea,transition,cell,plant,warriorPlant,isStopped,allZombies);
 
         });
     }

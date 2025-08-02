@@ -5,7 +5,6 @@ import Controller.Plant.PlantController;
 import Controller.SunController;
 import Controller.Zombie.Waves.wave2;
 import Controller.Zombie.ZombieController;
-import Controller.Zombie.ZombieWaves;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Plant.WarriorPlant.Day.Repeater;
@@ -82,8 +81,8 @@ public class Game2 implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        //ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
-        //zombieWaves.start();
+        wave2 wave=new wave2(first,second,third,forth,fifth,progressBar);
+        wave.start();
 
         SunController.increaseSunScore(sunScoreLabel,2);
 
@@ -155,7 +154,7 @@ public class Game2 implements Initializable {
                     sunScoreCount -= sunflower.getSunCost();
 
                     PlantController.getInstance().produceSun(sunflower, mainPane,2);
-                    ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI));
+                    ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI),wave2.allZombies);
 
                 }
                 if (isPeashooter) {

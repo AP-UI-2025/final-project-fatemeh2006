@@ -3,10 +3,8 @@ package org.example.game;
 import Controller.Plant.PlantArea;
 import Controller.Plant.PlantController;
 import Controller.SunController;
-import Controller.Zombie.Waves.wave2;
 import Controller.Zombie.Waves.wave3;
 import Controller.Zombie.ZombieController;
-import Controller.Zombie.ZombieWaves;
 import Model.Plant.DefensivePlant.WallNut;
 import Model.Plant.ExplosivePlant.Day.CherryBomb;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
@@ -96,8 +94,8 @@ public class Game3 implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        //ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
-       // zombieWaves.start();
+        wave3 wave=new wave3(first,second,third,forth,fifth,progressBar);
+        wave.start();
 
         SunController.increaseSunScore(sunScoreLabel,3);
 
@@ -201,7 +199,7 @@ public class Game3 implements Initializable {
                     sunScoreCount -= sunflower.getSunCost();
 
                     PlantController.getInstance().produceSun(sunflower, mainPane,3);
-                    ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI));
+                    ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI),wave3.allZombies);
 
                 }
                 if (isPeashooter) {
@@ -246,7 +244,7 @@ public class Game3 implements Initializable {
 
                     sunScoreCount-=wallNut.getSunCost();
 
-                    PlantController.getInstance().blockZombie(wallNut,panes.get(finalI));
+                    PlantController.getInstance().blockZombie(wallNut,panes.get(finalI),wave3.allZombies);
                 }
 
                 if(isCherryBomb){

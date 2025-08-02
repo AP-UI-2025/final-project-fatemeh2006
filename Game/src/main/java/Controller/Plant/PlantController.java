@@ -25,6 +25,7 @@ import javafx.util.Duration;
 import org.example.game.*;
 
 import java.nio.file.Paths;
+import java.util.Set;
 
 public class PlantController {
     private static PlantController instance;
@@ -90,7 +91,7 @@ public class PlantController {
 
         }
 
-        public void attackZombie(Zombie zombie, Circle pea, TranslateTransition transition, Pane cell, Plant plant,WarriorPlant warriorPlant,boolean[] isStopped){
+        public void attackZombie(Zombie zombie, Circle pea, TranslateTransition transition, Pane cell, Plant plant, WarriorPlant warriorPlant, boolean[] isStopped, Set<Zombie> allZombies){
             Thread threadUpper = new Thread(() -> {
 
                 while (!Thread.currentThread().isInterrupted()) {
@@ -103,7 +104,7 @@ public class PlantController {
                             pea.setVisible(false);
                             transition.stop();
 
-                            ZombieController.getInstance().killZombie(cell,zombie, plant);
+                            ZombieController.getInstance().killZombie(cell,zombie, plant,allZombies);
 
                             isStopped[0]=true;
                             return;
@@ -146,11 +147,11 @@ public class PlantController {
             threadUpper.start();
         }
 
-        public void blockZombie(Plant plant,Pane cell){
+        public void blockZombie(Plant plant,Pane cell,Set<Zombie> allZombies){
 
             new Thread(() -> {
                 while (true) {
-                    for (Zombie zombie : ZombieWaves.allZombies) {
+                    for (Zombie zombie : allZombies) {
                         double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
                         double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plant.getPlantImageView().localToScene(0, 0).getY());
                         if ((int) deltaX < 25 && (int) deltaY < 50) {
@@ -190,7 +191,7 @@ public class PlantController {
 
         }
 
-        public void explode(Pane mainPane,Plant plant,Zombie zombie){
+        public void explode(Pane mainPane,Plant plant,Zombie zombie,Set<Zombie> allZombies){
 
         if(plant instanceof CherryBomb){
 
@@ -212,7 +213,7 @@ public class PlantController {
                     mainPane.getChildren().remove(plant.getPlantImageView());
                     mainPane.getChildren().remove(zombie.getZombieImageView());
                     zombie.getZombieImageView().setVisible(false);
-                    ZombieWaves.allZombies.remove(zombie);
+                    allZombies.remove(zombie);
                 });
             });
 
@@ -237,7 +238,7 @@ public class PlantController {
                     mainPane.getChildren().remove(plant.getPlantImageView());
                     mainPane.getChildren().remove(zombie.getZombieImageView());
                     zombie.getZombieImageView().setVisible(false);
-                    ZombieWaves.allZombies.remove(zombie);
+                    allZombies.remove(zombie);
                 });
             });
         }
@@ -256,14 +257,14 @@ public class PlantController {
             });
         }
 
-        public void freezeZombies(Plant iceShroom,Pane cell){
+        public void freezeZombies(Plant iceShroom,Pane cell,Set<Zombie> allZombies){
 
             ColorAdjust colorAdjust=new ColorAdjust();
             colorAdjust.setHue(1);
             colorAdjust.setSaturation(0.5);
             colorAdjust.setBrightness(-0.3);
 
-            for (Zombie zombie:ZombieWaves.allZombies){
+            for (Zombie zombie: allZombies){
 
                 zombie.getZombieTransition().stop();
                 zombie.getZombieImageView().setEffect(colorAdjust);
@@ -274,7 +275,7 @@ public class PlantController {
 
             pauseTransition.setOnFinished(mouseEvent1->{
 
-                for (Zombie zombie:ZombieWaves.allZombies){
+                for (Zombie zombie: allZombies){
 
                     zombie.getZombieTransition().play();
                     zombie.getZombieImageView().setEffect(null);

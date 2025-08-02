@@ -3,10 +3,8 @@ package org.example.game;
 import Controller.Plant.PlantArea;
 import Controller.Plant.PlantController;
 import Controller.SunController;
-import Controller.Zombie.Waves.wave5;
 import Controller.Zombie.Waves.wave6;
 import Controller.Zombie.ZombieController;
-import Controller.Zombie.ZombieWaves;
 import Model.Plant.DefensivePlant.WallNut;
 import Model.Plant.ExplosivePlant.Day.CherryBomb;
 import Model.Plant.ExplosivePlant.Night.DoomShroom;
@@ -146,8 +144,8 @@ public class Game6 implements Initializable {
         doomShroomCardImageView.setImage(temp.getDoomShroomImage());
         scaredyShroomCardImageView.setImage(temp.getScaredyShroomImage());
 
-        //ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
-        //zombieWaves.start();
+        wave6 wave=new wave6(first,second,third,forth,fifth,progressBar);
+        wave.start();
 
         SunController.increaseSunScore(sunScoreLabel,6);
 
@@ -381,7 +379,7 @@ public class Game6 implements Initializable {
                     sunScoreCount -= sunflower.getSunCost();
 
                     PlantController.getInstance().produceSun(sunflower, mainPane,6);
-                    ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI));
+                    ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI),wave6.allZombies);
 
                 }
                 if (isPeashooter) {
@@ -426,7 +424,7 @@ public class Game6 implements Initializable {
 
                     sunScoreCount-=wallNut.getSunCost();
 
-                    PlantController.getInstance().blockZombie(wallNut,panes.get(finalI));
+                    PlantController.getInstance().blockZombie(wallNut,panes.get(finalI),wave6.allZombies);
                 }
 
                 if(isCherryBomb){
@@ -472,7 +470,7 @@ public class Game6 implements Initializable {
 
                     sunScoreCount-=littleSunShroom.getSunCost();
 
-                    ZombieController.getInstance().eatOtherPlants(littleSunShroom, panes.get(finalI));
+                    ZombieController.getInstance().eatOtherPlants(littleSunShroom, panes.get(finalI),wave6.allZombies);
                     PlantController.getInstance().produceSun(littleSunShroom,panes.get(finalI),6);
 
                     double afterTwoCycles=2.5;
@@ -482,7 +480,7 @@ public class Game6 implements Initializable {
                         panes.get(finalI).getChildren().remove(littleSunShroom.getPlantImageView());
                         panes.get(finalI).getChildren().add(bigSunShroom.getPlantImageView());
 
-                        ZombieController.getInstance().eatOtherPlants(bigSunShroom, panes.get(finalI));
+                        ZombieController.getInstance().eatOtherPlants(bigSunShroom, panes.get(finalI),wave6.allZombies);
                         PlantController.getInstance().produceSun(bigSunShroom,panes.get(finalI),6);
                     });
                     pauseTransition.play();
@@ -510,7 +508,7 @@ public class Game6 implements Initializable {
 
                     sunScoreCount-=iceShroom.getSunCost();
 
-                    PlantController.getInstance().freezeZombies(iceShroom,panes.get(finalI));
+                    PlantController.getInstance().freezeZombies(iceShroom,panes.get(finalI),wave6.allZombies);
                 }
 
                 if(isDoomShr){
@@ -521,7 +519,7 @@ public class Game6 implements Initializable {
                     sunScoreCount-=doomShroom.getSunCost();
 
                     for (Zombie zombie: wave6.allZombies){
-                       PlantController.getInstance().explode(panes.get(finalI),doomShroom,zombie);
+                       PlantController.getInstance().explode(panes.get(finalI),doomShroom,zombie,wave6.allZombies);
                     }
 
                 }

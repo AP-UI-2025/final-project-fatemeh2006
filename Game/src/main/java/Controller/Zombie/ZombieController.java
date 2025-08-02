@@ -8,6 +8,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 
+import java.util.Set;
+
 public class ZombieController {
     private static ZombieController instance;
 
@@ -36,13 +38,13 @@ public class ZombieController {
         });
     }
 
-    public void eatOtherPlants(Plant plant, Pane cell){
+    public void eatOtherPlants(Plant plant, Pane cell, Set<Zombie> allZombies){
         new Thread(()->{
 
 
             while (true) {
 
-                for (Zombie zombie: ZombieWaves.allZombies) {
+                for (Zombie zombie: allZombies) {
                     double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
                     double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plant.getPlantImageView().localToScene(0, 0).getY());
                     if ((int) deltaX < 25 && (int) deltaY<50 ) {
@@ -79,12 +81,12 @@ public class ZombieController {
 
     }
 
-    public void killZombie(Pane mainPane,Zombie zombie,Plant peaShooter){
+    public void killZombie(Pane mainPane,Zombie zombie,Plant peaShooter,Set<Zombie> allZombies){
         mainPane.getChildren().remove(zombie.getZombieImageView());
         zombie.getZombieImageView().setVisible(false);
         zombie.getZombieTransition().stop();
         peaShooter.setIsAttacking(null);
-        ZombieWaves.allZombies.remove(zombie);
+        allZombies.remove(zombie);
     }
 
 }

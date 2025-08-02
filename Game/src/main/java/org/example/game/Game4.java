@@ -3,10 +3,8 @@ package org.example.game;
 import Controller.Plant.PlantArea;
 import Controller.Plant.PlantController;
 import Controller.SunController;
-import Controller.Zombie.Waves.wave3;
 import Controller.Zombie.Waves.wave4;
 import Controller.Zombie.ZombieController;
-import Controller.Zombie.ZombieWaves;
 import Model.Plant.DefensivePlant.WallNut;
 import Model.Plant.ExplosivePlant.Day.CherryBomb;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
@@ -16,7 +14,6 @@ import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Plant.WarriorPlant.Day.Repeater;
 import Model.Plant.WarriorPlant.Day.SnowPea;
 import Model.Plant.WarriorPlant.Night.PuffShroom;
-import Model.Sun.Sun;
 import Model.Temp.Temp;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
@@ -125,8 +122,8 @@ public class Game4 implements Initializable {
         sunShroomCardImageView.setImage(temp.getSunShroomImage());
 
 
-       // ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
-        //zombieWaves.start();
+        wave4 wave=new wave4(first,second,third,forth,fifth,progressBar);
+        wave.start();
 
         SunController.increaseSunScore(sunScoreLabel,4);
 
@@ -261,7 +258,7 @@ public class Game4 implements Initializable {
                     sunScoreCount -= sunflower.getSunCost();
 
                     PlantController.getInstance().produceSun(sunflower, mainPane,4);
-                    ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI));
+                    ZombieController.getInstance().eatOtherPlants(sunflower, panes.get(finalI),wave4.allZombies);
 
                 }
                 if (isPeashooter) {
@@ -306,7 +303,7 @@ public class Game4 implements Initializable {
 
                     sunScoreCount-=wallNut.getSunCost();
 
-                    PlantController.getInstance().blockZombie(wallNut,panes.get(finalI));
+                    PlantController.getInstance().blockZombie(wallNut,panes.get(finalI),wave4.allZombies);
                 }
 
                 if(isCherryBomb){
@@ -352,7 +349,7 @@ public class Game4 implements Initializable {
 
                     sunScoreCount-=littleSunShroom.getSunCost();
 
-                    ZombieController.getInstance().eatOtherPlants(littleSunShroom, panes.get(finalI));
+                    ZombieController.getInstance().eatOtherPlants(littleSunShroom, panes.get(finalI),wave4.allZombies);
                     PlantController.getInstance().produceSun(littleSunShroom,panes.get(finalI),4);
 
                     double afterTwoCycles=2.5;
@@ -362,7 +359,7 @@ public class Game4 implements Initializable {
                         panes.get(finalI).getChildren().remove(littleSunShroom.getPlantImageView());
                         panes.get(finalI).getChildren().add(bigSunShroom.getPlantImageView());
 
-                        ZombieController.getInstance().eatOtherPlants(bigSunShroom, panes.get(finalI));
+                        ZombieController.getInstance().eatOtherPlants(bigSunShroom, panes.get(finalI),wave4.allZombies);
                         PlantController.getInstance().produceSun(bigSunShroom,panes.get(finalI),4);
                     });
                     pauseTransition.play();

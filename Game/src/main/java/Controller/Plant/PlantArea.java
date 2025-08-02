@@ -12,17 +12,22 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
+import java.util.HashSet;
+import java.util.Set;
+
 
 public class PlantArea extends Thread {
     private final Rectangle targetArea;
     private final Pane cell;
     private final Plant plant;
+    private final Set<Zombie> allZombies;
 
 
-    public PlantArea(Rectangle rectangle, Plant plant, Pane cell){
+    public PlantArea(Rectangle rectangle, Plant plant, Pane cell, Set<Zombie> allZombies){
         this.targetArea=rectangle;
         this.plant = plant;
         this.cell = cell;
+        this.allZombies=allZombies;
     }
 
     @Override
@@ -31,7 +36,7 @@ public class PlantArea extends Thread {
         while (true){
 
             if(plant instanceof WarriorPlant){
-                for (Zombie zombie: ZombieWaves.allZombies){
+                for (Zombie zombie: allZombies){
                     if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal())) && plant.getIsAttacking()==null)
                     {
                         plant.setIsAttacking(zombie);
@@ -45,7 +50,7 @@ public class PlantArea extends Thread {
 
                 boolean isZombieInRegain=false;
 
-                for (Zombie zombie:ZombieWaves.allZombies){
+                for (Zombie zombie: allZombies){
                     if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal()))){
 //                        ColorAdjust colorAdjust=new ColorAdjust();
 //                        colorAdjust.setHue(-1);

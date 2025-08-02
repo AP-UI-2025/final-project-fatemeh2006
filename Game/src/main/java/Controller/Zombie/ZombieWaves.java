@@ -17,7 +17,7 @@ import java.util.Set;
 
 public class ZombieWaves extends Thread{
 
-    public  static Set<Zombie> allZombies = new HashSet<>();
+    public static Set<Zombie> allZombies = new HashSet<>();
     private final Pane first;
     private final Pane second;
     private final Pane third;

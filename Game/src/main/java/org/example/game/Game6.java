@@ -3,6 +3,8 @@ package org.example.game;
 import Controller.Plant.PlantArea;
 import Controller.Plant.PlantController;
 import Controller.SunController;
+import Controller.Zombie.Waves.wave5;
+import Controller.Zombie.Waves.wave6;
 import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.DefensivePlant.WallNut;
@@ -144,8 +146,8 @@ public class Game6 implements Initializable {
         doomShroomCardImageView.setImage(temp.getDoomShroomImage());
         scaredyShroomCardImageView.setImage(temp.getScaredyShroomImage());
 
-        ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
-        zombieWaves.start();
+        //ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
+        //zombieWaves.start();
 
         SunController.increaseSunScore(sunScoreLabel,6);
 
@@ -389,7 +391,7 @@ public class Game6 implements Initializable {
                     sunScoreCount -= peaShooter.getSunCost();
 
                     Rectangle rectangle = new Rectangle(peaShooter.getPlantImageView().localToScene(0, 0).getX(), peaShooter.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
-                    PlantArea plantArea = new PlantArea(rectangle, peaShooter, panes.get(finalI));
+                    PlantArea plantArea = new PlantArea(rectangle, peaShooter, panes.get(finalI), wave6.allZombies);
                     plantArea.start();
 
                 }
@@ -401,7 +403,7 @@ public class Game6 implements Initializable {
                     sunScoreCount-=snowPea.getSunCost();
 
                     Rectangle rectangle = new Rectangle(snowPea.getPlantImageView().localToScene(0, 0).getX(), snowPea.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
-                    PlantArea plantArea = new PlantArea(rectangle, snowPea, panes.get(finalI));
+                    PlantArea plantArea = new PlantArea(rectangle, snowPea, panes.get(finalI),wave6.allZombies);
                     plantArea.start();
 
                 }
@@ -413,7 +415,7 @@ public class Game6 implements Initializable {
                     sunScoreCount-=repeater.getSunCost();
 
                     Rectangle rectangle = new Rectangle(repeater.getPlantImageView().localToScene(0, 0).getX(), repeater.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
-                    PlantArea plantArea = new PlantArea(rectangle, repeater, panes.get(finalI));
+                    PlantArea plantArea = new PlantArea(rectangle, repeater, panes.get(finalI),wave6.allZombies);
                     plantArea.start();
                 }
 
@@ -443,7 +445,7 @@ public class Game6 implements Initializable {
                             double x = plantX + col * 73;
                             double y = plantY + row * 81;
                             Rectangle range = new Rectangle(x, y, 73, 81);
-                            PlantArea plantArea = new PlantArea(range, cherryBomb, panes.get(finalI));
+                            PlantArea plantArea = new PlantArea(range, cherryBomb, panes.get(finalI),wave6.allZombies);
                             plantArea.start();
                         }
                     }
@@ -458,7 +460,7 @@ public class Game6 implements Initializable {
                     sunScoreCount-=puffShroom.getSunCost();
 
                     Rectangle rectangle = new Rectangle(puffShroom.getPlantImageView().localToScene(0, 0).getX(), puffShroom.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
-                    PlantArea plantArea = new PlantArea(rectangle, puffShroom, panes.get(finalI));
+                    PlantArea plantArea = new PlantArea(rectangle, puffShroom, panes.get(finalI),wave6.allZombies);
                     plantArea.start();
                 }
 
@@ -496,7 +498,7 @@ public class Game6 implements Initializable {
                     sunScoreCount-=fumeShroom.getSunCost();
 
                     Rectangle rectangle = new Rectangle(fumeShroom.getPlantImageView().localToScene(0, 0).getX(), fumeShroom.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
-                    PlantArea plantArea = new PlantArea(rectangle, fumeShroom, panes.get(finalI));
+                    PlantArea plantArea = new PlantArea(rectangle, fumeShroom, panes.get(finalI),wave6.allZombies);
                     plantArea.start();
 
                 }
@@ -518,7 +520,7 @@ public class Game6 implements Initializable {
 
                     sunScoreCount-=doomShroom.getSunCost();
 
-                    for (Zombie zombie:ZombieWaves.allZombies){
+                    for (Zombie zombie: wave6.allZombies){
                        PlantController.getInstance().explode(panes.get(finalI),doomShroom,zombie);
                     }
 
@@ -531,7 +533,7 @@ public class Game6 implements Initializable {
                     sunScoreCount-=scaredyShroom.getSunCost();
 
                     Rectangle rectangle = new Rectangle(scaredyShroom.getPlantImageView().localToScene(0, 0).getX(), scaredyShroom.getPlantImageView().localToScene(0, 0).getY(), first.localToScene(0, 0).getX(), first.localToScene(0, 0).getY());
-                    PlantArea plantArea = new PlantArea(rectangle, scaredyShroom, panes.get(finalI));
+                    PlantArea plantArea = new PlantArea(rectangle, scaredyShroom, panes.get(finalI), wave6.allZombies);
                     plantArea.start();
                 }
             });

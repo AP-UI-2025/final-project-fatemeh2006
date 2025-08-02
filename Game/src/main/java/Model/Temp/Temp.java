@@ -19,6 +19,8 @@ public class Temp {
     private final Image sunShroomImage;
     private final Image fumeShroomImage;
     private final Image iceShroomImage;
+    private final Image doomShroomImage;
+    private final Image scaredyShroomImage;
 
     public Temp() {
         String nightGifPath = Paths.get("src/main/resources/Images/BackYard/night.jpg").toAbsolutePath().toString();
@@ -45,6 +47,18 @@ public class Temp {
         fumeShroomImage=new Image(fumeShroomGifPath);
         String iceShroomGifPath=Paths.get("src/main/resources/Images/Plants/IceShroom/IceShroomCard.jpg").toAbsolutePath().toString();
         iceShroomImage=new Image(iceShroomGifPath);
+        String doomShroomGifPath=Paths.get("src/main/resources/Images/Plants/DoomShroom/DoomShroomCard.jpg").toAbsolutePath().toString();
+        doomShroomImage=new Image(doomShroomGifPath);
+        String scaredyShroomGifPath=Paths.get("src/main/resources/Images/Plants/ScaredyShroom/ScaredyShroomCard.jpg").toAbsolutePath().toString();
+        scaredyShroomImage=new Image(scaredyShroomGifPath);
+    }
+
+    public Image getDoomShroomImage() {
+        return doomShroomImage;
+    }
+
+    public Image getScaredyShroomImage() {
+        return scaredyShroomImage;
     }
 
     public Image getFumeShroomImage() {

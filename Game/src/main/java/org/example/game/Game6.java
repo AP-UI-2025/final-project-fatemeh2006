@@ -136,6 +136,8 @@ public class Game6 implements Initializable {
         sunShroomCardImageView.setImage(temp.getSunShroomImage());
         fumeShroomCardImageView.setImage(temp.getFumeShroomImage());
         iceShroomCardImageView.setImage(temp.getIceShroomImage());
+        doomShroomCardImageView.setImage(temp.getDoomShroomImage());
+        scaredyShroomCardImageView.setImage(temp.getScaredyShroomImage());
 
         ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
         zombieWaves.start();

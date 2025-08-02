@@ -46,6 +46,9 @@ public class Game6 implements Initializable {
     private ImageView cherryBombCardImageView;
 
     @FXML
+    private ImageView doomShroomCardImageView;
+
+    @FXML
     private Pane fifth;
 
     @FXML
@@ -77,6 +80,9 @@ public class Game6 implements Initializable {
 
     @FXML
     private ImageView repeaterCardImageView;
+
+    @FXML
+    private ImageView scaredyShroomCardImageView;
 
     @FXML
     private Pane second;

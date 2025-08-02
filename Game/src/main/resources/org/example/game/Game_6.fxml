@@ -73,6 +73,8 @@
             <ImageView fx:id="sunShroomCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="456.0" layoutY="14.0" pickOnBounds="true" />
             <ImageView fx:id="fumeShroomCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="510.0" layoutY="14.0" pickOnBounds="true" />
             <ImageView fx:id="iceShroomCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="564.0" layoutY="14.0" pickOnBounds="true" />
+            <ImageView fx:id="doomShroomCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="618.0" layoutY="14.0" pickOnBounds="true" />
+            <ImageView fx:id="scaredyShroomCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="672.0" layoutY="14.0" pickOnBounds="true" />
          </children>
       </AnchorPane>
    </children>

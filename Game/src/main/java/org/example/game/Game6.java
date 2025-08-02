@@ -117,6 +117,8 @@ public class Game6 implements Initializable {
     private boolean isSunShr;
     private boolean isFumeShr;
     private boolean isIceShr;
+    private boolean isDoomShr;
+    private boolean isScaredyShr;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -156,6 +158,8 @@ public class Game6 implements Initializable {
                 isSunShr=false;
                 isFumeShr=false;
                 isIceShr=false;
+                isDoomShr=false;
+                isScaredyShr=false;
             }
         });
 
@@ -171,6 +175,8 @@ public class Game6 implements Initializable {
                 isSunShr=false;
                 isFumeShr=false;
                 isIceShr=false;
+                isDoomShr=false;
+                isScaredyShr=false;
             }
 
         });
@@ -187,6 +193,8 @@ public class Game6 implements Initializable {
                 isSunShr=false;
                 isFumeShr=false;
                 isIceShr=false;
+                isDoomShr=false;
+                isScaredyShr=false;
             }
         });
 
@@ -201,7 +209,10 @@ public class Game6 implements Initializable {
                 isPuffShr=false;
                 isSunShr=false;
                 isFumeShr=false;
-                isIceShr=false;            }
+                isIceShr=false;
+                isDoomShr=false;
+                isScaredyShr=false;
+            }
         });
 
         wallNutCardImageView.setOnMouseClicked(mouseEvent -> {
@@ -216,6 +227,8 @@ public class Game6 implements Initializable {
                 isSunShr=false;
                 isFumeShr=false;
                 isIceShr=false;
+                isDoomShr=false;
+                isScaredyShr=false;
             }
         });
 
@@ -231,6 +244,8 @@ public class Game6 implements Initializable {
                 isSunShr=false;
                 isFumeShr=false;
                 isIceShr=false;
+                isDoomShr=false;
+                isScaredyShr=false;
             }
         });
 
@@ -245,6 +260,8 @@ public class Game6 implements Initializable {
             isSunShr=false;
             isFumeShr=false;
             isIceShr=false;
+            isDoomShr=false;
+            isScaredyShr=false;
         });
 
         sunShroomCardImageView.setOnMouseClicked(mouseEvent -> {
@@ -259,6 +276,8 @@ public class Game6 implements Initializable {
                 isPuffShr=false;
                 isFumeShr=false;
                 isIceShr=false;
+                isDoomShr=false;
+                isScaredyShr=false;
             }
         });
 
@@ -274,6 +293,8 @@ public class Game6 implements Initializable {
                 isPuffShr=false;
                 isSunShr=false;
                 isIceShr=false;
+                isDoomShr=false;
+                isScaredyShr=false;
             }
         });
 
@@ -289,6 +310,42 @@ public class Game6 implements Initializable {
                 isPuffShr=false;
                 isSunShr=false;
                 isFumeShr=false;
+                isDoomShr=false;
+                isScaredyShr=false;
+            }
+        });
+
+        doomShroomCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=125){
+                isDoomShr=true;
+                isSun=false;
+                isPeashooter=false;
+                isSnowPea=false;
+                isRepeater=false;
+                isWallNut=false;
+                isCherryBomb=false;
+                isPuffShr=false;
+                isSunShr=false;
+                isFumeShr=false;
+                isIceShr=false;
+                isScaredyShr=false;
+            }
+        });
+
+        scaredyShroomCardImageView.setOnMouseClicked(mouseEvent -> {
+            if(sunScoreCount>=125){
+                isScaredyShr=true;
+                isSun=false;
+                isPeashooter=false;
+                isSnowPea=false;
+                isRepeater=false;
+                isWallNut=false;
+                isCherryBomb=false;
+                isPuffShr=false;
+                isSunShr=false;
+                isFumeShr=false;
+                isIceShr=false;
+                isDoomShr=false;
             }
         });
 
@@ -449,6 +506,13 @@ public class Game6 implements Initializable {
                     sunScoreCount-=iceShroom.getSunCost();
 
                     PlantController.getInstance().freezeZombies(iceShroom,panes.get(finalI));
+                }
+
+                if(isDoomShr){
+
+                }
+                if(isScaredyShr){
+
                 }
             });
         }

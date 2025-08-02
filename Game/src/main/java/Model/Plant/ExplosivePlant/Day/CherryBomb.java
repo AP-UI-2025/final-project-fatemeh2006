@@ -21,19 +21,8 @@ public class CherryBomb extends ExplosivePlant {
         super.getPlantImageView().setPreserveRatio(true);
     }
 
-    public String getBoomGifPath() {
-        return boomGifPath;
-    }
-
-    public void setBoomGifPath(String boomGifPath) {
-        this.boomGifPath = boomGifPath;
-    }
-
     public Image getBoomImage() {
         return boomImage;
     }
 
-    public void setBoomImage(Image boomImage) {
-        this.boomImage = boomImage;
-    }
 }

@@ -92,6 +92,8 @@ public class Game1 implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
+        Temp temp =new Temp();
+
         SunController.increaseSunScore(sunScoreLabel,1);
 
         SunController sunController1=new SunController(firstSunImageView,1);
@@ -100,55 +102,19 @@ public class Game1 implements Initializable {
         SunController sunController2=new SunController(secondSunImageView,1);
         sunController2.start();
 
+
         wave1 wave=new wave1(first,second,third,forth,fifth,progressBar);
         wave.start();
 
-        new Thread(()->{
-            boolean end=false;
-            while (true){
-                for (Zombie zombie:wave1.allZombies){
-                    if(lostGame.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal()))){
 
-                        end=true;
-                        for (Zombie zombie1: wave1.allZombies){
-                            zombie1.getZombieTransition().stop();
-                        }
+        temp.gameOver(lostGame,wave1.allZombies);
 
-                        Platform.runLater(()->{
-                            Parent root;
-                            FXMLLoader fxmlLoader=new FXMLLoader(GameOver.class.getResource("GameOver.fxml"));
-
-                            try {
-                                root=fxmlLoader.load();
-                            } catch (IOException e1) {
-                                throw new RuntimeException(e1);
-                            }
-
-                            Scene homeScene=new Scene(root,800, 600);
-                            HelloApplication.getMainStage().setScene(homeScene);
-                        });
-                    }
-                    if(end){
-                        break;
-                    }
-                }
-
-                try {
-                    Thread.sleep(100);
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-        }).start();
-
-        Temp temp =new Temp();
 
         backYardImageView.setImage(temp.getDayImage());
         barImageView.setImage(temp.getBarImage());
         sunflowerCardImageView.setImage(temp.getSunflowerImage());
         peashooterCardImageView.setImage(temp.getPeaShooterImage());
         flagImageView.setImage(temp.getFlag());
-
 
 
         sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {

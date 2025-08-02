@@ -1,8 +1,19 @@
 package Model.Temp;
 
+import Controller.Zombie.Waves.wave1;
+import Model.Zombie.Zombie;
+import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.image.Image;
+import javafx.scene.layout.Pane;
+import org.example.game.GameOver;
+import org.example.game.HelloApplication;
 
+import java.io.IOException;
 import java.nio.file.Paths;
+import java.util.Set;
 
 public class Temp {
     private final Image nightImage;
@@ -70,6 +81,46 @@ public class Temp {
 
         String scaredyShroomGifPath=Paths.get("src/main/resources/Images/Plants/ScaredyShroom/ScaredyShroomCard.jpg").toAbsolutePath().toString();
         scaredyShroomImage=new Image(scaredyShroomGifPath);
+    }
+
+    public void gameOver(Pane lostGame, Set<Zombie> allZombies){
+        new Thread(()->{
+            boolean end=false;
+            while (true){
+                for (Zombie zombie: allZombies){
+                    if(lostGame.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal()))){
+
+                        end=true;
+                        for (Zombie zombie1: allZombies){
+                            zombie1.getZombieTransition().stop();
+                        }
+
+                        Platform.runLater(()->{
+                            Parent root;
+                            FXMLLoader fxmlLoader=new FXMLLoader(GameOver.class.getResource("GameOver.fxml"));
+
+                            try {
+                                root=fxmlLoader.load();
+                            } catch (IOException e1) {
+                                throw new RuntimeException(e1);
+                            }
+
+                            Scene homeScene=new Scene(root,800, 600);
+                            HelloApplication.getMainStage().setScene(homeScene);
+                        });
+                    }
+                    if(end){
+                        break;
+                    }
+                }
+
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }).start();
     }
 
     public Image getFlag() {

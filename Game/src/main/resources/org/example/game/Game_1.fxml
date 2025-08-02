@@ -14,27 +14,15 @@
 
 <AnchorPane fx:id="mainPane" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.Game1">
    <children>
-      <ImageView fitHeight="500.0" fitWidth="800.0" layoutX="238.0" layoutY="158.0" pickOnBounds="true" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <image>
-            <Image url="@../../../Images/photo19722860498.jpg" />
-         </image>
-      </ImageView>
+      <ImageView fx:id="backYardImageView" fitHeight="500.0" fitWidth="800.0" layoutX="238.0" layoutY="158.0" pickOnBounds="true" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" />
       <ImageView fx:id="barImageView" fitHeight="70.0" fitWidth="517.0" layoutX="5.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
       <Label fx:id="sunScoreLabel" alignment="CENTER" layoutX="5.0" layoutY="52.0" prefHeight="20.0" prefWidth="60.0" style="-fx-background-color: #8B4513;">
          <font>
             <Font name="Ink Free" size="12.0" />
          </font>
       </Label>
-      <ImageView fx:id="sunflowerCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="78.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../Images/photo19722683429.jpg" />
-         </image>
-      </ImageView>
-      <ImageView fx:id="peashooterCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="132.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../Images/photo19722698461.jpg" />
-         </image>
-      </ImageView>
+      <ImageView fx:id="sunflowerCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="78.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="peashooterCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="132.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true" />
       <GridPane fx:id="gridPane" layoutX="58.0" layoutY="69.0" prefHeight="405.0" prefWidth="633.0">
          <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -57,11 +45,11 @@
       </GridPane>
       <ImageView fx:id="firstSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="198.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true" />
       <ImageView fx:id="secondSunImageView" fitHeight="79.0" fitWidth="78.0" layoutX="297.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
-      <Pane fx:id="first" layoutX="754.0" layoutY="76.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="second" layoutX="760.0" layoutY="152.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="third" layoutX="760.0" layoutY="232.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="forth" layoutX="760.0" layoutY="312.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
-      <Pane fx:id="fifth" layoutX="760.0" layoutY="392.0" mouseTransparent="true" prefHeight="80.0" prefWidth="80.0" />
+      <Pane fx:id="first" layoutX="750.0" layoutY="46.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
+      <Pane fx:id="second" layoutX="750.0" layoutY="133.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
+      <Pane fx:id="third" layoutX="750.0" layoutY="222.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
+      <Pane fx:id="forth" layoutX="750.0" layoutY="295.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
+      <Pane fx:id="fifth" layoutX="750.0" layoutY="381.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
       <ProgressBar fx:id="progressBar" layoutX="502.0" layoutY="477.0" nodeOrientation="RIGHT_TO_LEFT" prefWidth="200.0" progress="0.0" style="-fx-background-color: green;">
          <opaqueInsets>
             <Insets />

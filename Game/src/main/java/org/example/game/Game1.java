@@ -64,6 +64,9 @@ public class Game1 implements Initializable {
     @FXML
     private ImageView barImageView;
 
+    @FXML
+    private ImageView backYardImageView;
+
 
     private boolean isSun;
     private boolean isPeashooter;
@@ -76,7 +79,7 @@ public class Game1 implements Initializable {
 
         Temp temp =new Temp();
 
-       // backYardImageView.setImage(temp.getNightImage());
+        backYardImageView.setImage(temp.getDayImage());
         barImageView.setImage(temp.getBarImage());
         sunflowerCardImageView.setImage(temp.getSunflowerImage());
         peashooterCardImageView.setImage(temp.getPeaShooterImage());

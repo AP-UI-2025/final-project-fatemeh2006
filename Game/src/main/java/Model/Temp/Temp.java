@@ -20,38 +20,60 @@ public class Temp {
     private final Image iceShroomImage;
     private final Image doomShroomImage;
     private final Image scaredyShroomImage;
+    private final Image flag;
 
     public Temp() {
+        String flagGifPath=Paths.get("src/main/resources/Images/FlagMeterParts2.png").toAbsolutePath().toString();
+        flag=new Image(flagGifPath);
+
         String dayGifPath=Paths.get("src/main/resources/Images/BackYard/day.jpg").toAbsolutePath().toString();
         dayImage=new Image(dayGifPath);
+
         String nightGifPath = Paths.get("src/main/resources/Images/BackYard/night.jpg").toAbsolutePath().toString();
         nightImage=new Image(nightGifPath);
+
         String barGif=Paths.get("src/main/resources/Images/bar.jpg").toAbsolutePath().toString();
         barImage=new Image(barGif);
+
         String sunflowerGifPath=Paths.get("src/main/resources/Images/Plants/SunFlower/sunflowerCard.jpg").toAbsolutePath().toString();
         sunflowerImage=new Image(sunflowerGifPath);
+
         String peaShooterGifPath=Paths.get("src/main/resources/Images/Plants/Peashooter/PeaShooterCard.jpg").toAbsolutePath().toString();
         peaShooterImage=new Image(peaShooterGifPath);
+
         String snowPeaGifPath=Paths.get("src/main/resources/Images/Plants/SnowPea/snowPeaCard.jpg").toAbsolutePath().toString();
         sonwPeaImage=new Image(snowPeaGifPath);
+
         String repeaterGifPath=Paths.get("src/main/resources/Images/Plants/Repeater/RepeaterCard.jpg").toAbsolutePath().toString();
         repeaterImage=new Image(repeaterGifPath);
+
         String wallNutGifPath=Paths.get("src/main/resources/Images/Plants/WallNut/WallNutCard.jpg").toAbsolutePath().toString();
         wallNutImage=new Image(wallNutGifPath);
+
         String cherryBombGifPath=Paths.get("src/main/resources/Images/Plants/CherryBomb/CherryBomb.jpg").toAbsolutePath().toString();
         cherryBombImage=new Image(cherryBombGifPath);
+
         String puffShroomGifPath=Paths.get("src/main/resources/Images/Plants/PuffShroom/PuffShroomCard.jpg").toAbsolutePath().toString();
         puffShroomImage=new Image(puffShroomGifPath);
+
         String sunShroomGifPath=Paths.get("src/main/resources/Images/Plants/SunShroom/SunShroomCard.jpg").toAbsolutePath().toString();
         sunShroomImage=new Image(sunShroomGifPath);
+
         String fumeShroomGifPath=Paths.get("src/main/resources/Images/Plants/FumeShroom/FumeShroomCard.jpg").toAbsolutePath().toString();
         fumeShroomImage=new Image(fumeShroomGifPath);
+
         String iceShroomGifPath=Paths.get("src/main/resources/Images/Plants/IceShroom/IceShroomCard.jpg").toAbsolutePath().toString();
         iceShroomImage=new Image(iceShroomGifPath);
+
         String doomShroomGifPath=Paths.get("src/main/resources/Images/Plants/DoomShroom/DoomShroomCard.jpg").toAbsolutePath().toString();
         doomShroomImage=new Image(doomShroomGifPath);
+
         String scaredyShroomGifPath=Paths.get("src/main/resources/Images/Plants/ScaredyShroom/ScaredyShroomCard.jpg").toAbsolutePath().toString();
         scaredyShroomImage=new Image(scaredyShroomGifPath);
+    }
+
+    public Image getFlag() {
+        return flag;
     }
 
     public Image getDoomShroomImage() {
@@ -112,7 +134,5 @@ public class Temp {
 
     public Image getBarImage() {
         return barImage;
-
-
     }
 }

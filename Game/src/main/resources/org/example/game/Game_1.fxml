@@ -19,22 +19,18 @@
             <Image url="@../../../Images/photo19722860498.jpg" />
          </image>
       </ImageView>
-      <ImageView fitHeight="79.0" fitWidth="517.0" layoutX="5.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../Images/photo19722135089.jpg" />
-         </image>
-      </ImageView>
-      <Label fx:id="sunScoreLabel" alignment="CENTER" layoutX="7.0" layoutY="58.0" prefHeight="22.0" prefWidth="62.0" style="-fx-background-color: #8B4513;">
+      <ImageView fx:id="barImageView" fitHeight="70.0" fitWidth="517.0" layoutX="5.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true" />
+      <Label fx:id="sunScoreLabel" alignment="CENTER" layoutX="5.0" layoutY="52.0" prefHeight="20.0" prefWidth="60.0" style="-fx-background-color: #8B4513;">
          <font>
             <Font name="Ink Free" size="12.0" />
          </font>
       </Label>
-      <ImageView fx:id="sunflowerCardImageView" fitHeight="71.0" fitWidth="55.0" layoutX="73.0" layoutY="5.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="sunflowerCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="78.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../Images/photo19722683429.jpg" />
          </image>
       </ImageView>
-      <ImageView fx:id="peashooterCardImageView" fitHeight="71.0" fitWidth="62.0" layoutX="124.0" layoutY="5.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="peashooterCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="132.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../Images/photo19722698461.jpg" />
          </image>

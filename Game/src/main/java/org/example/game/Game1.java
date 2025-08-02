@@ -7,6 +7,7 @@ import Controller.Zombie.ZombieController;
 import Controller.Zombie.ZombieWaves;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
+import Model.Temp.Temp;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
@@ -14,10 +15,10 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
-
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
+
 
 public class Game1 implements Initializable {
 
@@ -60,6 +61,9 @@ public class Game1 implements Initializable {
     @FXML
     private ProgressBar progressBar;
 
+    @FXML
+    private ImageView barImageView;
+
 
     private boolean isSun;
     private boolean isPeashooter;
@@ -69,6 +73,13 @@ public class Game1 implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        Temp temp =new Temp();
+
+       // backYardImageView.setImage(temp.getNightImage());
+        barImageView.setImage(temp.getBarImage());
+        sunflowerCardImageView.setImage(temp.getSunflowerImage());
+        peashooterCardImageView.setImage(temp.getPeaShooterImage());
 
         ZombieWaves zombieWaves =new ZombieWaves(first,second,third,forth,fifth,progressBar);
         zombieWaves.start();
@@ -141,8 +152,5 @@ public class Game1 implements Initializable {
             });
         }
     }
-
-
-
-    }
+}
 

@@ -87,6 +87,8 @@ public class SunController extends Thread{
                             sunScoreLabel.setText(String.valueOf(Game4.sunScoreCount));
                         if(level==5)
                             sunScoreLabel.setText(String.valueOf(Game5.sunScoreCount));
+                        if(level==6)
+                            sunScoreLabel.setText(String.valueOf(Game6.sunScoreCount));
                     });
                 }
 

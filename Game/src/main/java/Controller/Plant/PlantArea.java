@@ -55,11 +55,6 @@ public class PlantArea extends Thread {
 
                 for (Zombie zombie: allZombies){
                     if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal()))){
-//                        ColorAdjust colorAdjust=new ColorAdjust();
-//                        colorAdjust.setHue(-1);
-//                        colorAdjust.setSaturation(0.5);
-//                        colorAdjust.setBrightness(0);
-//                        zombie.getZombieImageView().setEffect(colorAdjust);
                       PlantController.getInstance().explode(cell,plant,zombie,allZombies);
                        isZombieInRegain=true;
                     }

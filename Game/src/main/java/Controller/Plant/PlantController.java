@@ -120,8 +120,7 @@ public class PlantController {
                     if(isStopped[0])
                         break;
 
-                    if((int) deltaX <50 && plant instanceof ScaredyShroom){
-                        ScaredyShroom scaredyShroom= (ScaredyShroom) plant;
+                    if((int) deltaX <50 && plant instanceof ScaredyShroom scaredyShroom){
                         plant.getPlantImageView().setImage(scaredyShroom.getCryingImage());
                     }
 
@@ -130,7 +129,7 @@ public class PlantController {
                         transition.stop();
 
 
-                        ZombieController.getInstance().eatPlant(zombie, cell, plant.getPlantImageView());
+                        ZombieController.getInstance().eatPlant(zombie, cell, plant);
 
                         break;
                     }

@@ -24,7 +24,7 @@ public class ZombieController {
         return instance;
     }
 
-    public void eatPlant(Zombie zombie, Pane mainPane, ImageView peaShooter){
+    public void eatPlant(Zombie zombie, Pane mainPane, Plant plant){
 
 
         zombie.getZombieTransition().stop();
@@ -34,7 +34,8 @@ public class ZombieController {
         pause.play();
 
         pause.setOnFinished(actionEvent -> {
-            mainPane.getChildren().remove(peaShooter);
+            mainPane.getChildren().remove(plant.getPlantImageView());
+            plant.setKilled(true);
             zombie.getZombieImageView().setImage(zombie.getWalkingImage());
             zombie.getZombieTransition().play();
 
@@ -60,6 +61,7 @@ public class ZombieController {
 
                                 pause.setOnFinished(actionEvent -> {
                                     cell.getChildren().remove(plant.getPlantImageView());
+                                    plant.setKilled(true);
                                     zombie.getZombieImageView().setImage(zombie.getWalkingImage());
                                     zombie.getZombieTransition().play();
 

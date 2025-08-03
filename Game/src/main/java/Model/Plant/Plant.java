@@ -17,11 +17,20 @@ abstract public class Plant {
     private Image plantImage;
     private ImageView plantImageView;
     private Zombie isAttacking=null;
+    private boolean isKilled=false;
 
     public Plant(String plantName, int sunCost) {
         this.plantName = plantName;
         this.sunCost = sunCost;
         this.plantImageView=new ImageView();
+    }
+
+    public boolean isKilled() {
+        return isKilled;
+    }
+
+    public void setKilled(boolean killed) {
+        isKilled = killed;
     }
 
     public Zombie getIsAttacking() {

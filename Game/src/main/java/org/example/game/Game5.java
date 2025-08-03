@@ -54,6 +54,12 @@ public class Game5 implements Initializable {
     private Pane first;
 
     @FXML
+    private ImageView flag1;
+
+    @FXML
+    private ImageView flag2;
+
+    @FXML
     private Pane forth;
 
     @FXML
@@ -135,6 +141,8 @@ public class Game5 implements Initializable {
         sunShroomCardImageView.setImage(temp.getSunShroomImage());
         fumeShroomCardImageView.setImage(temp.getFumeShroomImage());
         iceShroomCardImageView.setImage(temp.getIceShroomImage());
+        flag1.setImage(temp.getFlag());
+        flag2.setImage(temp.getFlag());
 
         wave5 wave=new wave5(first,second,third,forth,fifth,progressBar);
         wave.start();

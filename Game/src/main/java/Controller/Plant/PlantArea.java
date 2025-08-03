@@ -39,7 +39,6 @@ public class PlantArea extends Thread {
                 break;
 
             if(plant instanceof WarriorPlant){
-                System.out.println("1.Puff");
                 for (Zombie zombie: allZombies){
                     if(targetArea.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal())) && plant.getIsAttacking()==null)
                     {

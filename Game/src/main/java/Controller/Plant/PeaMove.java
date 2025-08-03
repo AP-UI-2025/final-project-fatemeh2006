@@ -6,7 +6,9 @@ import Model.Plant.WarriorPlant.Night.FumeShroom;
 import Model.Plant.WarriorPlant.Night.PuffShroom;
 import Model.Plant.WarriorPlant.Night.ScaredyShroom;
 import Model.Plant.WarriorPlant.WarriorPlant;
+import Model.Zombie.ResistiveZombie.ScreenDoorZombie;
 import Model.Zombie.Zombie;
+import Model.Zombie.ZombieHealth;
 import javafx.animation.Animation;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
@@ -49,15 +51,24 @@ public class PeaMove extends Thread {
 
             if(plant instanceof PuffShroom)
                 transition.setFromY(plant.getPlantImageView().getLayoutY()+20);
+
             else if(plant instanceof FumeShroom)
+            {
                 transition.setFromY(plant.getPlantImageView().getLayoutY()-19);
+                if(zombie instanceof ScreenDoorZombie)
+                    zombie.setZombieHealth(ZombieHealth.LOW);
+            }
+
             else if(plant instanceof ScaredyShroom)
                 transition.setFromY(plant.getPlantImageView().getLayoutY()+10);
+
             else
                 transition.setFromY(plant.getPlantImageView().getLayoutY() -22);
 
 
             transition.play();
+            System.out.println("java");
+
 
             PlantController.getInstance().attackZombie(zombie,pea,transition,cell,plant,warriorPlant,isStopped,allZombies);
 

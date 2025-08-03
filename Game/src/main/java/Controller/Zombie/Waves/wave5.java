@@ -2,6 +2,7 @@ package Controller.Zombie.Waves;
 
 import Model.Zombie.ResistiveZombie.ConeheadZombie;
 import Model.Zombie.SimpleZombie.WalkingZombie;
+import Model.Zombie.SpecialZombie.FirstNewspaperZombie;
 import Model.Zombie.Zombie;
 import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
@@ -43,18 +44,18 @@ public class wave5 extends Thread{
 
         Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(300), actionEvent -> {
             for (int i = 0; i < 2; i++) {
-                WalkingZombie newWalkingZombie = new WalkingZombie();
+                FirstNewspaperZombie newFirstNewsPaperZombie = new FirstNewspaperZombie();
 
-                allZombies.add(newWalkingZombie);
+                allZombies.add(newFirstNewsPaperZombie);
                 if ((i % 5) == 1)
-                    first.getChildren().add(newWalkingZombie.getZombieImageView());
+                    first.getChildren().add(newFirstNewsPaperZombie.getZombieImageView());
                 if (i % 5 == 0)
-                    fifth.getChildren().add(newWalkingZombie.getZombieImageView());
+                    fifth.getChildren().add(newFirstNewsPaperZombie.getZombieImageView());
 
                 TranslateTransition transition=new TranslateTransition();
-                newWalkingZombie.setZombieTransition(transition);
+                newFirstNewsPaperZombie.setZombieTransition(transition);
                 transition.setDuration(Duration.millis(70000));
-                transition.setNode(newWalkingZombie.getZombieImageView());
+                transition.setNode(newFirstNewsPaperZombie.getZombieImageView());
                 transition.setByX(-800);
                 transition.play();
 
@@ -123,7 +124,7 @@ public class wave5 extends Thread{
             }
 
             WalkingZombie newWalkingZombie = new WalkingZombie();
-            ConeheadZombie newConeheadZombie=new ConeheadZombie();
+            FirstNewspaperZombie newFirstNewspaperZombie=new FirstNewspaperZombie();
 
             int finalI = i;
             Platform.runLater(() -> {
@@ -149,11 +150,11 @@ public class wave5 extends Thread{
                 }
                 if (finalI % 5 == 3)
                 {
-                    third.getChildren().add(newConeheadZombie.getZombieImageView());
-                    allZombies.add(newConeheadZombie);
-                    transition.setNode(newConeheadZombie.getZombieImageView());
-                    newConeheadZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newConeheadZombie.getZombieSpeed().getMilliDuration()));
+                    third.getChildren().add(newFirstNewspaperZombie.getZombieImageView());
+                    allZombies.add(newFirstNewspaperZombie);
+                    transition.setNode(newFirstNewspaperZombie.getZombieImageView());
+                    newFirstNewspaperZombie.setZombieTransition(transition);
+                    transition.setDuration(Duration.millis(newFirstNewspaperZombie.getZombieSpeed().getMilliDuration()));
                 }
                 if (finalI % 5 == 4)
                 {
@@ -165,11 +166,11 @@ public class wave5 extends Thread{
                 }
                 if (finalI % 5 == 0)
                 {
-                    fifth.getChildren().add(newConeheadZombie.getZombieImageView());
-                    allZombies.add(newConeheadZombie);
-                    transition.setNode(newConeheadZombie.getZombieImageView());
-                    newConeheadZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newConeheadZombie.getZombieSpeed().getMilliDuration()));
+                    fifth.getChildren().add(newFirstNewspaperZombie.getZombieImageView());
+                    allZombies.add(newFirstNewspaperZombie);
+                    transition.setNode(newFirstNewspaperZombie.getZombieImageView());
+                    newFirstNewspaperZombie.setZombieTransition(transition);
+                    transition.setDuration(Duration.millis(newFirstNewspaperZombie.getZombieSpeed().getMilliDuration()));
                 }
 
                 transition.play();

@@ -12,6 +12,8 @@ import Model.Plant.SunMakerPlant.SunMakerPlant;
 import Model.Plant.WarriorPlant.Night.ScaredyShroom;
 import Model.Plant.WarriorPlant.WarriorPlant;
 import Model.Sun.Sun;
+import Model.Zombie.SpecialZombie.FirstNewspaperZombie;
+import Model.Zombie.SpecialZombie.SecondNewspaperZombie;
 import Model.Zombie.Zombie;
 import javafx.animation.PauseTransition;
 import javafx.animation.TranslateTransition;
@@ -95,51 +97,118 @@ public class PlantController {
             Thread threadUpper = new Thread(() -> {
 
                 while (!Thread.currentThread().isInterrupted()) {
-                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
-                    Platform.runLater(() -> {
 
-                        zombie.setZombieHealthInteger(zombie.getZombieHealthInteger()-warriorPlant.getOffensePower().getPowerToDecreaseZombieHealth());
-                        if(zombie.getZombieHealthInteger()<=0)
-                        {
+                    if(zombie instanceof FirstNewspaperZombie && zombie.getZombieHealthInteger()<=35){
+
+                            SecondNewspaperZombie secondNewspaperZombie=new SecondNewspaperZombie();
+                            zombie.setZombieSpeed(secondNewspaperZombie.getZombieSpeed());
+                            zombie.getZombieImageView().setImage(secondNewspaperZombie.getZombieImageView().getImage());
+                            break;
+
+                    }
+
+                    else{
+                        double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
+                        Platform.runLater(() -> {
+
+                            zombie.setZombieHealthInteger(zombie.getZombieHealthInteger()-warriorPlant.getOffensePower().getPowerToDecreaseZombieHealth());
+                            if(zombie.getZombieHealthInteger()<=0)
+                            {
+                                pea.setVisible(false);
+                                transition.stop();
+
+                                ZombieController.getInstance().killZombie(cell,zombie, plant,allZombies);
+
+                                isStopped[0]=true;
+                                return;
+                            }
+
+                            transition.stop();
+                            transition.setByX(deltaX);
+                            transition.play();
+
+
+                        });
+
+                        if(isStopped[0])
+                            break;
+
+                        if((int) deltaX <50 && plant instanceof ScaredyShroom scaredyShroom){
+                            plant.getPlantImageView().setImage(scaredyShroom.getCryingImage());
+                        }
+
+                        if ((int) deltaX <25) {
                             pea.setVisible(false);
                             transition.stop();
 
-                            ZombieController.getInstance().killZombie(cell,zombie, plant,allZombies);
 
-                            isStopped[0]=true;
-                            return;
+                            ZombieController.getInstance().eatPlant(zombie, cell, plant);
+
+                            break;
                         }
 
-                        transition.stop();
-                        transition.setByX(deltaX);
-                        transition.play();
-
-
-                    });
-
-                    if(isStopped[0])
-                        break;
-
-                    if((int) deltaX <50 && plant instanceof ScaredyShroom scaredyShroom){
-                        plant.getPlantImageView().setImage(scaredyShroom.getCryingImage());
+                        try {
+                            Thread.sleep(warriorPlant.getOffenseSpeed().getMilliDuration()+150);
+                        } catch (InterruptedException e) {
+                            // این خط مهم است، می‌گوییم ترد توسط interrupt متوقف شده است
+                            // Thread.currentThread().interrupt(); // مجدداً علامت‌گذاری می‌کنیم
+                            break; // حلقه را ترک می‌کنیم
+                        }
                     }
 
-                    if ((int) deltaX <25) {
-                        pea.setVisible(false);
-                        transition.stop();
+                }
+
+                if(zombie instanceof FirstNewspaperZombie){
+
+                    while (!Thread.currentThread().isInterrupted()) {
+
+                        double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
+                        Platform.runLater(() -> {
+
+                            zombie.setZombieHealthInteger(zombie.getZombieHealthInteger()-warriorPlant.getOffensePower().getPowerToDecreaseZombieHealth());
+                            if(zombie.getZombieHealthInteger()<=0)
+                            {
+                                pea.setVisible(false);
+                                transition.stop();
+
+                                ZombieController.getInstance().killZombie(cell,zombie, plant,allZombies);
+
+                                isStopped[0]=true;
+                                return;
+                            }
+
+                            transition.stop();
+                            transition.setByX(deltaX);
+                            transition.play();
 
 
-                        ZombieController.getInstance().eatPlant(zombie, cell, plant);
+                        });
 
-                        break;
-                    }
+                        if(isStopped[0])
+                            break;
 
-                    try {
-                        Thread.sleep(warriorPlant.getOffenseSpeed().getMilliDuration()+150);
-                    } catch (InterruptedException e) {
-                        // این خط مهم است، می‌گوییم ترد توسط interrupt متوقف شده است
-                        // Thread.currentThread().interrupt(); // مجدداً علامت‌گذاری می‌کنیم
-                        break; // حلقه را ترک می‌کنیم
+                        if((int) deltaX <50 && plant instanceof ScaredyShroom scaredyShroom){
+                            plant.getPlantImageView().setImage(scaredyShroom.getCryingImage());
+                        }
+
+                        if ((int) deltaX <25) {
+                            pea.setVisible(false);
+                            transition.stop();
+
+
+                            ZombieController.getInstance().eatPlant(zombie, cell, plant);
+
+                            break;
+                        }
+
+                        try {
+                            Thread.sleep(warriorPlant.getOffenseSpeed().getMilliDuration()+150);
+                        } catch (InterruptedException e) {
+                            // این خط مهم است، می‌گوییم ترد توسط interrupt متوقف شده است
+                            // Thread.currentThread().interrupt(); // مجدداً علامت‌گذاری می‌کنیم
+                            break; // حلقه را ترک می‌کنیم
+                        }
+
                     }
                 }
             });

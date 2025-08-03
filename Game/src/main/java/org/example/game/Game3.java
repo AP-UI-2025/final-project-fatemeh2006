@@ -11,6 +11,7 @@ import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Plant.WarriorPlant.Day.Repeater;
 import Model.Plant.WarriorPlant.Day.SnowPea;
+import Model.Temp.Temp;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
@@ -30,6 +31,12 @@ import java.util.Collections;
 import java.util.ResourceBundle;
 
 public class Game3 implements Initializable {
+
+    @FXML
+    private ImageView backYardImageView;
+
+    @FXML
+    private ImageView barImageView;
 
     @FXML
     private ImageView cherryBombCardImageView;
@@ -81,6 +88,14 @@ public class Game3 implements Initializable {
 
     @FXML
     private ImageView wallNutCardImageView;
+    @FXML
+    private ImageView flag2;
+
+    @FXML
+    private ImageView flag3;
+
+    @FXML
+    private ImageView flage1;
 
     private boolean isSun;
     private boolean isPeashooter;
@@ -93,6 +108,23 @@ public class Game3 implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+
+        Temp temp =new Temp();
+
+        backYardImageView.setImage(temp.getDayImage());
+        barImageView.setImage(temp.getBarImage());
+        sunflowerCardImageView.setImage(temp.getSunflowerImage());
+        peashooterCardImageView.setImage(temp.getPeaShooterImage());
+        snowpeaCardImageView.setImage(temp.getSonwPeaImage());
+        repeaterCardImageView.setImage(temp.getRepeaterImage());
+        wallNutCardImageView.setImage(temp.getWallNutImage());
+        cherryBombCardImageView.setImage(temp.getCherryBombImage());
+        flag2.setImage(temp.getFlag());
+        flage1.setImage(temp.getFlag());
+        flag3.setImage(temp.getFlag());
+
+
 
         wave3 wave=new wave3(first,second,third,forth,fifth,progressBar);
         wave.start();

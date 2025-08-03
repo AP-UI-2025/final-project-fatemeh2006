@@ -40,7 +40,7 @@ public class wave1 extends Thread{
         progressBar.setProgress(0);
 
 
-            Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(600), actionEvent -> {
+            Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(100), actionEvent -> {
                 for (int i = 0; i < 5; i++) {
                     WalkingZombie newWalkingZombie = new WalkingZombie();
 
@@ -54,7 +54,7 @@ public class wave1 extends Thread{
                     newWalkingZombie.setZombieTransition(transition);
                     transition.setDuration(Duration.millis(70000));
                     transition.setNode(newWalkingZombie.getZombieImageView());
-                    transition.setByX(-800);
+                    transition.setByX(-900);
                     transition.play();
 
 
@@ -82,7 +82,7 @@ public class wave1 extends Thread{
                         newWalkingZombie.setZombieTransition(transition);
                         transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
                         transition.setNode(newWalkingZombie.getZombieImageView());
-                        transition.setByX(-800);
+                        transition.setByX(-900);
                         transition.play();
 
                     }
@@ -95,7 +95,7 @@ public class wave1 extends Thread{
             suddenTimeline.setCycleCount(1);
             suddenTimeline.play();
 
-            for (int i = 0; i < 30; i++) {
+            for (int i = 0; i < 5; i++) {
                 try {
                     Thread.sleep(20000);
                 } catch (InterruptedException e) {
@@ -108,7 +108,7 @@ public class wave1 extends Thread{
                 Platform.runLater(() -> {
 
                     TranslateTransition transition=new TranslateTransition();
-                    transition.setByX(-800);
+                    transition.setByX(-900);
 
                     if ((finalI % 5) == 1)
                     {
@@ -153,7 +153,7 @@ public class wave1 extends Thread{
 
                     transition.play();
 
-                    progressBar.setProgress(progressBar.getProgress() + 1.0/ 30);
+                    progressBar.setProgress(progressBar.getProgress() + 1.0/ 5);
                 });
             }
 

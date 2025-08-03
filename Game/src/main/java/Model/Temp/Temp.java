@@ -4,10 +4,12 @@ import Controller.Zombie.Waves.wave1;
 import Model.Zombie.Zombie;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Bounds;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
+import javafx.scene.shape.Rectangle;
 import org.example.game.GameOver;
 import org.example.game.HelloApplication;
 
@@ -83,41 +85,39 @@ public class Temp {
         scaredyShroomImage=new Image(scaredyShroomGifPath);
     }
 
-    public void gameOver(Pane lostGame, Set<Zombie> allZombies){
-        new Thread(()->{
-            boolean end=false;
-            while (true){
-                for (Zombie zombie: allZombies){
-                    if(lostGame.intersects(zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal()))){
+    public void gameOver(Rectangle lostGame, Set<Zombie> allZombies) {
+        new Thread(() -> {
+             boolean end = false; // یا می‌توانید به سادگی بدون volatile چون در همان thread است
+            while (!end) {
+                synchronized (allZombies) { // اگر `allZombies` همگام نشده باشد
+                    for (Zombie zombie : allZombies) {
+                        Bounds lostGameBounds = lostGame.localToScene(lostGame.getBoundsInLocal());
+                        Bounds zombieBounds = zombie.getZombieImageView().localToScene(zombie.getZombieImageView().getBoundsInLocal());
 
-                        end=true;
-                        for (Zombie zombie1: allZombies){
-                            zombie1.getZombieTransition().stop();
+                        if (lostGameBounds.intersects(zombieBounds)) {
+                            end = true; // برخورد رخ داده است
+                            Platform.runLater(() -> {
+                                Parent root;
+                                FXMLLoader fxmlLoader = new FXMLLoader(GameOver.class.getResource("GameOver.fxml"));
+                                try {
+                                    root = fxmlLoader.load();
+                                } catch (IOException e1) {
+                                    throw new RuntimeException(e1);
+                                }
+                                Scene gameOverScene = new Scene(root, 800, 600);
+                                HelloApplication.getMainStage().setScene(gameOverScene);
+                            });
+                            break; // از حلقه for خارج شو چون برخورد رخ داده است
                         }
-
-                        Platform.runLater(()->{
-                            Parent root;
-                            FXMLLoader fxmlLoader=new FXMLLoader(GameOver.class.getResource("GameOver.fxml"));
-
-                            try {
-                                root=fxmlLoader.load();
-                            } catch (IOException e1) {
-                                throw new RuntimeException(e1);
-                            }
-
-                            Scene homeScene=new Scene(root,800, 600);
-                            HelloApplication.getMainStage().setScene(homeScene);
-                        });
-                    }
-                    if(end){
-                        break;
                     }
                 }
+                if (end) break; // اگر برخورد شد، حلقه while را هم ترک کن
 
                 try {
-                    Thread.sleep(100);
+                    Thread.sleep(2000);
                 } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
+                    e.printStackTrace();
+                    break; // در صورت interrupt هم حلقه متوقف شود
                 }
             }
         }).start();

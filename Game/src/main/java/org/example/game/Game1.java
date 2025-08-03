@@ -80,7 +80,7 @@ public class Game1 implements Initializable {
     private ImageView flagImageView;
 
     @FXML
-    private Pane lostGame;
+    private Rectangle lostGame;
 
 
     private boolean isSun;
@@ -91,6 +91,20 @@ public class Game1 implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        new Thread(() ->{
+            while (true){
+                if(progressBar.getProgress()>=1){
+                    try {
+                        Thread.sleep(40000);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                    System.out.println("Yes");
+                    break;
+                }
+            }
+        }).start();
 
         Temp temp =new Temp();
 

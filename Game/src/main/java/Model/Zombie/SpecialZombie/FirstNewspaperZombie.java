@@ -15,8 +15,8 @@ public class FirstNewspaperZombie extends SpecialZombie {
         super.setEatingImage(new Image(super.getEatingGifPath()));
         super.setWalkingImage(new Image(super.getWalkingGifPath()));
         super.getZombieImageView().setImage(super.getWalkingImage());
-        super.getZombieImageView().setFitHeight(100);
-        super.getZombieImageView().setFitWidth(100);
+        super.getZombieImageView().setFitHeight(120);
+        super.getZombieImageView().setFitWidth(120);
         super.getZombieImageView().setPreserveRatio(true);
         super.getZombieImageView().setMouseTransparent(false);
     }

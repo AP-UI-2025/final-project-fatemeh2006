@@ -4,6 +4,7 @@ package Controller.Plant;
 import Model.Plant.Plant;
 import Model.Plant.WarriorPlant.Night.FumeShroom;
 import Model.Plant.WarriorPlant.Night.PuffShroom;
+import Model.Plant.WarriorPlant.Night.ScaredyShroom;
 import Model.Plant.WarriorPlant.WarriorPlant;
 import Model.Zombie.Zombie;
 import javafx.animation.Animation;
@@ -47,11 +48,11 @@ public class PeaMove extends Thread {
             transition.setFromX(plant.getPlantImageView().getLayoutX() +28);
 
             if(plant instanceof PuffShroom)
-            {
-                transition.setFromY(plant.getPlantImageView().getLayoutY()+25);
-            }
-            if(plant instanceof FumeShroom)
+                transition.setFromY(plant.getPlantImageView().getLayoutY()+20);
+            else if(plant instanceof FumeShroom)
                 transition.setFromY(plant.getPlantImageView().getLayoutY()-19);
+            else if(plant instanceof ScaredyShroom)
+                transition.setFromY(plant.getPlantImageView().getLayoutY()+10);
             else
                 transition.setFromY(plant.getPlantImageView().getLayoutY() -22);
 

@@ -46,9 +46,10 @@ public class ZombieController {
         new Thread(()->{
             while (true) {
 
-                for (Zombie zombie: allZombies) {
-                    double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
-                    double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plant.getPlantImageView().localToScene(0, 0).getY());
+                try{
+                    for (Zombie zombie: allZombies) {
+                        double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
+                        double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plant.getPlantImageView().localToScene(0, 0).getY());
 
                         if ((int) deltaX < 25 && (int) deltaY<50 ) {
 
@@ -69,6 +70,10 @@ public class ZombieController {
                             });
 
                         }
+                    }
+                }
+                catch (Exception e){
+                    System.out.println(e.getMessage());
                 }
 
                 try {

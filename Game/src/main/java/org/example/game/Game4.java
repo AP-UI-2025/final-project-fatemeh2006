@@ -51,6 +51,9 @@ public class Game4 implements Initializable {
     private Pane first;
 
     @FXML
+    private ImageView flagImageView;
+
+    @FXML
     private Pane forth;
 
     @FXML
@@ -120,6 +123,7 @@ public class Game4 implements Initializable {
         cherryBombCardImageView.setImage(temp.getCherryBombImage());
         puffShroomCardImageView.setImage(temp.getPuffShroomImage());
         sunShroomCardImageView.setImage(temp.getSunShroomImage());
+        flagImageView.setImage(temp.getFlag());
 
 
         wave4 wave=new wave4(first,second,third,forth,fifth,progressBar);

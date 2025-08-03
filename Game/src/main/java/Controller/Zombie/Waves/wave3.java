@@ -9,10 +9,14 @@ import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
+import javafx.scene.control.Button;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 
+import java.nio.file.Paths;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -81,6 +85,8 @@ public class wave3 extends Thread{
             }
 
             WalkingZombie newWalkingZombie1=new WalkingZombie();
+            allZombies.add(newWalkingZombie1);
+
             forth.getChildren().add(newWalkingZombie1.getZombieImageView());
 
             TranslateTransition transition=new TranslateTransition();
@@ -89,6 +95,7 @@ public class wave3 extends Thread{
             transition.setNode(newWalkingZombie1.getZombieImageView());
             transition.setByX(-800);
             transition.play();
+
 
 
             PauseTransition pause=new PauseTransition(Duration.seconds(20));
@@ -188,6 +195,18 @@ public class wave3 extends Thread{
                 progressBar.setProgress(progressBar.getProgress() + 1.0/ 15);
             });
         }
+
+//        PauseTransition pauseTransition=new PauseTransition(Duration.seconds(40));
+//        pauseTransition.play();
+//
+//        pauseTransition.setOnFinished(actionEvent -> {
+//
+//            imageView.setImage(new Image(Paths.get("src/main/resources/Images/Untitled.png").toAbsolutePath().toString()));
+//            button.setVisible(true);
+//
+//
+//        });
+
     }
 }
 

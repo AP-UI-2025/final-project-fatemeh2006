@@ -23,8 +23,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-
-import java.awt.*;
+import javafx.scene.control.Button;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -49,6 +48,15 @@ public class Game3 implements Initializable {
 
     @FXML
     private ImageView firstSunImageView;
+
+    @FXML
+    private ImageView flag1;
+
+    @FXML
+    private ImageView flag2;
+
+    @FXML
+    private ImageView flag3;
 
     @FXML
     private Pane forth;
@@ -88,14 +96,7 @@ public class Game3 implements Initializable {
 
     @FXML
     private ImageView wallNutCardImageView;
-    @FXML
-    private ImageView flag2;
 
-    @FXML
-    private ImageView flag3;
-
-    @FXML
-    private ImageView flage1;
 
     private boolean isSun;
     private boolean isPeashooter;
@@ -121,7 +122,7 @@ public class Game3 implements Initializable {
         wallNutCardImageView.setImage(temp.getWallNutImage());
         cherryBombCardImageView.setImage(temp.getCherryBombImage());
         flag2.setImage(temp.getFlag());
-        flage1.setImage(temp.getFlag());
+        flag1.setImage(temp.getFlag());
         flag3.setImage(temp.getFlag());
 
 

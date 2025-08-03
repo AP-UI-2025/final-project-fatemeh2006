@@ -49,7 +49,6 @@ public class PeaMove extends Thread {
             if(plant instanceof PuffShroom)
             {
                 transition.setFromY(plant.getPlantImageView().getLayoutY()+25);
-               // System.out.println(45);
             }
             if(plant instanceof FumeShroom)
                 transition.setFromY(plant.getPlantImageView().getLayoutY()-19);

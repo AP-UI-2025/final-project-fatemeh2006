@@ -41,7 +41,7 @@ public class wave2 extends Thread{
         progressBar.setStyle("-fx-accent: #7CFC00;");
         progressBar.setProgress(0);
 
-        Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(300), actionEvent -> {
+        Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(100), actionEvent -> {
             for (int i = 0; i < 2; i++) {
                 WalkingZombie newWalkingZombie = new WalkingZombie();
 
@@ -115,7 +115,7 @@ public class wave2 extends Thread{
         suddenTimeline.setCycleCount(2);
         suddenTimeline.play();
 
-        for (int i = 0; i < 30; i++) {
+        for (int i = 0; i < 10; i++) {
             try {
                 Thread.sleep(20000);
             } catch (InterruptedException e) {
@@ -174,7 +174,7 @@ public class wave2 extends Thread{
 
                 transition.play();
 
-                progressBar.setProgress(progressBar.getProgress() + 1.0/ 30);
+                progressBar.setProgress(progressBar.getProgress() + 1.0/ 10);
             });
         }
     }

@@ -154,7 +154,8 @@ public class PlantController {
                     for (Zombie zombie : allZombies) {
                         double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
                         double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plant.getPlantImageView().localToScene(0, 0).getY());
-                        if ((int) deltaX < 25 && (int) deltaY < 50) {
+
+                        if ((int) deltaX < 25 && (int) deltaY < 40) {
 
                             Platform.runLater(() -> {
                                 zombie.getZombieTransition().stop();

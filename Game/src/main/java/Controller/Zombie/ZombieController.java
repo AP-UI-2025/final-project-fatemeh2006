@@ -1,5 +1,6 @@
 package Controller.Zombie;
 
+import Model.Plant.DefensivePlant.WallNut;
 import Model.Plant.Plant;
 import Model.Zombie.Zombie;
 import javafx.animation.PauseTransition;
@@ -24,6 +25,8 @@ public class ZombieController {
     }
 
     public void eatPlant(Zombie zombie, Pane mainPane, ImageView peaShooter){
+
+
         zombie.getZombieTransition().stop();
         zombie.getZombieImageView().setImage(zombie.getEatingImage());
 
@@ -40,36 +43,34 @@ public class ZombieController {
 
     public void eatOtherPlants(Plant plant, Pane cell, Set<Zombie> allZombies){
         new Thread(()->{
-
-
             while (true) {
 
                 for (Zombie zombie: allZombies) {
                     double deltaX = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getX() - plant.getPlantImageView().localToScene(0, 0).getX());
                     double deltaY = Math.abs(zombie.getZombieImageView().localToScene(0, 0).getY() - plant.getPlantImageView().localToScene(0, 0).getY());
-                    if ((int) deltaX < 25 && (int) deltaY<50 ) {
 
-                        Platform.runLater(() -> {
-                            zombie.getZombieTransition().stop();
-                            zombie.getZombieImageView().setImage(zombie.getEatingImage());
+                        if ((int) deltaX < 25 && (int) deltaY<50 ) {
 
-                            PauseTransition pause=new PauseTransition(Duration.seconds(zombie.getPowerToDestroyPlant()));
-                            pause.play();
+                            Platform.runLater(() -> {
+                                zombie.getZombieTransition().stop();
+                                zombie.getZombieImageView().setImage(zombie.getEatingImage());
 
-                            pause.setOnFinished(actionEvent -> {
-                                cell.getChildren().remove(plant.getPlantImageView());
-                                zombie.getZombieImageView().setImage(zombie.getWalkingImage());
-                                zombie.getZombieTransition().play();
+                                PauseTransition pause=new PauseTransition(Duration.seconds(zombie.getPowerToDestroyPlant()));
+                                pause.play();
 
+                                pause.setOnFinished(actionEvent -> {
+                                    cell.getChildren().remove(plant.getPlantImageView());
+                                    zombie.getZombieImageView().setImage(zombie.getWalkingImage());
+                                    zombie.getZombieTransition().play();
+
+                                });
                             });
-                        });
 
-                    }
+                        }
                 }
 
-
                 try {
-                    Thread.sleep(100);
+                    Thread.sleep(1000);
                 } catch (InterruptedException e) {
                     // این خط مهم است، می‌گوییم ترد توسط interrupt متوقف شده است
                     Thread.currentThread().interrupt(); // مجدداً علامت‌گذاری می‌کنیم

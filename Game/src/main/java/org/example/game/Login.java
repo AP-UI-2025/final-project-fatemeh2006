@@ -10,9 +10,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Paths;
 import java.util.ResourceBundle;
 
 public class Login implements Initializable {
@@ -20,20 +23,26 @@ public class Login implements Initializable {
     public static Player player;
 
     @FXML
+    private ImageView backGroundImageView;
+
+    @FXML
     private TextField password;
+
+    @FXML
+    private Label situationLabel;
 
     @FXML
     private Button submitButton;
 
     @FXML
-    private TextField username;
-
-    @FXML
-    private Label situationLabel;
+    private TextField username;;
 
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        backGroundImageView.setImage(new Image(Paths.get("src/main/resources/Images/pvz2-ea-hero-pvz2-xl.jpg.adapt.crop16x9.1023w.jpg").toAbsolutePath().toString()));
+        backGroundImageView.setPreserveRatio(false);
 
         submitButton.setOnMouseClicked(mouseEvent -> {
 
@@ -50,7 +59,7 @@ public class Login implements Initializable {
                     throw new RuntimeException(e1);
                 }
 
-                Scene homeScene=new Scene(root,885, 680);
+                Scene homeScene=new Scene(root,800, 500);
                 HelloApplication.getMainStage().setScene(homeScene);
 
             }

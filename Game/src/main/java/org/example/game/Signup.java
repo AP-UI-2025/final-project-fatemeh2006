@@ -60,7 +60,7 @@ public class Signup implements Initializable {
                     throw new RuntimeException(e1);
                 }
 
-                Scene homeScene=new Scene(root,885, 680);
+                Scene homeScene=new Scene(root,800, 500);
                 HelloApplication.getMainStage().setScene(homeScene);
 
             }

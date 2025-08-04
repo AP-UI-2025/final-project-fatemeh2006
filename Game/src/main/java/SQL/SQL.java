@@ -45,12 +45,12 @@ public class SQL {
         ResultSet resultSet = null;
         try {
             s = connection.prepareStatement(sqlCom);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
         try {
             resultSet = s.executeQuery(sqlCom);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 
@@ -61,19 +61,19 @@ public class SQL {
 
                 try {
                     connection.close();
-                } catch (SQLException e) {
+                } catch (Exception e) {
                     System.out.println(e.getMessage());
                 }
 
                 return count;
             }
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 
         try {
             connection.close();
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 
@@ -96,18 +96,18 @@ public class SQL {
         Statement s = null;
         try {
             s = connection.prepareStatement(sqlCom);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
         try {
             s.execute(sqlCom);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
             return "This username is already taken";
         }
         try {
             connection.close();
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 
@@ -130,12 +130,12 @@ public class SQL {
         ResultSet resultSet = null;
         try {
             s = connection.prepareStatement(sqlCom);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
         try {
             resultSet = s.executeQuery(sqlCom);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 
@@ -143,13 +143,13 @@ public class SQL {
             if (resultSet.next()) {
                 passWord = resultSet.getString("password");
             }
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 
         try {
             connection.close();
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 

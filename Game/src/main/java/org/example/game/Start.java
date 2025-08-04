@@ -42,7 +42,7 @@ public class Start implements Initializable {
                 throw new RuntimeException(e1);
             }
 
-            Scene loginScene=new Scene(root,885, 680);
+            Scene loginScene=new Scene(root,800, 500);
             HelloApplication.getMainStage().setScene(loginScene);
 
         });
@@ -58,7 +58,7 @@ public class Start implements Initializable {
                 throw new RuntimeException(e1);
             }
 
-            Scene signupScene=new Scene(root,885, 680);
+            Scene signupScene=new Scene(root,800, 500);
             HelloApplication.getMainStage().setScene(signupScene);
 
         });

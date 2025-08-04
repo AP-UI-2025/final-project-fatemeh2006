@@ -5,12 +5,12 @@
 <?import javafx.scene.layout.AnchorPane?>
 
 
-<AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.Night">
+<AnchorPane prefHeight="500.0" prefWidth="800.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.Night">
    <children>
-      <ImageView fx:id="backGroundImageView" fitHeight="500.0" fitWidth="806.0" layoutX="-3.0" layoutY="-1.0" pickOnBounds="true" />
-      <Label fx:id="mainMenuLabel" layoutX="9.0" layoutY="425.0" prefHeight="46.0" prefWidth="43.0" />
-      <Label fx:id="levelOne" layoutX="186.0" layoutY="258.0" prefHeight="34.0" prefWidth="80.0" />
-      <Label fx:id="levelTwo" layoutX="360.0" layoutY="266.0" prefHeight="34.0" prefWidth="80.0" />
-      <Label fx:id="levelThree" layoutX="533.0" layoutY="258.0" prefHeight="34.0" prefWidth="80.0" />
+      <ImageView fx:id="backGroundImageView" fitHeight="500.0" fitWidth="800.0" layoutY="65.0" pickOnBounds="true" preserveRatio="true" />
+      <Label fx:id="mainMenuLabel" layoutX="14.0" layoutY="375.0" prefHeight="46.0" prefWidth="43.0" />
+      <Label fx:id="levelOne" layoutX="187.0" layoutY="249.0" prefHeight="34.0" prefWidth="80.0" />
+      <Label fx:id="levelTwo" layoutX="360.0" layoutY="258.0" prefHeight="34.0" prefWidth="80.0" />
+      <Label fx:id="levelThree" layoutX="534.0" layoutY="258.0" prefHeight="34.0" prefWidth="80.0" />
    </children>
 </AnchorPane>

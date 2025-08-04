@@ -9,22 +9,22 @@
 <AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.Home">
    <children>
       <ImageView fx:id="backGroundImageView" fitHeight="500.0" fitWidth="800.0" layoutY="1.0" pickOnBounds="true" />
-      <Label fx:id="dayLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="411.0" layoutY="65.0" prefHeight="83.0" prefWidth="301.0" text="Day" textFill="WHITE">
+      <Label fx:id="dayLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="455.0" layoutY="82.0" prefHeight="48.0" prefWidth="199.0" text="Day" textFill="WHITE">
          <font>
             <Font name="Ink Free" size="30.0" />
          </font>
       </Label>
-      <Label fx:id="nightLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="424.0" layoutY="160.0" prefHeight="66.0" prefWidth="246.0" text="Night" textFill="WHITE">
+      <Label fx:id="nightLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="444.0" layoutY="172.0" prefHeight="48.0" prefWidth="221.0" text="Night" textFill="WHITE">
          <font>
             <Font name="Ink Free" size="30.0" />
          </font>
       </Label>
-      <Label fx:id="scoreSheetLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="421.0" layoutY="227.0" prefHeight="66.0" prefWidth="246.0" text="ScoreSheet" textFill="WHITE">
+      <Label fx:id="scoreSheetLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="444.0" layoutY="240.0" prefHeight="40.0" prefWidth="210.0" text="ScoreSheet" textFill="WHITE">
          <font>
             <Font name="Ink Free" size="30.0" />
          </font>
       </Label>
-      <Label fx:id="settingLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="423.0" layoutY="288.0" prefHeight="66.0" prefWidth="232.0" text="Setting" textFill="WHITE">
+      <Label fx:id="settingLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="444.0" layoutY="301.0" prefHeight="48.0" prefWidth="199.0" text="Setting" textFill="WHITE">
          <font>
             <Font name="Ink Free" size="30.0" />
          </font>

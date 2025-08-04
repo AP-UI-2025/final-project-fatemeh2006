@@ -114,9 +114,8 @@ public class SQL {
         return "It is done successfully!";
     }
 
-    public String login(String userName) {
+    public ResultSet login(String userName) {
 
-        String passWord = "";
         Connection connection = null;
 
         try {
@@ -139,24 +138,13 @@ public class SQL {
             System.out.println(e.getMessage());
         }
 
-        try {
-            if (resultSet.next()) {
-                passWord = resultSet.getString("password");
-            }
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
+//        try {
+//            connection.close();
+//        } catch (Exception e) {
+//            System.out.println(e.getMessage());
+//        }
 
-        try {
-            connection.close();
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-
-
-        return passWord;
-
-
+        return resultSet;
     }
 }
 

@@ -67,8 +67,8 @@
             <ImageView fx:id="sunShroomCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="456.0" layoutY="12.0" pickOnBounds="true" />
             <ImageView fx:id="fumeShroomCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="510.0" layoutY="12.0" pickOnBounds="true" />
             <ImageView fx:id="iceShroomCardImageView" fitHeight="65.0" fitWidth="46.0" layoutX="564.0" layoutY="12.0" pickOnBounds="true" />
-            <ImageView fx:id="flag1" fitHeight="18.0" fitWidth="45.0" layoutX="569.0" layoutY="482.0" pickOnBounds="true" preserveRatio="true" />
-            <ImageView fx:id="flag2" fitHeight="18.0" fitWidth="45.0" layoutX="492.0" layoutY="482.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="flag1" fitHeight="18.0" fitWidth="45.0" layoutX="577.0" layoutY="482.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="flag2" fitHeight="18.0" fitWidth="45.0" layoutX="497.0" layoutY="482.0" pickOnBounds="true" preserveRatio="true" />
          </children>
       </AnchorPane>
    </children>

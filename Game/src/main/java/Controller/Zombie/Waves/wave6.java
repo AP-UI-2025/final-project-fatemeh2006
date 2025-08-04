@@ -1,7 +1,10 @@
 package Controller.Zombie.Waves;
 
 import Model.Zombie.ResistiveZombie.ConeheadZombie;
+import Model.Zombie.ResistiveZombie.ScreenDoorZombie;
 import Model.Zombie.SimpleZombie.WalkingZombie;
+import Model.Zombie.SpecialZombie.FirstNewspaperZombie;
+import Model.Zombie.SpecialZombie.FlagZombie;
 import Model.Zombie.Zombie;
 import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
@@ -43,18 +46,18 @@ public class wave6 extends Thread{
 
         Timeline suddenTimeline=new Timeline(new KeyFrame(Duration.seconds(300), actionEvent -> {
             for (int i = 0; i < 2; i++) {
-                WalkingZombie newWalkingZombie = new WalkingZombie();
+                FlagZombie newFlagZombie = new FlagZombie();
 
-                allZombies.add(newWalkingZombie);
+                allZombies.add(newFlagZombie);
                 if ((i % 5) == 1)
-                    first.getChildren().add(newWalkingZombie.getZombieImageView());
+                    first.getChildren().add(newFlagZombie.getZombieImageView());
                 if (i % 5 == 0)
-                    fifth.getChildren().add(newWalkingZombie.getZombieImageView());
+                    fifth.getChildren().add(newFlagZombie.getZombieImageView());
 
                 TranslateTransition transition=new TranslateTransition();
-                newWalkingZombie.setZombieTransition(transition);
+                newFlagZombie.setZombieTransition(transition);
                 transition.setDuration(Duration.millis(70000));
-                transition.setNode(newWalkingZombie.getZombieImageView());
+                transition.setNode(newFlagZombie.getZombieImageView());
                 transition.setByX(-800);
                 transition.play();
 
@@ -62,20 +65,20 @@ public class wave6 extends Thread{
             }
 
             for (int i = 2; i < 5; i++) {
-                ConeheadZombie newConeheadZombie=new ConeheadZombie();
+                ScreenDoorZombie newScreenDoorZombie=new ScreenDoorZombie();
 
-                allZombies.add(newConeheadZombie);
+                allZombies.add(newScreenDoorZombie);
                 if ((i % 5) == 2)
-                    second.getChildren().add(newConeheadZombie.getZombieImageView());
+                    second.getChildren().add(newScreenDoorZombie.getZombieImageView());
                 if (i % 5 == 3)
-                    third.getChildren().add(newConeheadZombie.getZombieImageView());
+                    third.getChildren().add(newScreenDoorZombie.getZombieImageView());
                 if (i % 5 == 4)
-                    forth.getChildren().add(newConeheadZombie.getZombieImageView());
+                    forth.getChildren().add(newScreenDoorZombie.getZombieImageView());
 
                 TranslateTransition transition=new TranslateTransition();
-                newConeheadZombie.setZombieTransition(transition);
-                transition.setDuration(Duration.millis(newConeheadZombie.getZombieSpeed().getMilliDuration()));
-                transition.setNode(newConeheadZombie.getZombieImageView());
+                newScreenDoorZombie.setZombieTransition(transition);
+                transition.setDuration(Duration.millis(newScreenDoorZombie.getZombieSpeed().getMilliDuration()));
+                transition.setNode(newScreenDoorZombie.getZombieImageView());
                 transition.setByX(-800);
                 transition.play();
             }
@@ -85,23 +88,23 @@ public class wave6 extends Thread{
             pause.setOnFinished(event->{
 
                 for (int i = 0; i < 5; i++) {
-                    WalkingZombie newWalkingZombie = new WalkingZombie();
-                    allZombies.add(newWalkingZombie);
+                    FirstNewspaperZombie newNewspaperZombie = new FirstNewspaperZombie();
+                    allZombies.add(newNewspaperZombie);
                     if ((i % 5) == 1)
-                        first.getChildren().add(newWalkingZombie.getZombieImageView());
+                        first.getChildren().add(newNewspaperZombie.getZombieImageView());
                     if ((i % 5) == 2)
-                        second.getChildren().add(newWalkingZombie.getZombieImageView());
+                        second.getChildren().add(newNewspaperZombie.getZombieImageView());
                     if (i % 5 == 3)
-                        third.getChildren().add(newWalkingZombie.getZombieImageView());
+                        third.getChildren().add(newNewspaperZombie.getZombieImageView());
                     if (i % 5 == 4)
-                        forth.getChildren().add(newWalkingZombie.getZombieImageView());
+                        forth.getChildren().add(newNewspaperZombie.getZombieImageView());
                     if (i % 5 == 0)
-                        fifth.getChildren().add(newWalkingZombie.getZombieImageView());
+                        fifth.getChildren().add(newNewspaperZombie.getZombieImageView());
 
                     TranslateTransition transition=new TranslateTransition();
-                    newWalkingZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
-                    transition.setNode(newWalkingZombie.getZombieImageView());
+                    newNewspaperZombie.setZombieTransition(transition);
+                    transition.setDuration(Duration.millis(newNewspaperZombie.getZombieSpeed().getMilliDuration()));
+                    transition.setNode(newNewspaperZombie.getZombieImageView());
                     transition.setByX(-800);
                     transition.play();
 
@@ -122,7 +125,7 @@ public class wave6 extends Thread{
                 e.printStackTrace();
             }
 
-            WalkingZombie newWalkingZombie = new WalkingZombie();
+            FlagZombie newFlagZombie = new FlagZombie();
             ConeheadZombie newConeheadZombie=new ConeheadZombie();
 
             int finalI = i;
@@ -133,19 +136,19 @@ public class wave6 extends Thread{
 
                 if ((finalI % 5) == 1)
                 {
-                    first.getChildren().add(newWalkingZombie.getZombieImageView());
-                    allZombies.add(newWalkingZombie);
-                    transition.setNode(newWalkingZombie.getZombieImageView());
-                    newWalkingZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
+                    first.getChildren().add(newFlagZombie.getZombieImageView());
+                    allZombies.add(newFlagZombie);
+                    transition.setNode(newFlagZombie.getZombieImageView());
+                    newFlagZombie.setZombieTransition(transition);
+                    transition.setDuration(Duration.millis(newFlagZombie.getZombieSpeed().getMilliDuration()));
                 }
                 if ((finalI % 5) == 2)
                 {
-                    second.getChildren().add(newWalkingZombie.getZombieImageView());
-                    allZombies.add(newWalkingZombie);
-                    transition.setNode(newWalkingZombie.getZombieImageView());
-                    newWalkingZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
+                    second.getChildren().add(newFlagZombie.getZombieImageView());
+                    allZombies.add(newFlagZombie);
+                    transition.setNode(newFlagZombie.getZombieImageView());
+                    newFlagZombie.setZombieTransition(transition);
+                    transition.setDuration(Duration.millis(newFlagZombie.getZombieSpeed().getMilliDuration()));
                 }
                 if (finalI % 5 == 3)
                 {
@@ -157,11 +160,11 @@ public class wave6 extends Thread{
                 }
                 if (finalI % 5 == 4)
                 {
-                    forth.getChildren().add(newWalkingZombie.getZombieImageView());
-                    allZombies.add(newWalkingZombie);
-                    transition.setNode(newWalkingZombie.getZombieImageView());
-                    newWalkingZombie.setZombieTransition(transition);
-                    transition.setDuration(Duration.millis(newWalkingZombie.getZombieSpeed().getMilliDuration()));
+                    forth.getChildren().add(newFlagZombie.getZombieImageView());
+                    allZombies.add(newFlagZombie);
+                    transition.setNode(newFlagZombie.getZombieImageView());
+                    newFlagZombie.setZombieTransition(transition);
+                    transition.setDuration(Duration.millis(newFlagZombie.getZombieSpeed().getMilliDuration()));
                 }
                 if (finalI % 5 == 0)
                 {

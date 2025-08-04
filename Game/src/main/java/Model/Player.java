@@ -22,7 +22,7 @@ public class Player {
         this.uniqueCode = SQL.getInstance().countPlayers()+1;
         this.username = username;
         this.password = password;
-        this.level =1;
+        this.level =0;
         availablePlants.add(new Sunflower());
         availablePlants.add(new PeaShooter());
         this.wonLevels=0;

@@ -27,9 +27,9 @@ public class Start implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-    Image backGroundImage=new Image(Paths.get("src/main/resources/Images/Untitled.png").toAbsolutePath().toString());
+    Image backGroundImage=new Image(Paths.get("src/main/resources/Images/Start/photo20146027343.jpg").toAbsolutePath().toString());
         backGround.setImage(backGroundImage);
-        backGround.setPreserveRatio(true);
+        backGround.setPreserveRatio(false);
 
         loginButton.setOnMouseClicked(mouseEvent -> {
 

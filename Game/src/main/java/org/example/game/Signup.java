@@ -10,14 +10,25 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Paths;
 import java.util.ResourceBundle;
 
 public class Signup implements Initializable {
 
+
+    @FXML
+    private ImageView backgroundImageView;
+
     @FXML
     private TextField password;
+
+    @FXML
+    private Label situationLabel;
 
     @FXML
     private Button submitButton;
@@ -25,11 +36,11 @@ public class Signup implements Initializable {
     @FXML
     private TextField username;
 
-    @FXML
-    private Label situationLabel;
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        backgroundImageView.setImage(new Image(Paths.get("src/main/resources/Images/plants-vs-zombies-garden-warefare-keyart.jpg.adapt.crop1x1.767p.jpg").toAbsolutePath().toString()));
+        backgroundImageView.setPreserveRatio(false);
 
         submitButton.setOnMouseClicked(mouseEvent -> {
 

@@ -22,7 +22,7 @@ public class HelloApplication extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(Game1.class.getResource("Game_5.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Game1.class.getResource("Start.fxml"));
         Scene mainScene = new Scene(fxmlLoader.load(), 800, 500);
         mainStage=new Stage();
         mainStage.setTitle("Hello!");

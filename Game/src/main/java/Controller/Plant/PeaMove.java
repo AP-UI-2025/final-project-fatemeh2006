@@ -65,10 +65,7 @@ public class PeaMove extends Thread {
             else
                 transition.setFromY(plant.getPlantImageView().getLayoutY() -22);
 
-
             transition.play();
-            System.out.println("java");
-
 
             PlantController.getInstance().attackZombie(zombie,pea,transition,cell,plant,warriorPlant,isStopped,allZombies);
 

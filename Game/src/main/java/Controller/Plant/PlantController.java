@@ -104,6 +104,7 @@ public class PlantController {
                             zombie.setZombieSpeed(secondNewspaperZombie.getZombieSpeed());
                             zombie.setWalkingImage(secondNewspaperZombie.getWalkingImage());
                             zombie.setEatingImage(secondNewspaperZombie.getEatingImage());
+                            zombie.getZombieImageView().setImage(secondNewspaperZombie.getWalkingImage());
                             break;
 
                     }

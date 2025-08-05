@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.Win">
+   <children>
+      <ImageView fx:id="backGroundImageView" fitHeight="500.0" fitWidth="806.0" layoutX="-2.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../../Images/apps.4851.68871528329885281.e03a829d-faa0-4a31-a5d8-785bb8b52288.jpg" />
+         </image>
+      </ImageView>
+      <Label alignment="CENTER" layoutX="172.0" layoutY="231.0" prefHeight="86.0" prefWidth="469.0" text="YOU WON THE GAME" textFill="#fff8f8">
+         <font>
+            <Font name="Ink Free" size="30.0" />
+         </font>
+      </Label>
+      <Button fx:id="mainMenuButton" layoutX="331.0" layoutY="348.0" mnemonicParsing="false" prefHeight="41.0" prefWidth="141.0" style="-fx-background-color: lightBlue;" text="MainMenu">
+         <font>
+            <Font name="Ink Free" size="14.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>

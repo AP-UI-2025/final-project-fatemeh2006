@@ -1,5 +1,6 @@
 package Controller;
 
+import Controller.Zombie.Waves.wave1;
 import Model.Plant.DefensivePlant.WallNut;
 import Model.Plant.ExplosivePlant.Day.CherryBomb;
 import Model.Plant.ExplosivePlant.Night.DoomShroom;
@@ -13,9 +14,17 @@ import Model.Plant.WarriorPlant.Night.FumeShroom;
 import Model.Plant.WarriorPlant.Night.PuffShroom;
 import Model.Plant.WarriorPlant.Night.ScaredyShroom;
 import Model.Player;
+import Model.Zombie.Zombie;
 import SQL.SQL;
+import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import org.example.game.GameOver;
+import org.example.game.HelloApplication;
 import org.example.game.Login;
 
+import java.io.IOException;
 import java.sql.ResultSet;
 
 public class PlayerController {
@@ -132,5 +141,47 @@ public class PlayerController {
 
     public void logout(){
         Login.player=null;
+    }
+
+    public void loseLevelOne(wave1 wave){
+
+        new Thread(()->{
+            boolean end=false;
+            while (true){
+
+                for (Zombie zombie: wave1.allZombies){
+                    if(zombie.getZombieImageView().localToScene(0, 0).getX()<=0){
+                        zombie.getZombieImageView().setVisible(true);
+                        wave.setShouldContinue(false);
+                        end=true;
+                        break;
+                    }
+                }
+
+                if(end)
+                {
+
+                    Platform.runLater(()->{
+                        Parent root;
+                        FXMLLoader fxmlLoader = new FXMLLoader(GameOver.class.getResource("GameOver.fxml"));
+                        try {
+                            root = fxmlLoader.load();
+                        } catch (IOException e1) {
+                            throw new RuntimeException(e1);
+                        }
+                        Scene gameOverScene = new Scene(root, 800, 500);
+                        HelloApplication.getMainStage().setScene(gameOverScene);
+                    });
+
+                    break;
+                }
+
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }).start();
     }
 }

@@ -2,6 +2,7 @@ package org.example.game;
 
 import Controller.Plant.PlantController;
 import Controller.Plant.PlantArea;
+import Controller.PlayerController;
 import Controller.SunController;
 import Controller.Zombie.Waves.wave1;
 import Controller.Zombie.ZombieController;
@@ -9,6 +10,7 @@ import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import Model.Temp.Temp;
 import Model.Zombie.Zombie;
+import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -22,6 +24,7 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 
 import java.io.IOException;
 import java.net.URL;
@@ -86,27 +89,26 @@ public class Game1 implements Initializable {
     private boolean isSun;
     private boolean isPeashooter;
 
-    public static int sunScoreCount=50;
+    public static int sunScoreCount;
 
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-
-        new Thread(() ->{
-            while (true){
-                if(progressBar.getProgress()>=1){
-                    try {
-                        Thread.sleep(40000);
-                    } catch (InterruptedException e) {
-                        throw new RuntimeException(e);
-                    }
-                    System.out.println("Yes");
-                    break;
-                }
-            }
-        }).start();
+        sunScoreCount=50;
 
         Temp temp =new Temp();
+        backYardImageView.setImage(temp.getDayImage());
+        barImageView.setImage(temp.getBarImage());
+        sunflowerCardImageView.setImage(temp.getSunflowerImage());
+        peashooterCardImageView.setImage(temp.getPeaShooterImage());
+        flagImageView.setImage(temp.getFlag());
+
+        wave1 wave=new wave1(first,second,third,forth,fifth,progressBar);
+        wave1.allZombies.clear();
+        wave.setShouldContinue(true);
+        wave.start();
+
+        PlayerController.getInstance().loseLevelOne(wave);
 
         SunController.increaseSunScore(sunScoreLabel,1);
 
@@ -115,20 +117,6 @@ public class Game1 implements Initializable {
 
         SunController sunController2=new SunController(secondSunImageView,1);
         sunController2.start();
-
-
-        wave1 wave=new wave1(first,second,third,forth,fifth,progressBar);
-        wave.start();
-
-
-        temp.gameOver(lostGame,wave1.allZombies);
-
-
-        backYardImageView.setImage(temp.getDayImage());
-        barImageView.setImage(temp.getBarImage());
-        sunflowerCardImageView.setImage(temp.getSunflowerImage());
-        peashooterCardImageView.setImage(temp.getPeaShooterImage());
-        flagImageView.setImage(temp.getFlag());
 
 
         sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {

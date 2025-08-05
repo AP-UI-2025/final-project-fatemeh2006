@@ -145,6 +145,7 @@ public class wave1 extends Thread{
 
                                 Scene winScene = new Scene(root, 800, 500);
                                 HelloApplication.getMainStage().setScene(winScene);
+
                             }
 
 

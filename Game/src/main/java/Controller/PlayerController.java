@@ -391,6 +391,55 @@ public class PlayerController {
         }).start();
     }
 
+    public void loseLevelSix(wave6 wave){
+        new Thread(() ->{
+            boolean end=false;
+            while(true){
+                for (Zombie zombie: wave6.allZombies){
+                    if(zombie.getZombieImageView().localToScene(0, 0).getX()<=0){
+                        zombie.getZombieImageView().setVisible(true);
+                        wave.setShouldContinue(false);
+                        end=true;
+                        break;
+                    }
+                }
+
+                if(end){
+                    Login.player.setLostLevels(Login.player.getLostLevels() +1);
+                    Login.player.setScore(Login.player.getScore()-(Login.player.getLevel()+1));
+
+                    PlayerController.getInstance().changeInformation();
+
+                    Platform.runLater(()->{
+                        Parent root;
+                        FXMLLoader fxmlLoader = new FXMLLoader(GameOver.class.getResource("GameOver.fxml"));
+                        try {
+                            root = fxmlLoader.load();
+                        } catch (IOException e1) {
+                            throw new RuntimeException(e1);
+                        }
+                        Scene gameOverScene = new Scene(root, 800, 500);
+                        HelloApplication.getMainStage().setScene(gameOverScene);
+                    });
+
+                    break;
+                }
+
+                if(!wave.getShouldContinue())
+                    break;
+
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+
+            }
+
+
+        }).start();
+    }
+
     public void changeInformation(){
 
         SQL.getInstance().changeInformation();

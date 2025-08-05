@@ -70,12 +70,15 @@
             <ImageView fx:id="iceShroomCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="564.0" layoutY="12.0" pickOnBounds="true" />
             <ImageView fx:id="doomShroomCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="618.0" layoutY="12.0" pickOnBounds="true" />
             <ImageView fx:id="scaredyShroomCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="672.0" layoutY="12.0" pickOnBounds="true" />
+            <ImageView fx:id="flag1" fitHeight="18.0" fitWidth="45.0" layoutX="620.0" layoutY="482.0" pickOnBounds="true" preserveRatio="true" />
+            <Button fx:id="mainMenuButton" layoutX="724.0" layoutY="16.0" mnemonicParsing="false" style="-fx-background-color: lightBlue;" text="MainMenu">
+               <font>
+                  <Font name="Ink Free" size="14.0" />
+               </font>
+            </Button>
+            <ImageView fx:id="flag2" fitHeight="18.0" fitWidth="45.0" layoutX="556.0" layoutY="482.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="flag3" fitHeight="18.0" fitWidth="45.0" layoutX="492.0" layoutY="482.0" pickOnBounds="true" preserveRatio="true" />
          </children>
       </AnchorPane>
-      <Button fx:id="mainMenuButton" layoutX="700.0" layoutY="14.0" mnemonicParsing="false" style="-fx-background-color: lightBlue;" text="MainMenu">
-         <font>
-            <Font name="Ink Free" size="14.0" />
-         </font>
-      </Button>
    </children>
 </AnchorPane>

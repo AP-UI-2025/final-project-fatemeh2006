@@ -4,6 +4,7 @@ import Controller.PlayerController;
 import Model.Plant.ExplosivePlant.Night.DoomShroom;
 import Model.Plant.ExplosivePlant.Night.IceShroom;
 import Model.Plant.WarriorPlant.Night.FumeShroom;
+import Model.Plant.WarriorPlant.Night.ScaredyShroom;
 import Model.Zombie.ResistiveZombie.ConeheadZombie;
 import Model.Zombie.ResistiveZombie.ScreenDoorZombie;
 import Model.Zombie.SimpleZombie.WalkingZombie;
@@ -152,7 +153,7 @@ public class wave5 extends Thread{
                         Login.player.setWonLevels(Login.player.getWonLevels()+1);
                         Login.player.setScore(Login.player.getScore()+(Login.player.getLevel()*2));
                         Login.player.getAvailablePlants().add(new DoomShroom());
-                        Login.player.getAvailablePlants().add(new IceShroom());
+                        Login.player.getAvailablePlants().add(new ScaredyShroom());
 
                         PlayerController.getInstance().changeInformation();
 

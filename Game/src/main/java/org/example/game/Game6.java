@@ -2,6 +2,7 @@ package org.example.game;
 
 import Controller.Plant.PlantArea;
 import Controller.Plant.PlantController;
+import Controller.PlayerController;
 import Controller.SunController;
 import Controller.Zombie.Waves.wave6;
 import Controller.Zombie.ZombieController;
@@ -116,7 +117,16 @@ public class Game6 implements Initializable {
     @FXML
     private Button mainMenuButton;
 
-    public static int sunScoreCount=500;
+    @FXML
+    private ImageView flag1;
+
+    @FXML
+    private ImageView flag2;
+
+    @FXML
+    private ImageView flag3;
+
+    public static int sunScoreCount;
 
     private boolean isSun;
     private boolean isPeashooter;
@@ -133,7 +143,16 @@ public class Game6 implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        wave6 wave=new wave6(first,second,third,forth,fifth,progressBar);
+        wave.setShouldContinue(true);
+        wave6.allZombies.clear();
+        wave.start();
+
         mainMenuButton.setOnMouseClicked(mouseEvent -> {
+
+            wave.setShouldContinue(false);
+
             Parent root;
             FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
 
@@ -146,6 +165,8 @@ public class Game6 implements Initializable {
             Scene homeScene=new Scene(root,800, 500);
             HelloApplication.getMainStage().setScene(homeScene);
         });
+
+        sunScoreCount=50;
 
         Temp temp =new Temp();
 
@@ -164,11 +185,14 @@ public class Game6 implements Initializable {
         iceShroomCardImageView.setImage(temp.getIceShroomImage());
         doomShroomCardImageView.setImage(temp.getDoomShroomImage());
         scaredyShroomCardImageView.setImage(temp.getScaredyShroomImage());
+        flag2.setImage(temp.getFlag());
+        flag1.setImage(temp.getFlag());
+        flag3.setImage(temp.getFlag());
 
-        wave6 wave=new wave6(first,second,third,forth,fifth,progressBar);
-        wave.start();
 
         SunController.increaseSunScore(sunScoreLabel,6);
+
+        PlayerController.getInstance().loseLevelSix(wave);
 
         sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {
             if(sunScoreCount>=50){

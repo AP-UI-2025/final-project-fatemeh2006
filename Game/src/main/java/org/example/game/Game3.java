@@ -120,7 +120,15 @@ public class Game3 implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
+        wave3 wave=new wave3(first,second,third,forth,fifth,progressBar);
+        wave.setShouldContinue(true);
+        wave3.allZombies.clear();
+        wave.start();
+
         mainMenuButton.setOnMouseClicked(mouseEvent -> {
+
+            wave.setShouldContinue(false);
+
             Parent root;
             FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
 
@@ -151,12 +159,6 @@ public class Game3 implements Initializable {
         flag1.setImage(temp.getFlag());
         flag3.setImage(temp.getFlag());
 
-
-
-        wave3 wave=new wave3(first,second,third,forth,fifth,progressBar);
-        wave.setShouldContinue(true);
-        wave3.allZombies.clear();
-        wave.start();
 
         PlayerController.getInstance().loseLevelThree(wave);
 

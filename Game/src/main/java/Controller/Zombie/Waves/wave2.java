@@ -238,6 +238,8 @@ public class wave2 extends Thread{
                     progressBar.setProgress(progressBar.getProgress() + 1.0 / 10);
                 });
             }
+            else
+                break;
         }
     }
 }

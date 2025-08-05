@@ -2,6 +2,7 @@ package org.example.game;
 
 import Controller.Plant.PlantArea;
 import Controller.Plant.PlantController;
+import Controller.PlayerController;
 import Controller.SunController;
 import Controller.Zombie.Waves.wave4;
 import Controller.Zombie.ZombieController;
@@ -103,7 +104,7 @@ public class Game4 implements Initializable {
     @FXML
     private Button mainMenuButton;
 
-    public static int sunScoreCount=50;
+    public static int sunScoreCount;
 
     private boolean isSun;
     private boolean isPeashooter;
@@ -118,7 +119,14 @@ public class Game4 implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
+        wave4 wave=new wave4(first,second,third,forth,fifth,progressBar);
+        wave.setShouldContinue(true);
+        wave4.allZombies.clear();
+        wave.start();
+
         mainMenuButton.setOnMouseClicked(mouseEvent -> {
+            wave.setShouldContinue(false);
+
             Parent root;
             FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
 
@@ -131,6 +139,8 @@ public class Game4 implements Initializable {
             Scene homeScene=new Scene(root,800, 500);
             HelloApplication.getMainStage().setScene(homeScene);
         });
+
+        sunScoreCount=50;
 
         Temp temp =new Temp();
 
@@ -148,10 +158,9 @@ public class Game4 implements Initializable {
         flagImageView.setImage(temp.getFlag());
 
 
-        wave4 wave=new wave4(first,second,third,forth,fifth,progressBar);
-        wave.start();
-
         SunController.increaseSunScore(sunScoreLabel,4);
+
+        PlayerController.getInstance().loseLevelFour(wave);
 
         sunflowerCardImageView.setOnMouseClicked(mouseEvent -> {
             if(sunScoreCount>=50){

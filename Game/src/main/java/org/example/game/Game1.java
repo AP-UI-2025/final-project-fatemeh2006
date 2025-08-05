@@ -82,6 +82,9 @@ public class Game1 implements Initializable {
     @FXML
     private ImageView flagImageView;
 
+    @FXML
+    private Button mainMenuButton;
+
 
     private boolean isSun;
     private boolean isPeashooter;
@@ -91,6 +94,21 @@ public class Game1 implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        mainMenuButton.setOnMouseClicked(mouseEvent -> {
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+            Scene homeScene=new Scene(root,800, 500);
+            HelloApplication.getMainStage().setScene(homeScene);
+        });
+
         sunScoreCount=50;
 
         Temp temp =new Temp();

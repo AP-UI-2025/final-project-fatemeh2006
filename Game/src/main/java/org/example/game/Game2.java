@@ -12,7 +12,11 @@ import Model.Plant.WarriorPlant.Day.Repeater;
 import Model.Plant.WarriorPlant.Day.SnowPea;
 import Model.Temp.Temp;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
@@ -22,6 +26,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
@@ -85,6 +90,9 @@ public class Game2 implements Initializable {
     @FXML
     private Pane third;
 
+    @FXML
+    private Button mainMenuButton;
+
     private boolean isSun;
     private boolean isPeashooter;
     private boolean isSnowPea;
@@ -94,6 +102,21 @@ public class Game2 implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        mainMenuButton.setOnMouseClicked(mouseEvent -> {
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+            Scene homeScene=new Scene(root,800, 500);
+            HelloApplication.getMainStage().setScene(homeScene);
+        });
+
         sunScoreCount=50;
 
         Temp temp =new Temp();

@@ -37,7 +37,7 @@ public class Home implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        backGroundImageView.setImage(new Image(Paths.get("src/main/resources/Images/photo20147708051.jpg").toAbsolutePath().toString()));
+        backGroundImageView.setImage(new Image(Paths.get("src/main/resources/Images/Selector_main_background.png").toAbsolutePath().toString()));
         backGroundImageView.setPreserveRatio(false);
 
         if(Login.player!=null)

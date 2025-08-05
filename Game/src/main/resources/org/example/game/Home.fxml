@@ -9,27 +9,27 @@
 <AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.Home">
    <children>
       <ImageView fx:id="backGroundImageView" fitHeight="500.0" fitWidth="800.0" layoutY="1.0" pickOnBounds="true" />
-      <Label fx:id="dayLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="455.0" layoutY="82.0" prefHeight="48.0" prefWidth="199.0" text="Day" textFill="WHITE">
+      <Label fx:id="dayLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="454.0" layoutY="119.0" prefHeight="76.0" prefWidth="211.0" text="Day" textFill="WHITE">
          <font>
             <Font name="Ink Free" size="30.0" />
          </font>
       </Label>
-      <Label fx:id="nightLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="444.0" layoutY="172.0" prefHeight="48.0" prefWidth="221.0" text="Night" textFill="WHITE">
+      <Label fx:id="nightLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="444.0" layoutY="228.0" prefHeight="76.0" prefWidth="221.0" text="Night" textFill="WHITE">
          <font>
             <Font name="Ink Free" size="30.0" />
          </font>
       </Label>
-      <Label fx:id="scoreSheetLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="444.0" layoutY="240.0" prefHeight="40.0" prefWidth="210.0" text="ScoreSheet" textFill="WHITE">
+      <Label fx:id="scoreSheetLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="595.0" layoutY="388.0" prefHeight="76.0" prefWidth="120.0" text="Score board" textFill="WHITE">
          <font>
-            <Font name="Ink Free" size="30.0" />
+            <Font name="Ink Free" size="20.0" />
          </font>
       </Label>
-      <Label fx:id="settingLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="444.0" layoutY="301.0" prefHeight="48.0" prefWidth="199.0" text="Setting" textFill="WHITE">
+      <Label fx:id="settingLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="715.0" layoutY="381.0" prefHeight="76.0" prefWidth="70.0" text="Setting" textFill="WHITE">
          <font>
-            <Font name="Ink Free" size="30.0" />
+            <Font name="Ink Free" size="20.0" />
          </font>
       </Label>
-      <Label fx:id="nameLabel" alignment="CENTER" layoutX="55.0" layoutY="71.0" prefHeight="14.0" prefWidth="232.0" textFill="#fffcfc">
+      <Label fx:id="nameLabel" alignment="CENTER" layoutX="1.0" layoutY="312.0" prefHeight="76.0" prefWidth="123.0" textFill="#fffcfc">
          <font>
             <Font name="Ink Free" size="15.0" />
          </font>

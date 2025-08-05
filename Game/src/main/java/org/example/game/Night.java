@@ -31,6 +31,9 @@ public class Night implements Initializable {
     @FXML
     private Label mainMenuLabel;
 
+    @FXML
+    private Label situationLabel;
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -65,6 +68,10 @@ public class Night implements Initializable {
                 HelloApplication.getMainStage().setScene(game4);
             }
 
+            else{
+                situationLabel.setText("Sorry! this level: "+1+" is locked");
+            }
+
         });
 
         levelTwo.setOnMouseClicked(mouseEvent -> {
@@ -82,6 +89,11 @@ public class Night implements Initializable {
                 HelloApplication.getMainStage().setScene(game5);
 
             }
+
+            else{
+                situationLabel.setText("Sorry! this level : "+2+" is locked");
+            }
+
         });
 
         levelThree.setOnMouseClicked(mouseEvent -> {
@@ -98,6 +110,10 @@ public class Night implements Initializable {
                 Scene game6=new Scene(root,800, 500);
                 HelloApplication.getMainStage().setScene(game6);
 
+            }
+
+            else{
+                situationLabel.setText("Sorry! this level : "+3+" is locked");
             }
         });
     }

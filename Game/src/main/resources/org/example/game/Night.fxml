@@ -3,6 +3,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
 
 <AnchorPane prefHeight="500.0" prefWidth="800.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.Night">
@@ -12,5 +13,10 @@
       <Label fx:id="levelOne" layoutX="187.0" layoutY="249.0" prefHeight="34.0" prefWidth="80.0" />
       <Label fx:id="levelTwo" layoutX="360.0" layoutY="258.0" prefHeight="34.0" prefWidth="80.0" />
       <Label fx:id="levelThree" layoutX="534.0" layoutY="258.0" prefHeight="34.0" prefWidth="80.0" />
+      <Label fx:id="situationLabel" alignment="CENTER" layoutX="245.0" layoutY="21.0" prefHeight="34.0" prefWidth="400.0" textFill="WHITE" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="200.0">
+         <font>
+            <Font name="Ink Free" size="25.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

@@ -2,6 +2,7 @@ package org.example.game;
 
 import Controller.Plant.PlantArea;
 import Controller.Plant.PlantController;
+import Controller.PlayerController;
 import Controller.SunController;
 import Controller.Zombie.Waves.wave2;
 import Controller.Zombie.ZombieController;
@@ -89,10 +90,11 @@ public class Game2 implements Initializable {
     private boolean isSnowPea;
     private boolean isRepeater;
 
-    public static int sunScoreCount=50;
+    public static int sunScoreCount;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        sunScoreCount=50;
 
         Temp temp =new Temp();
 
@@ -106,7 +108,11 @@ public class Game2 implements Initializable {
         flag1.setImage(temp.getFlag());
 
         wave2 wave=new wave2(first,second,third,forth,fifth,progressBar);
+        wave.setShouldContinue(true);
+        wave2.allZombies.clear();
         wave.start();
+
+        PlayerController.getInstance().loseLevelTwo(wave);
 
         SunController.increaseSunScore(sunScoreLabel,2);
 

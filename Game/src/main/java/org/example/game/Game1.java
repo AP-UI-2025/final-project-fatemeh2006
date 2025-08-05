@@ -82,9 +82,6 @@ public class Game1 implements Initializable {
     @FXML
     private ImageView flagImageView;
 
-    @FXML
-    private Rectangle lostGame;
-
 
     private boolean isSun;
     private boolean isPeashooter;

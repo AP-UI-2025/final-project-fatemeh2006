@@ -47,7 +47,7 @@ public class wave1 extends Thread{
         this.progressBar=progressBar;
     }
 
-    public boolean isShouldContinue() {
+    public boolean getShouldContinue(){
         return shouldContinue;
     }
 
@@ -145,6 +145,8 @@ public class wave1 extends Thread{
 
                                 Scene winScene = new Scene(root, 800, 500);
                                 HelloApplication.getMainStage().setScene(winScene);
+
+                                shouldContinue=false;
 
                             }
 

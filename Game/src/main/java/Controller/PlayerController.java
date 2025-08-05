@@ -1,6 +1,7 @@
 package Controller;
 
 import Controller.Zombie.Waves.wave1;
+import Controller.Zombie.Waves.wave2;
 import Model.Plant.DefensivePlant.WallNut;
 import Model.Plant.ExplosivePlant.Day.CherryBomb;
 import Model.Plant.ExplosivePlant.Night.DoomShroom;
@@ -183,12 +184,58 @@ public class PlayerController {
                     break;
                 }
 
+                if(!wave.getShouldContinue())
+                    break;
+
                 try {
                     Thread.sleep(5000);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
             }
+        }).start();
+    }
+
+    public void loseLevelTwo(wave2 wave){
+        new Thread(() ->{
+            boolean end=false;
+            while(true){
+                for (Zombie zombie: wave2.allZombies){
+                    if(zombie.getZombieImageView().localToScene(0, 0).getX()<=0){
+                        zombie.getZombieImageView().setVisible(true);
+                        wave.setShouldContinue(false);
+                        end=true;
+                        break;
+                    }
+                }
+
+                if(end){
+                    Login.player.setLostLevels(Login.player.getLostLevels() +1);
+                    Login.player.setScore(Login.player.getScore()-(Login.player.getLevel()+1));
+
+                    PlayerController.getInstance().changeInformation();
+
+                    Platform.runLater(()->{
+                        Parent root;
+                        FXMLLoader fxmlLoader = new FXMLLoader(GameOver.class.getResource("GameOver.fxml"));
+                        try {
+                            root = fxmlLoader.load();
+                        } catch (IOException e1) {
+                            throw new RuntimeException(e1);
+                        }
+                        Scene gameOverScene = new Scene(root, 800, 500);
+                        HelloApplication.getMainStage().setScene(gameOverScene);
+                    });
+
+                    break;
+                }
+
+                if(!wave.getShouldContinue())
+                    break;
+
+            }
+
+
         }).start();
     }
 

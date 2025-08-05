@@ -146,7 +146,7 @@ public class wave6 extends Thread{
 
                     if (shouldContinue) {
 
-                        Login.player.setLevel(Login.player.getLevel()+1);
+                        Login.player.setLevel(6);
                         Login.player.setWonLevels(Login.player.getWonLevels()+1);
                         Login.player.setScore(Login.player.getScore()+(Login.player.getLevel()*2));
 

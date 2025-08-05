@@ -148,7 +148,7 @@ public class wave4 extends Thread{
 
                     if (shouldContinue) {
 
-                        Login.player.setLevel(Login.player.getLevel()+1);
+                        Login.player.setLevel(4);
                         Login.player.setWonLevels(Login.player.getWonLevels()+1);
                         Login.player.setScore(Login.player.getScore()+(Login.player.getLevel()*2));
                         Login.player.getAvailablePlants().add(new IceShroom());

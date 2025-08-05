@@ -126,7 +126,7 @@ public class wave1 extends Thread{
 
                             if (shouldContinue) {
 
-                                Login.player.setLevel(Login.player.getLevel()+1);
+                                Login.player.setLevel(1);
                                 Login.player.setWonLevels(Login.player.getWonLevels()+1);
                                 Login.player.setScore(Login.player.getScore()+(Login.player.getLevel()*2));
                                 Login.player.getAvailablePlants().add(new SnowPea());

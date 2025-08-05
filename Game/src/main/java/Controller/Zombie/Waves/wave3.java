@@ -164,7 +164,7 @@ public class wave3 extends Thread{
 
                     if (shouldContinue) {
 
-                        Login.player.setLevel(Login.player.getLevel()+1);
+                        Login.player.setLevel(3);
                         Login.player.setWonLevels(Login.player.getWonLevels()+1);
                         Login.player.setScore(Login.player.getScore()+(Login.player.getLevel()*2));
                         Login.player.getAvailablePlants().add(new PuffShroom());

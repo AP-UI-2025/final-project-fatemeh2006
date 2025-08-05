@@ -1,6 +1,8 @@
 package SQL;
 
 import Model.Player;
+import org.example.game.Login;
+
 import java.sql.*;
 
 public class SQL {
@@ -99,6 +101,7 @@ public class SQL {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
+
         try {
             s.execute(sqlCom);
         } catch (Exception e) {
@@ -145,6 +148,62 @@ public class SQL {
 //        }
 
         return resultSet;
+    }
+
+    public void changeInformation(){
+        Connection connection = null;
+
+        try {
+            connection = DriverManager.getConnection(URL, username, password);
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+        String sqlCom = String.format("UPDATE players SET level=%s WHERE username='%s'", Login.player.getLevel(),Login.player.getUsername());
+        Statement s = null;
+        try {
+            s = connection.prepareStatement(sqlCom);
+            s.execute(sqlCom);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        String sqlCom1 = String.format("UPDATE players SET wonLevels=%s WHERE username='%s'", Login.player.getWonLevels(),Login.player.getUsername());
+        Statement s1 = null;
+        try {
+            s1 = connection.prepareStatement(sqlCom1);
+            s1.execute(sqlCom1);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        String sqlCom2 = String.format("UPDATE players SET lostLevels=%s WHERE username='%s'", Login.player.getLostLevels(),Login.player.getUsername());
+        Statement s2 = null;
+        try {
+            s2 = connection.prepareStatement(sqlCom2);
+            s2.execute(sqlCom2);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        String sqlCom3 = String.format("UPDATE players SET score=%s WHERE username='%s'", Login.player.getScore(),Login.player.getUsername());
+        Statement s3 = null;
+        try {
+            s3 = connection.prepareStatement(sqlCom3);
+            s3.execute(sqlCom3);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        String sqlCom4 = String.format("UPDATE players SET availablePlants='%s' WHERE username='%s'", Login.player.availablePlantsToString(),Login.player.getUsername());
+        Statement s4 = null;
+        try {
+            s4 = connection.prepareStatement(sqlCom4);
+            s4.execute(sqlCom4);
+            connection.close();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 }
 

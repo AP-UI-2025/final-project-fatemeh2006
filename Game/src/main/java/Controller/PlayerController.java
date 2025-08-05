@@ -16,6 +16,7 @@ import Model.Plant.WarriorPlant.Night.ScaredyShroom;
 import Model.Player;
 import Model.Zombie.Zombie;
 import SQL.SQL;
+import com.mysql.cj.log.Log;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -161,6 +162,12 @@ public class PlayerController {
                 if(end)
                 {
 
+
+                    Login.player.setLostLevels(Login.player.getLostLevels() +1);
+                    Login.player.setScore(Login.player.getScore()-(Login.player.getLevel()+1));
+
+                    PlayerController.getInstance().changeInformation();
+
                     Platform.runLater(()->{
                         Parent root;
                         FXMLLoader fxmlLoader = new FXMLLoader(GameOver.class.getResource("GameOver.fxml"));
@@ -183,5 +190,10 @@ public class PlayerController {
                 }
             }
         }).start();
+    }
+
+    public void changeInformation(){
+
+        SQL.getInstance().changeInformation();
     }
 }

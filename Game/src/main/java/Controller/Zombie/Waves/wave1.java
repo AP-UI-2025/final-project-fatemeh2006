@@ -1,8 +1,12 @@
 package Controller.Zombie.Waves;
 
 
+import Controller.PlayerController;
+import Model.Plant.WarriorPlant.Day.Repeater;
+import Model.Plant.WarriorPlant.Day.SnowPea;
 import Model.Zombie.SimpleZombie.WalkingZombie;
 import Model.Zombie.Zombie;
+import com.mysql.cj.log.Log;
 import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
@@ -16,6 +20,7 @@ import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 import org.example.game.HelloApplication;
 import org.example.game.Home;
+import org.example.game.Login;
 import org.example.game.Win;
 
 import java.io.IOException;
@@ -120,6 +125,15 @@ public class wave1 extends Thread{
                         Platform.runLater(() -> {
 
                             if (shouldContinue) {
+
+                                Login.player.setLevel(Login.player.getLevel()+1);
+                                Login.player.setWonLevels(Login.player.getWonLevels()+1);
+                                Login.player.setScore(Login.player.getScore()+(Login.player.getLevel()*2));
+                                Login.player.getAvailablePlants().add(new SnowPea());
+                                Login.player.getAvailablePlants().add(new Repeater());
+
+                                PlayerController.getInstance().changeInformation();
+
                                 Parent root;
                                 FXMLLoader fxmlLoader = new FXMLLoader(Win.class.getResource("Win.fxml"));
 

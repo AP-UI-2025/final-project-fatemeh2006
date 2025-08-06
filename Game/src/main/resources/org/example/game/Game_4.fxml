@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="mainPane" prefHeight="500.0" prefWidth="850.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.Game4">
+   <children>
+      <ImageView fx:id="backYardImageView" fitHeight="500.0" fitWidth="800.0" pickOnBounds="true" />
+      <GridPane fx:id="gridPane" layoutX="58.0" layoutY="69.0" prefHeight="405.0" prefWidth="633.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+      </GridPane>
+      <ImageView fx:id="barImageView" fitHeight="70.0" fitWidth="526.0" layoutX="5.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true" />
+      <Label fx:id="sunScoreLabel" alignment="CENTER" layoutX="5.0" layoutY="55.0" prefHeight="20.0" prefWidth="60.0" style="-fx-background-color: #8B4513;">
+         <font>
+            <Font name="Ink Free" size="12.0" />
+         </font>
+      </Label>
+      <ProgressBar fx:id="progressBar" layoutX="492.0" layoutY="482.0" nodeOrientation="RIGHT_TO_LEFT" prefWidth="200.0" progress="0.0" style="-fx-background-color: green;">
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+      </ProgressBar>
+      <Label alignment="CENTER" layoutX="397.0" layoutY="481.0" prefHeight="15.0" prefWidth="94.0" style="-fx-background-color: white;" text="Level_4">
+         <font>
+            <Font name="Ink Free" size="14.0" />
+         </font>
+      </Label>
+      <Pane fx:id="first" layoutX="750.0" layoutY="46.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
+      <Pane fx:id="second" layoutX="750.0" layoutY="133.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
+      <Pane fx:id="third" layoutX="750.0" layoutY="222.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
+      <Pane fx:id="forth" layoutX="750.0" layoutY="295.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
+      <Pane fx:id="fifth" layoutX="750.0" layoutY="381.0" mouseTransparent="true" prefHeight="100.0" prefWidth="100.0" />
+      <ImageView fx:id="sunflowerCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="78.0" layoutY="12.0" pickOnBounds="true" />
+      <ImageView fx:id="peashooterCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="132.0" layoutY="12.0" pickOnBounds="true" />
+      <ImageView fx:id="snowPeaCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="186.0" layoutY="12.0" pickOnBounds="true" />
+      <ImageView fx:id="repeaterCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="240.0" layoutY="12.0" pickOnBounds="true" />
+      <ImageView fx:id="wallNutCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="294.0" layoutY="12.0" pickOnBounds="true" />
+      <ImageView fx:id="cherryBombCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="348.0" layoutY="12.0" pickOnBounds="true" />
+      <ImageView fx:id="puffShroomCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="402.0" layoutY="12.0" pickOnBounds="true" />
+      <ImageView fx:id="sunShroomCardImageView" fitHeight="60.0" fitWidth="46.0" layoutX="456.0" layoutY="12.0" pickOnBounds="true" />
+      <ImageView fx:id="flagImageView" fitHeight="18.0" fitWidth="45.0" layoutX="500.0" layoutY="482.0" pickOnBounds="true" preserveRatio="true" />
+      <Button fx:id="mainMenuButton" layoutX="700.0" layoutY="14.0" mnemonicParsing="false" style="-fx-background-color: lightBlue;" text="MainMenu">
+         <font>
+            <Font name="Ink Free" size="14.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>

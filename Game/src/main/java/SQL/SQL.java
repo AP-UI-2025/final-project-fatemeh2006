@@ -318,6 +318,39 @@ public class SQL {
         return allPlayers;
 
     }
+
+    public void changeUsernameAndPassword(String newUsername,String newPassword){
+
+        Connection connection = null;
+
+        try {
+            connection = DriverManager.getConnection(URL, username, password);
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+        String sqlCom = String.format("UPDATE players SET username='%s' WHERE username='%s'", newUsername,Login.player.getUsername());
+        Statement s = null;
+        try {
+            s = connection.prepareStatement(sqlCom);
+            s.execute(sqlCom);
+            Login.player.setUsername(newUsername);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        String sqlCom1 = String.format("UPDATE players SET password='%s' WHERE username='%s'", newPassword,Login.player.getUsername());
+        Statement s1 = null;
+        try {
+            s1 = connection.prepareStatement(sqlCom1);
+            s1.execute(sqlCom1);
+            Login.player.setPassword(newPassword);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+    }
 }
 
 

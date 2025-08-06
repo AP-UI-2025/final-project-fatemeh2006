@@ -1,6 +1,7 @@
 package org.example.game;
 
 
+import SQL.SQL;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -45,6 +46,8 @@ public class Setting implements Initializable {
     @FXML
     private Button submitButton;
 
+    private static boolean isPlaying=false;
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -59,13 +62,18 @@ public class Setting implements Initializable {
 
         playButton.setOnMouseClicked(mouseEvent -> {
 
-                mediaPlayer.play();
+            if(!isPlaying){
+
+                mediaPlayer.play();;
+                isPlaying=true;
+            }
+            else{
+                mediaPlayer.pause();
+                isPlaying=false;
+            }
         });
 
-        pauseButton.setOnMouseClicked(mouseEvent -> {
 
-               mediaPlayer.pause();
-        });
 
         mainMenuButton.setOnMouseClicked(mouseEvent -> {
             Parent root;
@@ -80,5 +88,13 @@ public class Setting implements Initializable {
             Scene homeScene=new Scene(root,800, 500);
             HelloApplication.getMainStage().setScene(homeScene);
         });
+
+        submitButton.setOnMouseClicked(mouseEvent -> {
+            SQL.getInstance().changeUsernameAndPassword(newUsername.getText(),password.getText());
+
+        });
     }
+
+
+
 }

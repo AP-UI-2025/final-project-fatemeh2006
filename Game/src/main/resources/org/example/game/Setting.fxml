@@ -36,12 +36,7 @@
                   </ImageView>
                   <HBox alignment="CENTER" prefHeight="58.0" prefWidth="218.0" spacing="20.0">
                      <children>
-                        <Button fx:id="playButton" mnemonicParsing="false" style="-fx-background-color: #7CFC00;" text="play">
-                           <font>
-                              <Font name="Ink Free" size="12.0" />
-                           </font>
-                        </Button>
-                        <Button fx:id="pauseButton" mnemonicParsing="false" style="-fx-background-color: #7CFC00;" text="pause">
+                        <Button fx:id="playButton" mnemonicParsing="false" style="-fx-background-color: #7CFC00;" text="playOrPause">
                            <font>
                               <Font name="Ink Free" size="12.0" />
                            </font>

@@ -91,7 +91,17 @@ public class Home implements Initializable {
         });
 
         settingLabel.setOnMouseClicked(mouseEvent -> {
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(Setting.class.getResource("Setting.fxml"));
 
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+            Scene settingBoardScene=new Scene(root,800, 500);
+            HelloApplication.getMainStage().setScene(settingBoardScene);
         });
     }
 

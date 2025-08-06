@@ -4,6 +4,8 @@ module org.example.game {
     requires java.sql;
     requires mysql.connector.java;
     requires org.jetbrains.annotations;
+    requires java.desktop;
+    requires javafx.media;
 
 
     opens Model to javafx.base, javafx.fxml, javafx.controls;

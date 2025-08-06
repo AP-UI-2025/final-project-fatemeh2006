@@ -1,9 +1,22 @@
 package SQL;
 
+import Model.Plant.DefensivePlant.WallNut;
+import Model.Plant.ExplosivePlant.Day.CherryBomb;
+import Model.Plant.ExplosivePlant.Night.DoomShroom;
+import Model.Plant.ExplosivePlant.Night.IceShroom;
+import Model.Plant.Plant;
+import Model.Plant.SunMakerPlant.Night.BigSunShroom;
+import Model.Plant.WarriorPlant.Day.Repeater;
+import Model.Plant.WarriorPlant.Day.SnowPea;
+import Model.Plant.WarriorPlant.Night.FumeShroom;
+import Model.Plant.WarriorPlant.Night.PuffShroom;
+import Model.Plant.WarriorPlant.Night.ScaredyShroom;
 import Model.Player;
 import org.example.game.Login;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class SQL {
 
@@ -204,6 +217,106 @@ public class SQL {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
+    }
+
+    public ArrayList<Player> showAllUsers(){
+
+        Connection connection = null;
+
+        try {
+            connection = DriverManager.getConnection(URL, username, password);
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+        String sqlCom = "Select * from players";
+        Statement s = null;
+        ResultSet resultSet = null;
+        try {
+            s = connection.prepareStatement(sqlCom);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            resultSet = s.executeQuery(sqlCom);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        ArrayList<Player> allPlayers=new ArrayList<>();
+
+        while (true){
+            try {
+                if (!resultSet.next()) break;
+                else{
+
+
+                    String username=resultSet.getString("username");
+                    String password=resultSet.getString("password");
+                    int level=resultSet.getInt("level");
+                    int lostLevels=resultSet.getInt("lostLevels");
+                    int wonLevels=resultSet.getInt("wonLevels");
+                    int score=resultSet.getInt("score");
+
+                    Player player=new Player(username,password);
+                    player.setLevel(level);
+                    player.setLostLevels(lostLevels);
+                    player.setWonLevels(wonLevels);
+                    player.setScore(score);
+
+
+                    if(level==2){
+                        player.getAvailablePlants().add(new SnowPea());
+                        player.getAvailablePlants().add(new Repeater());
+                    }
+                    if(level==3){
+                        player.getAvailablePlants().add(new SnowPea());
+                        player.getAvailablePlants().add(new Repeater());
+                        player.getAvailablePlants().add(new WallNut());
+                        player.getAvailablePlants().add(new CherryBomb());
+                    }
+                    if(level==4){
+                        player.getAvailablePlants().add(new SnowPea());
+                        player.getAvailablePlants().add(new Repeater());
+                        player.getAvailablePlants().add(new WallNut());
+                        player.getAvailablePlants().add(new CherryBomb());
+                        player.getAvailablePlants().add(new PuffShroom());
+                        player.getAvailablePlants().add(new BigSunShroom());
+                    }
+                    if(level==5){
+                        player.getAvailablePlants().add(new SnowPea());
+                        player.getAvailablePlants().add(new Repeater());
+                        player.getAvailablePlants().add(new WallNut());
+                        player.getAvailablePlants().add(new CherryBomb());
+                        player.getAvailablePlants().add(new PuffShroom());
+                        player.getAvailablePlants().add(new BigSunShroom());
+                        player.getAvailablePlants().add(new FumeShroom());
+                        player.getAvailablePlants().add(new IceShroom());
+                    }
+                    if(level==6){
+                        player.getAvailablePlants().add(new SnowPea());
+                        player.getAvailablePlants().add(new Repeater());
+                        player.getAvailablePlants().add(new WallNut());
+                        player.getAvailablePlants().add(new CherryBomb());
+                        player.getAvailablePlants().add(new PuffShroom());
+                        player.getAvailablePlants().add(new BigSunShroom());
+                        player.getAvailablePlants().add(new FumeShroom());
+                        player.getAvailablePlants().add(new IceShroom());
+                        player.getAvailablePlants().add(new DoomShroom());
+                        player.getAvailablePlants().add(new ScaredyShroom());
+                    }
+
+
+                    allPlayers.add(player);
+                }
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+
+        }
+
+        return allPlayers;
+
     }
 }
 

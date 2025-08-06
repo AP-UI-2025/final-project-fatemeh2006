@@ -4,10 +4,11 @@ import Model.Plant.Plant;
 import Model.Plant.SunMakerPlant.Day.Sunflower;
 import Model.Plant.WarriorPlant.Day.PeaShooter;
 import SQL.SQL;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 
-public class Player {
+public class Player implements Comparable<Player> {
 
     private final int uniqueCode;
     private String username;
@@ -98,5 +99,11 @@ public class Player {
 
     public void setScore(int score) {
         this.score = score;
+    }
+
+
+    @Override
+    public int compareTo(@NotNull Player o) {
+        return Integer.compare(o.score,this.score);
     }
 }

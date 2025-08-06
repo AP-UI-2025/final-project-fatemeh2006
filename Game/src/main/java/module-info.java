@@ -2,8 +2,11 @@ module org.example.game {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
-    requires java.desktop;
     requires mysql.connector.java;
+    requires org.jetbrains.annotations;
+
+
+    opens Model to javafx.base, javafx.fxml, javafx.controls;
 
 
     opens org.example.game to javafx.fxml;

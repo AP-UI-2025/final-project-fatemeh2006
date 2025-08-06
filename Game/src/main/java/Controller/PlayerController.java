@@ -27,6 +27,8 @@ import org.example.game.Login;
 
 import java.io.IOException;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class PlayerController {
 
@@ -443,5 +445,11 @@ public class PlayerController {
     public void changeInformation(){
 
         SQL.getInstance().changeInformation();
+    }
+
+    public ArrayList<Player> showScoreBoard(){
+        ArrayList<Player> allPlayers=SQL.getInstance().showAllUsers();
+        Collections.sort(allPlayers);
+        return allPlayers;
     }
 }

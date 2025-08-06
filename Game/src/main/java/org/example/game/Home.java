@@ -76,6 +76,18 @@ public class Home implements Initializable {
 
         scoreSheetLabel.setOnMouseClicked(mouseEvent -> {
 
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(ScoreBoard.class.getResource("ScoreBoard.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+            Scene scoreBoardScene=new Scene(root,800, 500);
+            HelloApplication.getMainStage().setScene(scoreBoardScene);
+
         });
 
         settingLabel.setOnMouseClicked(mouseEvent -> {
